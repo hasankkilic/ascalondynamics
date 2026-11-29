@@ -23,12 +23,6 @@ export function renderContactPanel(container) {
             <span class="uav-detail-value">Beytepe Kampüsü,<br />Çankaya / Ankara, Türkiye</span>
           </div>
           <div class="uav-detail-row">
-            <span class="uav-detail-label">Telefon</span>
-            <span class="uav-detail-value">
-              <a class="contact-link" href="tel:+905387439730">+90 538 743 97 30</a>
-            </span>
-          </div>
-          <div class="uav-detail-row">
             <span class="uav-detail-label">E-posta</span>
             <span class="uav-detail-value">
               <a class="contact-link" href="mailto:${CONTACT_EMAIL}">${CONTACT_EMAIL}</a>
