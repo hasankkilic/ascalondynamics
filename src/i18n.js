@@ -79,6 +79,13 @@ const english = {
     'Multi-UAV coordination for the security of energy facilities and critical infrastructure, built on our existing swarm software.',
   '60 araçlık sürü yazılımı': '60-vehicle swarm software',
   'Tesis ortamına uyarlama ve kontrollü kavram doğrulama (PoC).': 'Adaptation to the facility environment and a controlled proof of concept (PoC).',
+  'PROJE 04': 'PROJECT 04',
+  'Interceptor Otonom Güdüm Sistemi': 'Interceptor Autonomous Guidance System',
+  'Görüntü tabanlı hedef kilitleme ve takip ile Interceptor’ın pilot kontrolünden yarı-otonom güdüme geçişi.':
+    'Moving the Interceptor from pilot control to semi-autonomous guidance through vision-based target lock and tracking.',
+  'Görüntü tabanlı hedef kilitleme': 'Vision-based target lock',
+  'Yarı-otonom güdüm': 'Semi-autonomous guidance',
+  'Güdümlü Interceptor prototipi.': 'Guided Interceptor prototype.',
   'Gemiler İçin Çoklu İHA Koruması': 'Multi-UAV Protection for Ships',
   'Petrol tankerleri ve ticari gemilerin güvenliğine yönelik, gemi çevresinde koordineli hareket eden çoklu İHA ile koruma katmanı.':
     'A protection layer for oil tankers and merchant vessels, formed by multiple UAVs moving in coordination around the ship.',

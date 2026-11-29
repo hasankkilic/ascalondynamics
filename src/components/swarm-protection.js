@@ -1,8 +1,9 @@
 /**
  * İnsansız Araçlar — "Koruma Projeleri" bölümü: kritik varlıkların
- * korunmasına yönelik Ar-Ge projeleri (enerji tesisi, gemi, havalimanı).
+ * korunmasına yönelik Ar-Ge projeleri (enerji tesisi, Interceptor güdüm,
+ * gemi, havalimanı).
  *
- * Kaynak: proje föyleri 05J / 05K / 05L (Kasım 2026). Projeler geliştirme
+ * Kaynak: proje föyleri 05J / 05K / 05L (Kasım 2026) ve Ar-Ge yol haritası. Projeler geliştirme
  * aşamasındadır; metinler bilinçli olarak bu seviyede tutulur — saha
  * doğrulaması, başarı oranı veya fiyat iddiası yok. Görseller sunumdaki
  * konsept görselleridir.
@@ -19,9 +20,19 @@ const projects = [
     next: 'Tesis ortamına uyarlama ve kontrollü kavram doğrulama (PoC).',
   },
   {
-    id: 'gemi-koruma',
+    id: 'interceptor-gudum',
     stage: 'AR-GE',
     code: 'PROJE 02',
+    title: 'Interceptor Otonom Güdüm Sistemi',
+    text: 'Görüntü tabanlı hedef kilitleme ve takip ile Interceptor’ın pilot kontrolünden yarı-otonom güdüme geçişi.',
+    image: '/images/uav/interceptor-web.jpg',
+    facts: ['Görüntü tabanlı hedef kilitleme', 'Yarı-otonom güdüm'],
+    next: 'Güdümlü Interceptor prototipi.',
+  },
+  {
+    id: 'gemi-koruma',
+    stage: 'AR-GE',
+    code: 'PROJE 03',
     title: 'Gemiler İçin Çoklu İHA Koruması',
     text: 'Petrol tankerleri ve ticari gemilerin güvenliğine yönelik, gemi çevresinde koordineli hareket eden çoklu İHA ile koruma katmanı.',
     image: '/images/projects/project-ship.jpg',
@@ -31,7 +42,7 @@ const projects = [
   {
     id: 'havalimani',
     stage: 'KONSEPT',
-    code: 'PROJE 03',
+    code: 'PROJE 04',
     title: 'Havalimanları İçin Ağla Yakalama',
     text: "Havalimanı ve çevresindeki izinsiz İHA olaylarına karşı, tehdidi ağla yakalayarak etkisiz hale getirmeyi inceleyen proje.",
     image: '/images/projects/project-airport.jpg',
