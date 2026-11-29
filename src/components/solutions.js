@@ -72,6 +72,34 @@ export function renderSolutions(container) {
               <span class="mission-card-cta">İncele <span aria-hidden="true">→</span></span>
             </div>
           </a>
+
+          <a class="mission-card mission-card--wide" href="/insansiz-araclar.html#suru-koruma" data-mission-card>
+            <video
+              class="mission-card-media"
+              src="/images/swarm/swarm-protection.mp4"
+              poster="/images/swarm/swarm-protection-poster.jpg"
+              autoplay
+              muted
+              loop
+              playsinline
+              preload="metadata"
+            ></video>
+            <div class="mission-card-overlay" aria-hidden="true"></div>
+            <span class="hud-corner hud-corner--tl" aria-hidden="true"></span>
+            <span class="hud-corner hud-corner--tr" aria-hidden="true"></span>
+            <span class="hud-corner hud-corner--bl" aria-hidden="true"></span>
+            <span class="hud-corner hud-corner--br" aria-hidden="true"></span>
+            <div class="mission-card-body">
+              <div class="mission-card-head">
+                <span class="hud-status"><span class="hud-status-dot" aria-hidden="true"></span>AR-GE</span>
+                <span class="hud-tag">MODÜL 03</span>
+              </div>
+              <span class="mission-card-kicker">SÜRÜ İHA · KRİTİK VARLIK KORUMASI</span>
+              <h3 class="mission-card-title">SÜRÜ KORUMA</h3>
+              <p class="mission-card-text">Petrol tankerleri ve enerji tesisleri çevresinde koordineli hareket eden çoklu İHA ile erken tespit ve koruma katmanı.</p>
+              <span class="mission-card-cta">Projeyi İncele <span aria-hidden="true">→</span></span>
+            </div>
+          </a>
         </div>
       </div>
     </section>

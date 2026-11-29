@@ -58,6 +58,23 @@ const english = {
   'İncele': 'Explore',
   'CANLI': 'LIVE',
   'MODÜL 02': 'MODULE 02',
+  'MODÜL 03': 'MODULE 03',
+  'AR-GE': 'R&D',
+  'SÜRÜ İHA · KRİTİK VARLIK KORUMASI': 'UAV SWARM · CRITICAL ASSET PROTECTION',
+  'SÜRÜ KORUMA': 'SWARM PROTECTION',
+  'Petrol tankerleri ve enerji tesisleri çevresinde koordineli hareket eden çoklu İHA ile erken tespit ve koruma katmanı.':
+    'An early-detection and protection layer built from multiple coordinated UAVs operating around oil tankers and energy facilities.',
+  'Projeyi İncele': 'View Project',
+  'SÜRÜ GÖREVLERİ': 'SWARM MISSIONS',
+  'SÜRÜ İHA İLE KRİTİK VARLIK KORUMASI': 'CRITICAL ASSET PROTECTION WITH UAV SWARMS',
+  'Petrol tankerleri ve enerji tesisleri gibi kritik varlıkların çevresinde koordineli hareket eden çoklu İHA ile erken tespit ve koruma katmanı oluşturmayı hedefleyen proje. Mevcut sürü yazılımımız, projenin araştırma ve doğrulama temelini oluşturur.':
+    'A project that aims to build an early-detection and protection layer around critical assets such as oil tankers and energy facilities, using multiple coordinated UAVs. Our existing swarm software forms the research and validation foundation of the project.',
+  'Sürü İHA koruma senaryosu görüntüsü': 'Footage of the UAV swarm protection scenario',
+  'Gerçek İHA ile sürü uçuş gösterimi': 'Real UAVs flown in a swarm demonstration',
+  'Araca kadar sürü yönetimi senaryosu': 'Vehicles in the swarm management scenario',
+  'Sonraki Aşama': 'Next Stage',
+  'Deniz koşullarına uygunluk değerlendirmesi ve müşteriyle kavram doğrulama (PoC) çalışması.':
+    'Assessment of suitability for maritime conditions and a proof-of-concept (PoC) study with a customer.',
   'AR-HUD · SENSÖR FÜZYONU': 'AR-HUD · SENSOR FUSION',
   'Kask üstü AR sistemi; termal, optik ve İHA beslemelerini tek görüş alanında birleştirir.':
     'A helmet-mounted AR system that combines thermal, optical, and UAV feeds in a single field of view.',
