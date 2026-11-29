@@ -27,7 +27,11 @@ export function renderVehiclePanel(container) {
                 <span class="hud-corner hud-corner--tr" aria-hidden="true"></span>
                 <span class="hud-corner hud-corner--bl" aria-hidden="true"></span>
                 <span class="hud-corner hud-corner--br" aria-hidden="true"></span>
-                <img class="uav-visual-img" src="${v.image}" alt="${v.codeName} (${v.model})" loading="lazy" />
+                ${
+                  v.image
+                    ? `${v.photo ? `<img class="uav-visual-bg" src="${v.image}" alt="" aria-hidden="true" loading="lazy" />` : ''}<img class="uav-visual-img${v.photo ? ' uav-visual-img--photo' : ''}" src="${v.image}" alt="${v.codeName} (${v.model})" loading="lazy" />`
+                    : `<div class="uav-visual-placeholder"><span>${v.codeName}</span>Görsel hazırlanıyor</div>`
+                }
                 <span class="uav-visual-sweep" data-uav-sweep aria-hidden="true"></span>
               </div>
 
@@ -52,6 +56,20 @@ export function renderVehiclePanel(container) {
                   <span class="uav-detail-label">Görev</span>
                   <span class="uav-detail-value">${v.mission}</span>
                 </div>
+                ${
+                  v.specs
+                    ? `<div class="uav-detail-row">
+                  <span class="uav-detail-label">Teknik Özellikler</span>
+                  <dl class="uav-specs">
+                    ${v.specs
+                      .map(
+                        (s) => `<div class="uav-spec"><dt>${s.label}</dt><dd>${s.value}</dd></div>`
+                      )
+                      .join('')}
+                  </dl>
+                </div>`
+                    : ''
+                }
                 <div class="uav-detail-row uav-detail-row--features">
                   <span class="uav-detail-label">Öne Çıkan Özellikler</span>
                   <div class="uav-feature-tags">

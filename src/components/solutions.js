@@ -73,7 +73,7 @@ export function renderSolutions(container) {
             </div>
           </a>
 
-          <a class="mission-card mission-card--wide" href="/insansiz-araclar.html#suru-koruma" data-mission-card>
+          <a class="mission-card mission-card--wide" href="/insansiz-araclar.html#koruma-projeleri" data-mission-card>
             <video
               class="mission-card-media"
               src="/images/swarm/swarm-protection.mp4"
@@ -94,10 +94,10 @@ export function renderSolutions(container) {
                 <span class="hud-status"><span class="hud-status-dot" aria-hidden="true"></span>AR-GE</span>
                 <span class="hud-tag">MODÜL 03</span>
               </div>
-              <span class="mission-card-kicker">SÜRÜ İHA · KRİTİK VARLIK KORUMASI</span>
-              <h3 class="mission-card-title">SÜRÜ KORUMA</h3>
-              <p class="mission-card-text">Petrol tankerleri ve enerji tesisleri çevresinde koordineli hareket eden çoklu İHA ile erken tespit ve koruma katmanı.</p>
-              <span class="mission-card-cta">Projeyi İncele <span aria-hidden="true">→</span></span>
+              <span class="mission-card-kicker">SÜRÜ İHA · AĞLA YAKALAMA · KRİTİK ALTYAPI</span>
+              <h3 class="mission-card-title">KORUMA PROJELERİ</h3>
+              <p class="mission-card-text">Enerji tesisleri, gemiler ve havalimanları için çoklu İHA ile koruma ve izinsiz İHA'lara karşı yakalama projeleri.</p>
+              <span class="mission-card-cta">Projeleri İncele <span aria-hidden="true">→</span></span>
             </div>
           </a>
         </div>

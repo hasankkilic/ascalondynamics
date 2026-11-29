@@ -1,27 +1,55 @@
 /**
- * İnsansız Araçlar — "Sürü Görevleri" bölümü: çoklu İHA ile kritik enerji
- * varlıklarının (tankerler, petrol tesisleri) korunması projesi.
+ * İnsansız Araçlar — "Koruma Projeleri" bölümü: kritik varlıkların
+ * korunmasına yönelik Ar-Ge projeleri (enerji tesisi, gemi, havalimanı).
  *
- * Proje ön doğrulama aşamasındadır; metinler bilinçli olarak bu seviyede
- * tutulur (saha doğrulaması iddiası yok). Rakamlar proje föyünden
- * alınmıştır: 3 gerçek İHA ile sürü uçuş gösterimi, 60 araca kadar sürü
- * yönetimi (simülasyon ortamında). Durum değişince yalnızca `facts` güncellenir.
+ * Kaynak: proje föyleri 05J / 05K / 05L (Kasım 2026). Projeler geliştirme
+ * aşamasındadır; metinler bilinçli olarak bu seviyede tutulur — saha
+ * doğrulaması, başarı oranı veya fiyat iddiası yok. Görseller sunumdaki
+ * konsept görselleridir.
  */
-const facts = [
-  { value: '3', label: 'Gerçek İHA ile sürü uçuş gösterimi' },
-  { value: '60', label: 'Araca kadar sürü yönetimi senaryosu' },
+const projects = [
+  {
+    id: 'enerji-tesisi',
+    stage: 'AR-GE',
+    code: 'PROJE 01',
+    title: 'Enerji Tesisleri İçin Sürü Koordinasyonu',
+    text: 'Enerji tesisleri ve kritik altyapının güvenliği için çoklu İHA koordinasyonu. Mevcut sürü yazılımımız üzerine kuruludur.',
+    image: '/images/projects/project-energy.jpg',
+    facts: ['60 araçlık sürü yazılımı'],
+    next: 'Tesis ortamına uyarlama ve kontrollü kavram doğrulama (PoC).',
+  },
+  {
+    id: 'gemi-koruma',
+    stage: 'AR-GE',
+    code: 'PROJE 02',
+    title: 'Gemiler İçin Çoklu İHA Koruması',
+    text: 'Petrol tankerleri ve ticari gemilerin güvenliğine yönelik, gemi çevresinde koordineli hareket eden çoklu İHA ile koruma katmanı.',
+    image: '/images/projects/project-ship.jpg',
+    facts: ['3 gerçek İHA ile sürü uçuş gösterimi'],
+    next: 'Deniz koşullarına uygunluk değerlendirmesi ve müşteriyle kavram doğrulama (PoC).',
+  },
+  {
+    id: 'havalimani',
+    stage: 'KONSEPT',
+    code: 'PROJE 03',
+    title: 'Havalimanları İçin Ağla Yakalama',
+    text: "Havalimanı ve çevresindeki izinsiz İHA olaylarına karşı, tehdidi ağla yakalayarak etkisiz hale getirmeyi inceleyen proje.",
+    image: '/images/projects/project-airport.jpg',
+    facts: ['Kamera tabanlı algılama çalışmaları'],
+    next: 'Prototip ve saha doğrulaması; ilgili kurumların yetkilendirmesine bağlı.',
+  },
 ];
 
 export function renderSwarmProtection(container) {
   container.innerHTML = `
-    <section class="swarm" id="suru-koruma" aria-labelledby="swarm-title">
+    <section class="swarm" id="koruma-projeleri" aria-labelledby="swarm-title">
       <div class="swarm-inner">
         <div class="eyebrow-tag reveal">
           <span class="eyebrow-tag-dot" aria-hidden="true"></span>
-          SÜRÜ GÖREVLERİ
+          AR-GE PROJELERİ
         </div>
-        <h2 class="swarm-title reveal" id="swarm-title">SÜRÜ İHA İLE KRİTİK VARLIK KORUMASI</h2>
-        <p class="swarm-lead reveal">Petrol tankerleri ve enerji tesisleri gibi kritik varlıkların çevresinde koordineli hareket eden çoklu İHA ile erken tespit ve koruma katmanı oluşturmayı hedefleyen proje. Mevcut sürü yazılımımız, projenin araştırma ve doğrulama temelini oluşturur.</p>
+        <h2 class="swarm-title reveal" id="swarm-title">KRİTİK VARLIK KORUMA PROJELERİ</h2>
+        <p class="swarm-lead reveal">Enerji tesisleri, gemiler ve havalimanları gibi kritik varlıkları izinsiz İHA'lara ve tehditlere karşı korumaya yönelik projeler. Hepsi mevcut sürü yazılımımız ve algılama çalışmalarımız üzerine kuruludur.</p>
 
         <figure class="swarm-media reveal">
           <span class="hud-corner hud-corner--tl" aria-hidden="true"></span>
@@ -36,26 +64,35 @@ export function renderSwarmProtection(container) {
             loop
             playsinline
             preload="none"
-            aria-label="Sürü İHA koruma senaryosu görüntüsü"
+            aria-label="Sürü İHA ile enerji tesisi koruma senaryosu"
           ></video>
         </figure>
 
-        <dl class="swarm-facts">
-          ${facts
+        <div class="project-grid">
+          ${projects
             .map(
-              (f) => `
-          <div class="swarm-fact reveal">
-            <dt class="swarm-fact-value">${f.value}</dt>
-            <dd class="swarm-fact-label">${f.label}</dd>
-          </div>`
+              (p) => `
+          <article class="project-card reveal" id="${p.id}">
+            <div class="project-card-media">
+              <img src="${p.image}" alt="${p.title}" loading="lazy" />
+              <span class="project-card-stage"><span class="hud-status-dot" aria-hidden="true"></span>${p.stage}</span>
+            </div>
+            <div class="project-card-body">
+              <span class="project-card-code">${p.code}</span>
+              <h3 class="project-card-title">${p.title}</h3>
+              <p class="project-card-text">${p.text}</p>
+              <ul class="project-card-facts">
+                ${p.facts.map((f) => `<li>${f}</li>`).join('')}
+              </ul>
+              <p class="project-card-next">
+                <span class="project-card-next-label">Sonraki Aşama</span>
+                ${p.next}
+              </p>
+            </div>
+          </article>`
             )
             .join('')}
-        </dl>
-
-        <p class="swarm-next reveal">
-          <span class="swarm-next-label">Sonraki Aşama</span>
-          Deniz koşullarına uygunluk değerlendirmesi ve müşteriyle kavram doğrulama (PoC) çalışması.
-        </p>
+        </div>
       </div>
     </section>
   `;
