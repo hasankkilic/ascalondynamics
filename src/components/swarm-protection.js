@@ -25,7 +25,7 @@ const projects = [
     code: 'PROJE 02',
     title: 'Interceptor Otonom Güdüm Sistemi',
     text: 'Görüntü tabanlı hedef kilitleme ve takip ile Interceptor’ın pilot kontrolünden yarı-otonom güdüme geçişi.',
-    image: '/images/uav/interceptor-web.jpg',
+    image: '/images/projects/project-interceptor-guidance.jpg',
     facts: ['Görüntü tabanlı hedef kilitleme', 'Yarı-otonom güdüm'],
     next: 'Güdümlü Interceptor prototipi.',
   },
