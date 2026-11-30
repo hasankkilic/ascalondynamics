@@ -1446,25 +1446,6 @@ ul {
   font-size: 0.95rem;
 }
 
-/* fotoğraf: tamamı görünsün (contain), boşluğu aynı fotoğrafın bulanık hali doldursun */
-.uav-visual-img--photo {
-  position: absolute;
-  inset: 0;
-  padding: 0;
-  object-fit: contain;
-}
-
-.uav-visual-bg {
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  filter: blur(22px) brightness(0.55) saturate(1.1);
-  transform: scale(1.15);
-}
-
 .uav-visual-placeholder {
   position: relative;
   z-index: 1;

@@ -29,7 +29,7 @@ export function renderVehiclePanel(container) {
                 <span class="hud-corner hud-corner--br" aria-hidden="true"></span>
                 ${
                   v.image
-                    ? `${v.photo ? `<img class="uav-visual-bg" src="${v.image}" alt="" aria-hidden="true" loading="lazy" />` : ''}<img class="uav-visual-img${v.photo ? ' uav-visual-img--photo' : ''}" src="${v.image}" alt="${v.codeName} (${v.model})" loading="lazy" />`
+                    ? `<img class="uav-visual-img" src="${v.image}" alt="${v.codeName} (${v.model})" loading="lazy" />`
                     : `<div class="uav-visual-placeholder"><span>${v.codeName}</span>Görsel hazırlanıyor</div>`
                 }
                 <span class="uav-visual-sweep" data-uav-sweep aria-hidden="true"></span>

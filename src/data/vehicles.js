@@ -35,7 +35,6 @@ export const vehicles = [
   },
   // Aşağıdaki iki ürünün kod adları henüz belirlenmedi; geçici olarak ürün
   // tipiyle anılıyor. Fiyatlar bilinçli olarak sitede yok.
-  // `photo: true` → görsel şeffaf PNG değil tam kare fotoğraf; çerçeveyi doldurur.
   // `image: null` olursa arayüz "Görsel hazırlanıyor" alanı gösterir.
   {
     id: 'interceptor',
@@ -52,7 +51,6 @@ export const vehicles = [
       { label: 'Yer Kontrol', value: 'Ascalon GCS' },
     ],
     image: '/images/uav/interceptor-web.jpg',
-    photo: true,
     status: null,
   },
   {
@@ -70,7 +68,6 @@ export const vehicles = [
       { label: 'Menzil', value: '100 km' },
     ],
     image: '/images/uav/katapult-web.jpg',
-    photo: true,
     status: null,
   },
 ];
