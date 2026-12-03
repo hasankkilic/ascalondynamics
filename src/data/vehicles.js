@@ -6,30 +6,62 @@
 // bırakılmıştır — gerçek durum netleşince buraya girilmesi yeterlidir.
 // `status: null` iken arayüzde herhangi bir etiket gösterilmez.
 export const vehicles = [
+  // Teknik özellikler ürün föylerinden alınmıştır (Kasım 2026):
+  // ATMACA ← 05B VTOL 3800, ARGUS ← 05F, ŞAHİN ← 05I Elden Atmalı Sabit Kanat.
+  // Fiyatlar bilinçli olarak sitede yok.
   {
     id: 'atmaca',
     codeName: 'ATMACA',
-    model: 'VTOL',
-    mission: 'Keşif, gözetleme ve görev tipine göre yapılandırılabilir saha desteği.',
-    features: ['Modüler Faydalı Yük', 'VTOL Görev Profili', 'Ekosistem Entegrasyonu'],
+    model: 'VTOL 3800 · Dikey Kalkışlı Sabit Kanat',
+    mission:
+      'Dikey kalkış-iniş yeteneğini sabit kanat verimliliğiyle birleştirir: pist gerektirmeden kalkar, görevini sabit kanat konfigürasyonunda uçarak tamamlar. Keşif, gözetleme ve EO/IR ile canlı görüntü aktarımı için.',
+    features: ['Pistsiz VTOL Kalkış', 'EO/IR ve Nesne Tespiti', 'Otonom Görev'],
+    specs: [
+      { label: 'Havada Kalış', value: '2 saat' },
+      { label: 'Faydalı Yük', value: '5 kg' },
+      { label: 'Kanat Açıklığı', value: '3,8 m' },
+      { label: 'Azami Kalkış Ağırlığı', value: '25 kg' },
+      { label: 'Seyir Hızı', value: '100 km/sa' },
+      { label: 'Menzil', value: '100 km' },
+      { label: 'İtki', value: 'Elektrikli, 4 rotor + itici pervane' },
+      { label: 'Otopilot', value: 'Otonom görev, otomatik kalkış/iniş, RTL' },
+    ],
     image: '/images/uav/atmaca.png',
     status: null,
   },
   {
     id: 'argus',
     codeName: 'ARGUS',
-    model: 'Çok Amaçlı Drone',
-    mission: 'Yakın saha keşfi, canlı görüntü aktarımı ve görev destek operasyonları.',
-    features: ['Gerçek Zamanlı Görüntüleme', 'Görev Modülü Uyumu', 'Canlı Telemetri'],
+    model: '6 Rotorlu Destek İHA’sı',
+    mission:
+      'Sahadaki unsurlara havadan destek vermek üzere tasarlanan, yük taşıma kapasiteli çok rotorlu platform. Gövde altı modüler bağlantıyla farklı görev yüklerini taşır.',
+    features: ['Gövde Altı Modüler Yük', 'Dikey Kalkış', 'Sürü Mimarisi Uyumu'],
+    specs: [
+      { label: 'Faydalı Yük', value: '6 kg' },
+      { label: 'Havada Kalış', value: '25 dk' },
+      { label: 'Menzil', value: '10 km' },
+      { label: 'Gövde', value: 'Karbon şasi, 6 rotor' },
+      { label: 'Kalkış', value: 'Dikey, pist gerektirmez' },
+      { label: 'Yer Kontrol', value: 'Ascalon GCS' },
+    ],
     image: '/images/uav/argus.png',
     status: null,
   },
   {
     id: 'sahin',
     codeName: 'ŞAHİN',
-    model: 'Sabit Kanat',
-    mission: 'Geniş alan keşfi, tespit ve uzun süreli gözetleme görevleri.',
-    features: ['Detaylı Görüntüleme', 'Uzun Uçuş Süresi', 'Göreve Göre Yapılandırma'],
+    model: 'Elden Atmalı Sabit Kanat',
+    mission:
+      'Tek operatörün elle fırlatarak dakikalar içinde göreve başlatabildiği hafif, taşınabilir sabit kanat İHA. Yakın bölgenin havadan izlenmesi ve canlı görüntü aktarımı için.',
+    features: ['Elden Atma', 'Hızlı Konuşlanma', 'Değiştirilebilir Görev Yükü'],
+    specs: [
+      { label: 'Azami Kalkış Ağırlığı', value: '5 kg' },
+      { label: 'Faydalı Yük', value: '2 kg' },
+      { label: 'Kanat Açıklığı', value: '1,8 m' },
+      { label: 'Havada Kalış', value: '40 dk' },
+      { label: 'Seyir Hızı', value: '58 km/sa' },
+      { label: 'Azami Hız', value: '108 km/sa' },
+    ],
     image: '/images/uav/şahin.png',
     status: null,
   },

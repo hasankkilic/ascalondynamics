@@ -1497,6 +1497,150 @@ ul {
 }
 
 /* ==========================================================================
+   UMAY — sistem özeti ve geliştirme planı
+   ========================================================================== */
+
+.umay-specs {
+  background: var(--bg-main);
+  padding: clamp(56px, 8vw, 100px) clamp(20px, 5vw, 56px);
+}
+
+.umay-specs-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.umay-specs-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.umay-specs-title {
+  margin: 0;
+  color: var(--text-white);
+  font-family: var(--font-display);
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  font-size: clamp(1.15rem, 2.4vw, 1.7rem);
+}
+
+.umay-specs-stage {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border: 1px solid var(--border-accent);
+  color: var(--accent-cyan);
+  font-family: Consolas, 'Courier New', monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+}
+
+.umay-spec-list {
+  margin: 32px 0 0;
+  border-top: 1px solid var(--divider);
+}
+
+.umay-spec {
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr);
+  gap: 20px;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--divider);
+}
+
+.umay-spec dt {
+  padding-top: 3px;
+  color: var(--text-gray-dim);
+  font-family: Consolas, 'Courier New', monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.umay-spec dd {
+  margin: 0;
+  color: var(--text-white);
+  line-height: 1.6;
+}
+
+.umay-roadmap {
+  margin: 36px 0 0;
+}
+
+.umay-roadmap-label {
+  display: block;
+  margin-bottom: 14px;
+  color: var(--text-gray-dim);
+  font-family: Consolas, 'Courier New', monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.umay-roadmap-steps {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: none;
+}
+
+.umay-roadmap-steps li {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 18px 20px;
+  border: 1px solid var(--divider);
+  background: var(--bg-secondary);
+}
+
+.umay-roadmap-steps li:not(:last-child)::after {
+  content: '→';
+  position: absolute;
+  top: 50%;
+  right: -11px;
+  z-index: 1;
+  transform: translateY(-50%);
+  color: var(--accent-cyan);
+  font-size: 0.9rem;
+}
+
+.umay-roadmap-num {
+  color: var(--accent-cyan);
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.2rem;
+}
+
+.umay-roadmap-name {
+  color: var(--text-white);
+  font-weight: 600;
+}
+
+@media (max-width: 760px) {
+  .umay-spec {
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
+
+  .umay-roadmap-steps {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .umay-roadmap-steps li::after {
+    display: none;
+  }
+}
+
+/* ==========================================================================
    İletişim
    ========================================================================== */
 
@@ -2050,6 +2194,7 @@ ul {
 .gcs-hero,
 .gcs-overview,
 .gcs-interface,
+.gcs-specs,
 .gcs-capabilities,
 .gcs-cta {
   --surface-dark: #ffffff;
@@ -2172,6 +2317,7 @@ ul {
 
 .gcs-overview,
 .gcs-interface,
+.gcs-specs,
 .gcs-capabilities,
 .gcs-cta {
   background: var(--surface-dark);
@@ -2340,6 +2486,67 @@ ul {
 
 .gcs-capabilities {
   padding-top: clamp(34px, 5vw, 60px);
+}
+
+/* ---- Ascalon Ground Station v2.0.0 özellik listesi ---- */
+.gcs-specs {
+  padding-top: clamp(34px, 5vw, 60px);
+  padding-bottom: clamp(34px, 5vw, 60px);
+}
+
+.gcs-specs-inner {
+  max-width: 1180px;
+  margin: 0 auto;
+}
+
+.gcs-specs-inner .gcs-section-lead {
+  max-width: 760px;
+  margin-top: 16px;
+}
+
+.gcs-spec-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 32px;
+  margin: 32px 0 0;
+  border-top: 1px solid var(--divider);
+}
+
+.gcs-spec {
+  display: grid;
+  grid-template-columns: 170px minmax(0, 1fr);
+  gap: 16px;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--divider);
+}
+
+.gcs-spec dt {
+  color: var(--text-gray-dim);
+  font-family: Consolas, 'Courier New', monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding-top: 3px;
+}
+
+.gcs-spec dd {
+  margin: 0;
+  color: var(--text-white);
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+@media (max-width: 900px) {
+  .gcs-spec-list {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 520px) {
+  .gcs-spec {
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
 }
 
 .gcs-capability-grid {

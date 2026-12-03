@@ -1,3 +1,17 @@
+// Ascalon Ground Station v2.0.0 — ürün föyü 05D'den (Kasım 2026).
+const groundStationSpecs = [
+  { label: 'Platform Uyumu', value: 'Sabit kanat ve VTOL İHA platformları' },
+  { label: 'Görev Planlama', value: 'Harita üzerinde waypoint tabanlı görev; PLAN / UÇUŞ / KURULUM / ANALİZ sekmeleri' },
+  { label: 'Görünüm', value: 'Yan yana harita + 3B arazi görünümü; araca/göreve ortalama, iz takibi' },
+  { label: 'Uçuş Komutları', value: 'ARM/DISARM, otomatik görev, bekleme, eve dönüş (RTL), otomatik iniş, pas geç, hız verme, acil motor durdurma' },
+  { label: 'Uçuş Öncesi Kontrol', value: 'Otomatik kontrol listesi: otopilot ön kontrol, GPS, EKF, home konumu, sensörler, RC bağlantısı, batarya, görev yükü' },
+  { label: 'Canlı Telemetri', value: 'GPS/RTK durumu, EKF, batarya, RC, eve uzaklık, kalan uçuş süresi, yapay ufuk (PFD)' },
+  { label: 'Parametre Yönetimi', value: 'Seyir hızı, yatış/burun limitleri, tırmanma-alçalma hızı ve bekleme yarıçapını arayüzden okuma/yazma' },
+  { label: 'Eğitim ve Prova', value: 'Yerleşik prova modu: araç uçurulmadan görev provası ve operatör eğitimi' },
+  { label: 'Kayıt ve Analiz', value: 'Olay günlüğü, sistem sağlığı izleme, uçuş verisi analizi' },
+  { label: 'Konum Formatları', value: 'Enlem/boylam ve MGRS askeri grid' },
+];
+
 const gcsCapabilities = [
   {
     title: 'CBS Harita Katmanı',
@@ -46,7 +60,7 @@ export function renderGcsPage(container) {
             KONTROL ARAYÜZÜ
           </div>
           <h1 class="gcs-hero-title" id="gcs-hero-title">Tüm platformlar<br />için tek<br />komuta kontrol<br />arayüzü</h1>
-          <p class="gcs-hero-text">GCS; CBS harita, video yönetimi, sensör telemetrisi ve komut akışlarını tek operatör ekranında birleştiren konsept yer kontrol istasyonu arayüzüdür.</p>
+          <p class="gcs-hero-text">Ascalon Ground Station; görev planlamadan canlı uçuş takibine ve uçuş sonrası analize kadar tüm İHA operasyonunu tek ekrandan yöneten, kendi geliştirdiğimiz Türkçe arayüzlü yer kontrol yazılımıdır.</p>
           <div class="gcs-hero-actions">
             <a class="gcs-primary-link" href="#gcs-capabilities">Kabiliyetleri İncele <span aria-hidden="true">→</span></a>
             <a class="gcs-secondary-link" href="/iletisim.html">İletişime Geç</a>
@@ -65,6 +79,22 @@ export function renderGcsPage(container) {
           <h2 class="gcs-section-title" id="gcs-overview-title">Canlı telemetri,<br />görev planlama ve<br />çok platformlu<br />koordinasyon</h2>
         </div>
         <p class="gcs-section-lead">Arayüz, operatörün harita, video, sensör ve komut panelleri arasında kopmadan çalışması için tasarlanmıştır. Görseller gerçek uygulama ekranı hissinde hazırlanmış konsept UI görüntüleridir.</p>
+      </div>
+    </section>
+
+    <section class="gcs-specs" id="ground-station" aria-labelledby="gcs-specs-title">
+      <div class="gcs-specs-inner reveal">
+        <div class="eyebrow-tag">
+          <span class="eyebrow-tag-dot" aria-hidden="true"></span>
+          GELİŞTİRİLDİ VE ÇALIŞIR DURUMDA
+        </div>
+        <h2 class="gcs-section-title" id="gcs-specs-title">Ascalon Ground Station v2.0.0</h2>
+        <p class="gcs-section-lead">Tüm Ascalon İHA platformlarında kullanılabilen masaüstü yer kontrol yazılımı. Uçuş öncesi otomatik kontrol listesi ve tek tıkla acil komutlar operasyon güvenliğini artırır.</p>
+        <dl class="gcs-spec-list">
+          ${groundStationSpecs
+            .map((spec) => `<div class="gcs-spec"><dt>${spec.label}</dt><dd>${spec.value}</dd></div>`)
+            .join('')}
+        </dl>
       </div>
     </section>
 
