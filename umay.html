@@ -346,15 +346,6 @@
     .umay-story--reverse .umay-story-content .eyebrow-tag{justify-content:flex-start;}
   }
 
-  /* ===== simülatör başlık bloğu ===== */
-  .umay-sim-intro{position:relative;background:#080a0d;text-align:center;
-    padding:clamp(56px,8vw,100px) clamp(20px,5vw,56px) clamp(32px,5vw,56px);}
-  .umay-sim-intro-inner{max-width:720px;margin:0 auto;}
-  .umay-sim-intro .eyebrow-tag{justify-content:center;}
-  .umay-sim-title{margin:16px 0 16px;color:#f5f5f5;
-    font-family:var(--font-display),'Orbitron',sans-serif;font-weight:800;
-    text-transform:uppercase;letter-spacing:.08em;font-size:clamp(1.4rem,3.2vw,2.2rem);}
-  .umay-sim-text{margin:0;color:#c7cbd0;font-size:1rem;line-height:1.8;}
 </style>
 </head>
 <body>
@@ -393,7 +384,7 @@
           <video
             class="umay-live-video"
             data-live-video
-            src="/images/umay/umay-live-1.mp4"
+            src="/images/umay/umay-live-1-web.mp4"
             autoplay
             muted
             loop
@@ -422,7 +413,7 @@
           <video
             class="umay-live-video"
             data-live-video
-            src="/images/umay/umay-live-2.mp4"
+            src="/images/umay/umay-live-2-web.mp4"
             autoplay
             muted
             loop
@@ -460,7 +451,7 @@
 <section class="umay-story reveal" aria-labelledby="umay-story-1-title">
   <video
     class="umay-story-video umay-story-video--crop-bottom"
-    src="/images/umay/umay-hero-bg.mp4"
+    src="/images/umay/umay-hero-bg-fast.mp4"
     autoplay
     muted
     loop
@@ -481,7 +472,7 @@
 <section class="umay-story umay-story--reverse reveal" aria-labelledby="umay-story-2-title">
   <video
     class="umay-story-video"
-    src="/images/umay/umay-control.mp4"
+    src="/images/umay/umay-control-fast.mp4"
     autoplay
     muted
     loop
@@ -500,17 +491,6 @@
 </section>
 
 <div id="umay-specs-root"></div>
-
-<section class="umay-sim-intro reveal" aria-labelledby="umay-sim-title">
-  <div class="umay-sim-intro-inner">
-    <div class="eyebrow-tag">
-      <span class="eyebrow-tag-dot" aria-hidden="true"></span>
-      SİMÜLASYON & EĞİTİM
-    </div>
-    <h2 class="umay-sim-title" id="umay-sim-title">OPERATÖR EĞİTİM DENEYİMİ</h2>
-    <p class="umay-sim-text">UMAY'ın AR-HUD mantığını gerçek operasyon verisi kullanmadan, simülasyon senaryosu üzerinden deneyimle. Bu alan konsept demo ve eğitim kurgusudur.</p>
-  </div>
-</section>
 
 <div class="umay-stage" id="umayStage">
 <canvas id="gl"></canvas>

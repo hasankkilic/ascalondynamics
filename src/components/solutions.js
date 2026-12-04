@@ -48,8 +48,8 @@ export function renderSolutions(container) {
           <a class="mission-card" href="/insansiz-araclar.html" data-mission-card>
             <video
               class="mission-card-media"
-              src="/images/uav/air-hero.mp4"
-              poster="/images/uav/air-vtol.jpg"
+              src="/images/uav/attack-card.mp4"
+              poster="/images/uav/attack-card-poster.jpg"
               autoplay
               muted
               loop

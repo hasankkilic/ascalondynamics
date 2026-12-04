@@ -26,8 +26,9 @@ const english = {
     'The content, navigation, and tactical simulator on this page require JavaScript.',
 
   'SAHADAKİ YENİ GÖZ': 'A NEW EYE IN THE FIELD',
-  'Mevcut donanımı, sahada güncellenebilir yapay zekâ ve yazılım katmanlarıyla yeni kabiliyetlere dönüştürüyoruz.':
-    'We transform existing hardware into new capabilities through field-updatable AI and software layers.',
+  'Mevcut donanımı, sahada güncellenebilir': 'We transform existing hardware with field-updatable',
+  'yapay zekâ ve yazılım katmanlarıyla': 'AI and software layers',
+  'yeni kabiliyetlere dönüştürüyoruz.': 'into new capabilities.',
   'Sensör füzyonu, otonom algılama ve karar destek yazılımlarını modüler platformlara entegre ederek operatör ve komuta katmanının aynı operasyonel resmi görmesini sağlıyoruz.':
     'By integrating sensor fusion, autonomous perception, and decision-support software into modular platforms, we give operators and command teams a shared operational picture.',
   'SAHA RAPORU — CANLI VERİ AKIŞI': 'FIELD REPORT — LIVE DATA FEED',
@@ -59,6 +60,8 @@ const english = {
   'CANLI': 'LIVE',
   'MODÜL 02': 'MODULE 02',
   'MODÜL 03': 'MODULE 03',
+  'Senaryoyu İzle': 'Watch Scenario',
+  Kapat: 'Close',
   'VTOL 3800 · Dikey Kalkışlı Sabit Kanat': 'VTOL 3800 · Vertical Take-off Fixed Wing',
   'Dikey kalkış-iniş yeteneğini sabit kanat verimliliğiyle birleştirir: pist gerektirmeden kalkar, görevini sabit kanat konfigürasyonunda uçarak tamamlar. Keşif, gözetleme ve EO/IR ile canlı görüntü aktarımı için.':
     'Combines vertical take-off and landing with fixed-wing efficiency: it lifts off without a runway and completes its mission flying as a fixed wing. Built for reconnaissance, surveillance, and live EO/IR video.',
@@ -71,7 +74,7 @@ const english = {
   'Elektrikli, 4 rotor + itici pervane': 'Electric, 4 rotors + pusher propeller',
   'Otopilot': 'Autopilot',
   'Otonom görev, otomatik kalkış/iniş, RTL': 'Autonomous missions, auto take-off/landing, RTL',
-  '6 Rotorlu Destek İHA’sı': '6-Rotor Support UAV',
+  'Silahlı Destek Dronu': 'Armed Support Drone',
   'Sahadaki unsurlara havadan destek vermek üzere tasarlanan, yük taşıma kapasiteli çok rotorlu platform. Gövde altı modüler bağlantıyla farklı görev yüklerini taşır.':
     'A multirotor platform with payload capacity, designed to provide air support to units in the field. Its modular under-body mount carries different mission payloads.',
   'Gövde Altı Modüler Yük': 'Modular Under-body Payload',
@@ -532,10 +535,6 @@ const english = {
     'UMAY combines thermal, optical, and UAV feeds in a helmet-mounted AR view to help the operator understand the field faster. The goal is to reduce fragmented data to one clear operational picture at critical decision moments.',
   'UMAY, devriye gezen İHA ile kasktaki operatörü aynı veri akışında buluşturur. İHA beslemesi, operatörün önceliklendirebileceği uyarı ve işaretlemelere dönüşür.':
     'UMAY brings the patrolling UAV and the helmeted operator into the same data stream. The UAV feed becomes alerts and markers the operator can prioritize.',
-  'OPERATÖR EĞİTİM DENEYİMİ': 'OPERATOR TRAINING EXPERIENCE',
-  'SİMÜLASYON & EĞİTİM': 'SIMULATION & TRAINING',
-  "UMAY'ın AR-HUD mantığını gerçek operasyon verisi kullanmadan, simülasyon senaryosu üzerinden deneyimle. Bu alan konsept demo ve eğitim kurgusudur.":
-    'Experience UMAY’s AR-HUD logic through a simulation scenario without real operational data. This is a concept demo and training environment.',
   'orta tık': 'middle click',
   'hareket': 'move',
   'koş': 'sprint',

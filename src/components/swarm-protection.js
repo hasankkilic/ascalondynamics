@@ -35,7 +35,13 @@ const projects = [
     code: 'PROJE 03',
     title: 'Gemiler İçin Çoklu İHA Koruması',
     text: 'Petrol tankerleri ve ticari gemilerin güvenliğine yönelik, gemi çevresinde koordineli hareket eden çoklu İHA ile koruma katmanı.',
-    image: '/images/projects/project-ship.jpg',
+    image: '/images/projects/project-ship-loop-poster.jpg',
+    // Kartta sessiz döngü; "Senaryoyu İzle" ile tam senaryo (sesli) açılır.
+    loop: '/images/projects/project-ship-loop.mp4',
+    film: {
+      src: '/images/projects/ship-defence-full.mp4',
+      poster: '/images/projects/ship-defence-full-poster.jpg',
+    },
     facts: ['3 gerçek İHA ile sürü uçuş gösterimi'],
     next: 'Deniz koşullarına uygunluk değerlendirmesi ve müşteriyle kavram doğrulama (PoC).',
   },
@@ -85,8 +91,19 @@ export function renderSwarmProtection(container) {
               (p) => `
           <article class="project-card reveal" id="${p.id}">
             <div class="project-card-media">
-              <img src="${p.image}" alt="${p.title}" loading="lazy" />
+              ${
+                p.loop
+                  ? `<video class="project-card-video" src="${p.loop}" poster="${p.image}" muted loop playsinline preload="none" aria-label="${p.title}"></video>`
+                  : `<img src="${p.image}" alt="${p.title}" loading="lazy" />`
+              }
               <span class="project-card-stage"><span class="hud-status-dot" aria-hidden="true"></span>${p.stage}</span>
+              ${
+                p.film
+                  ? `<button class="project-card-play" type="button" data-film-src="${p.film.src}" data-film-poster="${p.film.poster}" data-film-title="${p.title}">
+                <span class="project-card-play-icon" aria-hidden="true">▶</span>Senaryoyu İzle
+              </button>`
+                  : ''
+              }
             </div>
             <div class="project-card-body">
               <span class="project-card-code">${p.code}</span>
@@ -105,10 +122,75 @@ export function renderSwarmProtection(container) {
             .join('')}
         </div>
       </div>
+
+      <dialog class="film-dialog" aria-labelledby="film-dialog-title">
+        <div class="film-dialog-frame">
+          <div class="film-dialog-head">
+            <span class="film-dialog-title" id="film-dialog-title"></span>
+            <button class="film-dialog-close" type="button" aria-label="Kapat">✕</button>
+          </div>
+          <video class="film-dialog-video" controls playsinline preload="none"></video>
+        </div>
+      </dialog>
     </section>
   `;
 
   initSwarmVideo(container);
+  initCardLoops(container);
+  initFilmDialog(container);
+}
+
+/** Kart döngü videoları yalnızca görünümdeyken oynar. */
+function initCardLoops(container) {
+  const videos = container.querySelectorAll('.project-card-video');
+  if (!videos.length) return;
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  if (!('IntersectionObserver' in window)) {
+    videos.forEach((v) => v.play().catch(() => {}));
+    return;
+  }
+
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach(({ target, isIntersecting }) => {
+        if (isIntersecting) target.play().catch(() => {});
+        else target.pause();
+      });
+    },
+    { threshold: 0.3 }
+  );
+  videos.forEach((v) => observer.observe(v));
+}
+
+/** "Senaryoyu İzle" → tam senaryo videosunu sesli olarak büyük oynatıcıda açar. */
+function initFilmDialog(container) {
+  const dialog = container.querySelector('.film-dialog');
+  if (!dialog || typeof dialog.showModal !== 'function') return;
+  const video = dialog.querySelector('.film-dialog-video');
+  const title = dialog.querySelector('.film-dialog-title');
+
+  container.querySelectorAll('.project-card-play').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      title.textContent = btn.closest('.project-card')?.querySelector('.project-card-title')?.textContent || '';
+      video.poster = btn.dataset.filmPoster || '';
+      video.src = btn.dataset.filmSrc;
+      dialog.showModal();
+      video.play().catch(() => {});
+    });
+  });
+
+  const close = () => dialog.close();
+  dialog.querySelector('.film-dialog-close').addEventListener('click', close);
+  // Çerçeve dışına (arka plana) tıklayınca kapan.
+  dialog.addEventListener('click', (event) => {
+    if (event.target === dialog) close();
+  });
+  dialog.addEventListener('close', () => {
+    video.pause();
+    video.removeAttribute('src');
+    video.load();
+  });
 }
 
 /** Video yalnızca görünümdeyken oynar; hareket azaltma tercihinde poster kalır. */

@@ -32,7 +32,7 @@ export const vehicles = [
   {
     id: 'argus',
     codeName: 'ARGUS',
-    model: '6 Rotorlu Destek İHA’sı',
+    model: 'Silahlı Destek Dronu',
     mission:
       'Sahadaki unsurlara havadan destek vermek üzere tasarlanan, yük taşıma kapasiteli çok rotorlu platform. Gövde altı modüler bağlantıyla farklı görev yüklerini taşır.',
     features: ['Gövde Altı Modüler Yük', 'Dikey Kalkış', 'Sürü Mimarisi Uyumu'],
