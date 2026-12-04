@@ -45,6 +45,11 @@ export const englishMeta = {
     description:
       'Ascalon Dynamics develops modular, mission-configurable UAV platforms for reconnaissance, surveillance, and field support.',
   },
+  'ar-ge.html': {
+    title: 'R&D Projects | Ascalon Dynamics',
+    description:
+      'Ascalon Dynamics R&D projects: swarm UAV, autonomous guidance, and net-capture work to protect critical assets such as energy facilities, ships, and airports against unauthorized drones.',
+  },
   'gcs.html': {
     title: 'GCS | Ascalon Dynamics',
     description:
@@ -109,6 +114,7 @@ export function englishHtml(html, fileName) {
     .replaceAll('href="/insansiz-araclar.html"', 'href="/en/insansiz-araclar.html"')
     .replaceAll('href="/umay.html"', 'href="/en/umay.html"')
     .replaceAll('href="/gcs.html"', 'href="/en/gcs.html"')
+    .replaceAll('href="/ar-ge.html"', 'href="/en/ar-ge.html"')
     .replaceAll('href="/yapay-zeka-yazilim.html"', 'href="/en/yapay-zeka-yazilim.html"')
     .replaceAll('href="/kariyer.html"', 'href="/en/kariyer.html"')
     .replaceAll('href="/iletisim.html"', 'href="/en/iletisim.html"');
@@ -163,6 +169,7 @@ export default defineConfig(() => {
           umay: r('./umay.html'),
           insansizAraclar: r('./insansiz-araclar.html'),
           gcs: r('./gcs.html'),
+          arGe: r('./ar-ge.html'),
           yapayZekaYazilim: r('./yapay-zeka-yazilim.html'),
           iletisim: r('./iletisim.html'),
           kariyer: r('./kariyer.html'),

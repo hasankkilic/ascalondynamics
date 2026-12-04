@@ -3,6 +3,7 @@ const english = {
   'İnsansız Araçlar': 'Unmanned Systems',
   'Çevre Birimleri': 'Unmanned Systems',
   'Kontrol Arayüzü': 'GCS',
+  'Ar-Ge': 'R&D',
   'Yapay Zeka': 'AI',
   'Kariyer': 'Careers',
   'KARİYER': 'CAREERS',

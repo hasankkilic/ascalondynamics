@@ -73,7 +73,7 @@ export function renderSolutions(container) {
             </div>
           </a>
 
-          <a class="mission-card mission-card--wide" href="/insansiz-araclar.html#koruma-projeleri" data-mission-card>
+          <a class="mission-card mission-card--wide" href="/ar-ge.html" data-mission-card>
             <video
               class="mission-card-media"
               src="/images/swarm/swarm-protection.mp4"
