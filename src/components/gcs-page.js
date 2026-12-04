@@ -12,38 +12,39 @@ const groundStationSpecs = [
   { label: 'Konum Formatları', value: 'Enlem/boylam ve MGRS askeri grid' },
 ];
 
+// Görseller: Ascalon Ground Station'ın gerçek ekran görüntüleri (Aralık 2026).
 const gcsCapabilities = [
   {
-    title: 'CBS Harita Katmanı',
-    text: 'Uçuş koridoru, görev sınırı, platform konumu ve video pinlerini tek coğrafi görünümde birleştirir.',
-    status: 'Harita senkronize',
-    image: '/images/gcs/gcs-ui-overview.png',
-    alt: 'CBS haritası, platform konumları ve operasyon durumunu gösteren kontrol arayüzü',
-    points: ['Canlı platform konumu', 'Görev alanı ve rota katmanları', 'Video ve olay işaretleri'],
+    title: 'Uçuş Ekranı',
+    text: 'Birincil uçuş göstergesi, harita ile 3B arazi görünümü, görev ilerlemesi, uçuş öncesi hazırlık listesi ve komut paneli tek ekranda.',
+    status: 'Canlı telemetri',
+    image: '/images/gcs/gcs-ui-flight.jpg',
+    alt: 'Ascalon Ground Station uçuş ekranı: yapay ufuk, harita, 3B arazi görünümü ve komut paneli',
+    points: ['Yapay ufuk, hız ve irtifa şeritleri', 'Harita + 3B arazi yan yana görünüm', 'Hazırlık listesi ve onaylı komutlar'],
   },
   {
-    title: 'Video Yönetim Ekranı',
-    text: 'EO/IR yayınları, kayıt durumu, snapshot ve olay etiketlerini operatörün aynı ekranda takip etmesini sağlar.',
-    status: 'Akışlar hazır',
-    image: '/images/gcs/gcs-ui-cbs-video.png',
-    alt: 'CBS haritası ile EO ve IR video akışlarını birleştiren kontrol arayüzü',
-    points: ['EO/IR yayın seçimi', 'Kayıt ve anlık görüntü', 'Olay bazlı etiketleme'],
+    title: 'Görev Planlama',
+    text: 'Harita üzerinde kalkış, waypoint, loiter, iniş ve RTL adımlarıyla görev oluşturma; yüklemeden önce arazi ve rota denetimi.',
+    status: 'Görev yüklendi',
+    image: '/images/gcs/gcs-ui-plan.jpg',
+    alt: 'Ascalon Ground Station görev planlama ekranı: waypoint tablosu ve harita üzerinde rota',
+    points: ['Waypoint, geofence ve rally noktaları', 'Tarama (survey) rotası üretimi', 'Arazi açıklığı ve rota denetimi'],
   },
   {
-    title: 'Sensör ve Telemetri',
-    text: 'GNSS, IMU, payload, bağlantı kalitesi ve sensör füzyonu skorlarını canlı durum panellerine dönüştürür.',
-    status: 'Telemetri aktif',
-    image: '/images/gcs/gcs-ui-sensors.png',
-    alt: 'Sensör sağlığı ve telemetri değerlerini gösteren kontrol arayüzü',
-    points: ['Bağlantı ve sensör sağlığı', 'Canlı payload değerleri', 'Füzyon güven skorları'],
+    title: 'Telemetri ve Analiz',
+    text: 'Canlı telemetri grafikleri, araç üstü uçuş kayıtlarının indirilmesi ve kara kutu oynatıcı ile uçuş sonrası değerlendirme.',
+    status: 'Kayıt aktif',
+    image: '/images/gcs/gcs-ui-analysis.jpg',
+    alt: 'Ascalon Ground Station analiz ekranı: irtifa, yer hızı ve batarya grafikleri',
+    points: ['İrtifa, hız ve batarya grafikleri', 'Uçuş kayıtları ve kara kutu oynatıcı', 'CSV olarak dışa aktarma'],
   },
   {
-    title: 'Komut ve Görev Kontrolü',
-    text: 'Rota güncelleme, orbit, hold, video pin ve güvenli dönüş gibi komutları onay akışıyla yönetir.',
-    status: 'Komut hattı açık',
-    image: '/images/gcs/gcs-ui-commands.png',
-    alt: 'Komut akışı, rota önizleme ve görev kontrolünü gösteren kontrol arayüzü',
-    points: ['Güvenli komut onayı', 'Görev ve rota güncelleme', 'ACK/NACK durum takibi'],
+    title: 'Kurulum ve Güvenlik',
+    text: 'RC kaybı, yer istasyonu bağlantısı ve batarya failsafe ayarları tek ekranda; her değişiklik araçtan geri okunarak doğrulanır.',
+    status: 'Failsafe etkin',
+    image: '/images/gcs/gcs-ui-failsafe.jpg',
+    alt: 'Ascalon Ground Station kurulum ekranı: RC, yer istasyonu ve batarya failsafe ayarları',
+    points: ['RC, bağlantı ve batarya failsafe', 'Uçuş modları ve RC kalibrasyonu', 'Doğrulamalı parametre yazımı'],
   },
 ];
 
@@ -52,7 +53,7 @@ export function renderGcsPage(container) {
 
   container.innerHTML = `
     <section class="gcs-hero" aria-labelledby="gcs-hero-title">
-      <img class="gcs-hero-bg" src="/images/gcs/gcs-ui-overview.png" alt="" aria-hidden="true" />
+      <img class="gcs-hero-bg" src="/images/gcs/gcs-ui-hero.jpg" alt="" aria-hidden="true" />
       <div class="gcs-hero-inner">
         <div class="gcs-hero-copy reveal">
           <div class="eyebrow-tag">
@@ -78,7 +79,7 @@ export function renderGcsPage(container) {
           </div>
           <h2 class="gcs-section-title" id="gcs-overview-title">Canlı telemetri,<br />görev planlama ve<br />çok platformlu<br />koordinasyon</h2>
         </div>
-        <p class="gcs-section-lead">Arayüz, operatörün harita, video, sensör ve komut panelleri arasında kopmadan çalışması için tasarlanmıştır. Görseller gerçek uygulama ekranı hissinde hazırlanmış konsept UI görüntüleridir.</p>
+        <p class="gcs-section-lead">Arayüz, operatörün harita, uçuş göstergesi, telemetri ve komut panelleri arasında kopmadan çalışması için tasarlanmıştır. Sayfadaki görseller Ascalon Ground Station'ın gerçek ekran görüntüleridir.</p>
       </div>
     </section>
 
