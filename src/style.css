@@ -288,11 +288,13 @@ ul {
   display: none;
   flex-direction: column;
   justify-content: space-between;
-  width: 26px;
-  height: 18px;
+  /* Dokunma alanı 44×44; çizgiler yine 26×18 alanda (padding içinde). */
+  width: 44px;
+  height: 44px;
+  margin-right: -9px;
   background: transparent;
   border: none;
-  padding: 0;
+  padding: 13px 9px;
   cursor: pointer;
   z-index: 1001;
 }
@@ -734,6 +736,20 @@ ul {
   .language-switch {
     margin-left: auto;
     margin-right: 20px;
+  }
+}
+
+/* Tablet: menü hamburgerde, ama birincil CTA çubukta kompakt hâlde kalır. */
+@media (min-width: 761px) and (max-width: 1240px) {
+  .header-cta {
+    display: inline-flex;
+    margin-left: auto;
+    padding: 8px 14px;
+    font-size: 0.76rem;
+  }
+
+  .language-switch {
+    margin-left: 16px;
   }
 }
 
@@ -2495,6 +2511,22 @@ ul {
 @media (max-width: 640px) {
   .uav-lineup-list {
     grid-auto-columns: 74%;
+  }
+}
+
+/* Kaydırma ipucu: yatay şerit açıkken görünen sayaç (ör. 2 / 5). */
+.uav-lineup-count {
+  display: none;
+  margin: 12px 0 0;
+  color: var(--text-secondary);
+  font-size: 0.82rem;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.08em;
+}
+
+@media (max-width: 1100px) {
+  .uav-lineup-count {
+    display: block;
   }
 }
 

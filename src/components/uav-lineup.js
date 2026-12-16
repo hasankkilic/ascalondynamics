@@ -62,7 +62,33 @@ export function renderUavLineup(container) {
 
         <ul class="uav-lineup-list">${vehicles.map(lineupCard).join('')}
         </ul>
+        <p class="uav-lineup-count" aria-hidden="true"><span data-uav-count>1</span> / ${vehicles.length}</p>
       </div>
     </section>
   `;
+
+  initLineupCount(container);
+}
+
+/**
+ * Dar ekranda şerit yatay kayar; sayaç en solda tam görünen kartın sırasını
+ * gösterir. Geniş ekranda sayaç CSS ile gizlidir.
+ */
+function initLineupCount(container) {
+  const list = container.querySelector('.uav-lineup-list');
+  const count = container.querySelector('[data-uav-count]');
+  if (!list || !count) return;
+  const items = [...list.children];
+  let frame = 0;
+  const update = () => {
+    frame = 0;
+    const left = list.getBoundingClientRect().left;
+    const index = items.findIndex((item) => item.getBoundingClientRect().right > left + 8);
+    // Sona gelindiyse son kartın sırası gösterilir.
+    const atEnd = list.scrollLeft + list.clientWidth >= list.scrollWidth - 2;
+    count.textContent = String(atEnd ? items.length : Math.max(index, 0) + 1);
+  };
+  list.addEventListener('scroll', () => {
+    if (!frame) frame = requestAnimationFrame(update);
+  }, { passive: true });
 }
