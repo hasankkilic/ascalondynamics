@@ -789,6 +789,13 @@ ul {
   animation: hud-blink 1.2s infinite;
 }
 
+/* Ana sayfadaki etiket satırlarında nokta sabit durur: bu etiketler bir
+   kategori bildirir, canlı bir durum değil. (Gerçek aşama gösteren
+   .project-card-stage / .umay-specs-stage noktaları etkilenmez.) */
+.hud-status .hud-status-dot {
+  animation: none;
+}
+
 .hud-tag {
   color: var(--text-gray-dim);
   opacity: 0.85;
@@ -811,6 +818,10 @@ ul {
   line-height: 1.85;
 }
 
+.hud-card-text:last-child {
+  margin-bottom: 0;
+}
+
 .hud-card-stat {
   display: flex;
   align-items: center;
@@ -828,10 +839,6 @@ ul {
   color: var(--accent-cyan);
   font-size: 0.85rem;
   letter-spacing: 0.06em;
-}
-
-.hud-card--problem .hud-card-stat b {
-  color: var(--accent-danger);
 }
 
 @media (prefers-reduced-motion: reduce) {

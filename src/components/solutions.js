@@ -12,7 +12,7 @@ export function renderSolutions(container) {
       <div class="solutions-inner">
         <div class="eyebrow-tag">
           <span class="eyebrow-tag-dot" aria-hidden="true"></span>
-          AKTİF SİSTEMLER
+          ÜRÜN AİLESİ
         </div>
         <h2 class="solutions-title" id="solutions-title">ÇÖZÜMLERİMİZ</h2>
 
@@ -34,7 +34,7 @@ export function renderSolutions(container) {
             <span class="hud-corner hud-corner--br" aria-hidden="true"></span>
             <div class="mission-card-body">
               <div class="mission-card-head">
-                <span class="hud-status"><span class="hud-status-dot" aria-hidden="true"></span>CANLI</span>
+                <span class="hud-status"><span class="hud-status-dot" aria-hidden="true"></span>GİYİLEBİLİR SİSTEM</span>
                 <span class="hud-tag">MODÜL 01</span>
               </div>
               <span class="mission-card-kicker">AR-HUD · SENSÖR FÜZYONU</span>
@@ -61,7 +61,7 @@ export function renderSolutions(container) {
             <span class="hud-corner hud-corner--br" aria-hidden="true"></span>
             <div class="mission-card-body">
               <div class="mission-card-head">
-                <span class="hud-status"><span class="hud-status-dot" aria-hidden="true"></span>AKTİF</span>
+                <span class="hud-status"><span class="hud-status-dot" aria-hidden="true"></span>HAVA PLATFORMU</span>
                 <span class="hud-tag">MODÜL 02</span>
               </div>
               <span class="mission-card-kicker">UAV · VTOL · SUAS</span>
