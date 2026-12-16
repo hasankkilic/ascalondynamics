@@ -401,20 +401,75 @@ ul {
   );
 }
 
+/* Ana sayfa hero'su: sabit yükseklik yerine en az bir ekran; içerik akışta
+   durur, böylece kısa (yatay telefon) ekranlarda taşmaz, hero büyür.
+   Video ve zemin mutlak konumda arkada kalır. */
+.hero--home {
+  display: flex;
+  height: auto;
+  min-height: calc(100vh - var(--header-h));
+  min-height: calc(100svh - var(--header-h));
+}
+
 /* Hero içeriği: slogan, değer önermesi ve birincil CTA tek blokta. */
 .hero-content {
-  position: absolute;
-  inset: 0;
+  position: relative;
+  flex: 1;
   z-index: 3;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   gap: clamp(16px, 2.2vw, 28px);
-  padding: 0 clamp(20px, 5vw, 56px) clamp(32px, 6vh, 72px);
+  padding: clamp(32px, 6vh, 72px) clamp(20px, 5vw, 56px);
   text-align: center;
   /* metnin arkasında hafif bir koyulaştırma; video kenarlarda görünür kalır */
   background: radial-gradient(ellipse 60% 48% at 50% 46%, rgba(8, 6, 4, 0.5), rgba(8, 6, 4, 0) 70%);
+}
+
+/* Telefon ve dikey ekran: 16:9 video dikey alanda ya küçük bir şerit
+   (contain) ya da radar ve kamera kutularını kesen bir kırpma (cover) olur.
+   Bunun yerine video üstte tam genişlikte, kendi oranında ve kırpılmadan
+   durur; slogan, önerme ve CTA altında koyu zeminde yer alır. */
+@media (max-width: 760px), (orientation: portrait) {
+  .hero--home {
+    flex-direction: column;
+    min-height: 0;
+  }
+
+  .hero--home .hero-video--main {
+    position: relative;
+    top: auto;
+    left: auto;
+    transform: none;
+    flex: none;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+  }
+
+  .hero--home .hero-overlay {
+    display: none;
+  }
+
+  .hero--home .hero-content {
+    flex: none;
+    gap: 18px;
+    padding: 32px clamp(20px, 5vw, 56px) 40px;
+    background: linear-gradient(180deg, rgba(8, 6, 4, 0.78), rgba(8, 6, 4, 0.9));
+  }
+
+  .hero--home .hero-title {
+    font-size: clamp(1.7rem, 8vw, 3.2rem);
+    letter-spacing: 0.08em;
+  }
+
+  .hero--home .hero-cta {
+    width: 100%;
+    max-width: 360px;
+    justify-content: center;
+    min-height: 48px;
+  }
 }
 
 .hero-title {
