@@ -778,9 +778,8 @@ ul {
    Responsive
    ========================================================================== */
 
-/* Nav (Yapay Zekâ dahil 6 öğe) + CTA + EN tek satıra ~1400px'te sığar;
-   altında hamburger menü. */
-@media (max-width: 1400px) {
+/* Nav + CTA tek satıra ~1230px'te sığar; altında hamburger menü. */
+@media (max-width: 1240px) {
   .nav-desktop,
   .header-cta {
     display: none;
@@ -796,8 +795,8 @@ ul {
   }
 }
 
-/* Tablet ve dar masaüstü: menü hamburgerde, ama birincil CTA çubukta kompakt hâlde kalır. */
-@media (min-width: 761px) and (max-width: 1400px) {
+/* Tablet: menü hamburgerde, ama birincil CTA çubukta kompakt hâlde kalır. */
+@media (min-width: 761px) and (max-width: 1240px) {
   .header-cta {
     display: inline-flex;
     margin-left: auto;
@@ -810,7 +809,7 @@ ul {
   }
 }
 
-@media (min-width: 1401px) {
+@media (min-width: 1241px) {
   .mobile-menu {
     display: none;
   }
