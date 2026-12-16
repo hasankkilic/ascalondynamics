@@ -16,7 +16,7 @@
   --text-accent: var(--color-orange-ink);
   --text-primary: #1c1d1f;
   --text-secondary: #4c4e53;
-  --text-muted: #7a7c82;
+  --text-muted: #696b71; /* AA: beyaz 5.3:1, #f4f4f5 4.85:1, #f1f2f3 4.75:1 */
   --border-default: rgba(0, 0, 0, 0.12);
   --border-accent: rgba(249, 115, 22, 0.55);
 
@@ -118,8 +118,22 @@ img {
   display: block;
 }
 
+/* Paragrafların son satırında tek kelime kalmasın (destekleyen
+   tarayıcılarda; diğerlerinde etkisiz). */
+p {
+  text-wrap: pretty;
+}
+
 a {
   color: inherit;
+}
+
+/* Temel klavye odağı: tarayıcı varsayılanı yerine sistem turuncusu.
+   Bileşenlere özel :focus-visible kuralları bunun üstüne yazar. */
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--color-orange);
+  outline-offset: 3px;
 }
 
 ul {
@@ -210,6 +224,10 @@ ul {
   transition: width 0.25s ease;
 }
 
+.nav-link[aria-current='page']::after {
+  width: 100%;
+}
+
 .nav-link:hover {
   opacity: 0.85;
 }
@@ -247,8 +265,8 @@ ul {
   flex: 0 0 auto;
   margin-left: clamp(16px, 2vw, 28px);
   padding: 7px 9px;
-  border: 1px solid rgba(255, 255, 255, 0.55);
-  color: var(--text-white);
+  border: 1px solid var(--border-default);
+  color: var(--text-primary);
   font-family: var(--font-body);
   font-size: 0.78rem;
   font-weight: 600;
@@ -260,7 +278,8 @@ ul {
 
 .language-switch:hover,
 .language-switch:focus-visible {
-  background: var(--text-white);
+  border-color: var(--text-primary);
+  background: var(--text-primary);
   color: var(--header-bg);
 }
 
@@ -318,6 +337,8 @@ ul {
   opacity: 1;
   visibility: visible;
   pointer-events: auto;
+  /* açılışta anında görünür: ilk link hemen klavye odağı alabilir */
+  transition: opacity 0.25s ease, visibility 0s;
 }
 
 .mobile-menu ul {
@@ -337,6 +358,10 @@ ul {
   letter-spacing: 0.05em;
   text-transform: uppercase;
   transition: opacity 0.2s ease;
+}
+
+.mobile-nav-link[aria-current='page'] {
+  color: var(--text-accent);
 }
 
 .mobile-nav-link:hover {
@@ -599,14 +624,18 @@ ul {
 
 .footer-inner {
   display: grid;
-  grid-template-columns: 1.6fr 1fr 1fr 1fr;
+  grid-template-columns: 1.6fr 1fr 1fr;
   gap: 40px;
   max-width: 1400px;
   margin: 0 auto;
   padding-bottom: 48px;
 }
 
-.footer-col h4 {
+.footer-inner--legal {
+  grid-template-columns: 1.6fr 1fr 1fr 1fr;
+}
+
+.footer-col h2 {
   margin: 0 0 18px;
   color: var(--text-white);
   font-family: var(--font-body);
@@ -715,7 +744,8 @@ ul {
 }
 
 @media (max-width: 760px) {
-  .footer-inner {
+  .footer-inner,
+  .footer-inner--legal {
     grid-template-columns: 1fr;
     gap: 36px;
   }
@@ -956,7 +986,7 @@ ul {
   gap: 12px;
   margin: 0 0 20px;
   font-family: Consolas, 'Courier New', monospace;
-  font-size: 0.68rem;
+  font-size: 0.75rem;
   letter-spacing: 0.12em;
   text-transform: uppercase;
 }
@@ -989,8 +1019,12 @@ ul {
 }
 
 .hud-tag {
-  color: var(--text-gray-dim);
-  opacity: 0.85;
+  color: var(--text-muted);
+}
+
+/* Koyu medya kartlarında etiket, On-Media renginden türetilir. */
+.mission-card .hud-tag {
+  color: rgba(245, 245, 245, 0.72);
 }
 
 .hud-card-title {
@@ -1021,7 +1055,7 @@ ul {
   padding-top: 16px;
   border-top: 1px solid var(--divider);
   font-family: Consolas, 'Courier New', monospace;
-  font-size: 0.7rem;
+  font-size: 0.75rem;
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--text-gray-dim);
@@ -1152,7 +1186,7 @@ ul {
   gap: 12px;
   margin: 0 0 auto;
   font-family: Consolas, 'Courier New', monospace;
-  font-size: 0.68rem;
+  font-size: 0.75rem;
   letter-spacing: 0.12em;
   text-transform: uppercase;
 }
@@ -1160,7 +1194,7 @@ ul {
 .mission-card-kicker {
   margin: 18px 0 8px;
   font-family: Consolas, 'Courier New', monospace;
-  font-size: 0.68rem;
+  font-size: 0.75rem;
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--text-accent);
@@ -1179,8 +1213,9 @@ ul {
 .mission-card-text {
   margin: 0 0 20px;
   max-width: 420px;
-  color: rgba(245, 245, 245, 0.8);
+  color: rgba(245, 245, 245, 0.92);
   font-size: 0.92rem;
+  text-shadow: 0 1px 12px rgba(0, 0, 0, 0.55);
   line-height: 1.7;
 }
 
@@ -3488,7 +3523,7 @@ select.contact-input option {
 }
 
 /* ==========================================================================
-   Yapay Zeka & Yazılım Katmanı
+   Yapay Zekâ & Yazılım Katmanı
    ========================================================================== */
 
 .ai-hero,

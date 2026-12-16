@@ -11,7 +11,7 @@ colors:
   footer-gray: "#f1f2f3"
   ink: "#1c1d1f"
   ink-secondary: "#4c4e53"
-  ink-muted: "#7a7c82"
+  ink-muted: "#696b71"
   on-media: "#f5f5f5"
   media-night: "#0c0906"
   status-green: "#65d98b"
@@ -142,7 +142,7 @@ One warm signal on a cool, neutral field; every orange pixel should mean somethi
 - **Footer Gray** (#f1f2f3): Footer band.
 - **Ink** (#1c1d1f): Headings and primary text.
 - **Ink Secondary** (#4c4e53): Lead paragraphs and body copy.
-- **Ink Muted** (#7a7c82): Spec labels, captions, placeholders.
+- **Ink Muted** (#696b71): Spec labels, captions, placeholders. Darkened from #7a7c82 so it passes AA on every light surface (white 5.3:1, Field Gray 4.85:1, Footer Gray 4.75:1).
 - **Hairline** (`rgba(0, 0, 0, 0.12)`): The default border and divider.
 - **On-Media** (#f5f5f5): Text only on dark footage and overlays.
 - **Media Night** (#0c0906): Warm near-black behind project and mission media; overlays fade to `rgba(8, 6, 4, 0.94)`.
@@ -252,7 +252,7 @@ A quieter sibling of the Text CTA for optional paths (the UMAY simulator): Ink S
 Full width, translucent white, with a 1px hairline, 0px radius, 12px 14px padding, and Inter 0.95rem. On focus, the outline is removed, the border turns Tactical Orange, and the fill becomes `rgba(249,115,22,0.04)`. Selects use a custom orange chevron. Validation messages are written to a polite live region.
 
 ### Navigation
-The fixed white header has the logo and the "ASCALON DYNAMICS" wordmark on the left and uppercase Inter 500 links (0.92rem, 0.04em) with a 1px underline that grows from left on hover (0.25s). The EN language switch inverts to Ink on focus. The İletişim link is replaced on desktop by the header CTA. Below 1240px a hamburger opens a full menu (with İletişim) and locks body scroll.
+The fixed white header has the logo and the "ASCALON DYNAMICS" wordmark on the left and uppercase Inter 500 links (0.92rem, 0.04em) with a 1px underline that grows from left on hover (0.25s). The current page link carries `aria-current="page"` and keeps its underline at full width (Tactical Orange Ink in the mobile menu). The EN language switch has a hairline border and inverts to Ink on hover and focus. The hamburger declares `aria-controls`; opening the menu moves focus to its first link, and Escape closes it and returns focus to the hamburger. The İletişim link is replaced on desktop by the header CTA. Below 1240px a hamburger opens a full menu (with İletişim) and locks body scroll.
 
 ### Media Hero
 A full-viewport video that behaves as a fixed background with a dark cinematic overlay. On inner pages the Display tagline sits alone at 30% height. On the homepage a centered content block (tagline, statement, hero CTA) sits over a soft radial scrim (`rgba(8,6,4,0.5)` fading out by 70%) so text reads while the footage stays visible at the edges. The homepage hero is at least one screen tall (`100svh` minus the header) and grows with its content, so short landscape phones never clip the text. On phones and any portrait screen (≤760px or `orientation: portrait`) it stacks: the footage sits on top at full width in its own 16:9 ratio, never cropped (cropping would cut the radar and camera insets that carry the evidence), and the tagline, statement, and a full-width hero CTA (min 48px tall) follow on a dark band below. On the homepage, HUD overlays (radar, detection boxes) are part of the footage itself.
@@ -266,7 +266,8 @@ A full-viewport video that behaves as a fixed background with a dark cinematic o
 - **Do** introduce sections with the monospace Eyebrow Tag (0.72rem, 0.28em, uppercase, orange dot).
 - **Do** set names, code names, and section titles in uppercase Orbitron, and set all reading text in sentence case Inter.
 - **Do** put real footage of the hardware in dark, warm-graded media windows with On-Media (#f5f5f5) text.
-- **Do** keep `prefers-reduced-motion` fallbacks for every reveal, tilt, blink, and sweep.
+- **Do** keep `prefers-reduced-motion` fallbacks for every reveal, tilt, blink, sweep, and video (the hero pauses on its poster).
+- **Do** keep functional labels at 0.75rem (12px) or larger, and rely on the base focus ring (2px Tactical Orange outline, 3px offset on every link and button) unless a component defines its own.
 - **Do** label HUD status slots with categories (GİYİLEBİLİR SİSTEM, HAVA PLATFORMU, AR-GE), and keep `hud-blink` only for dots tied to a real, documented stage.
 - **Do** use the real token names (`--color-orange`, `--bg-secondary`, `--text-primary`) in new CSS.
 

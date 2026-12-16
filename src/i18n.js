@@ -4,7 +4,7 @@ const english = {
   'Çevre Birimleri': 'Unmanned Systems',
   'Kontrol Arayüzü': 'GCS',
   'Ar-Ge': 'R&D',
-  'Yapay Zeka': 'AI',
+  'Yapay Zekâ': 'AI',
   'Kariyer': 'Careers',
   'KARİYER': 'CAREERS',
   'İletişim': 'Contact',
@@ -269,8 +269,10 @@ const english = {
   'Tüm platformların tek arayüzden komuta kontrolü için canlı telemetri, görev planlama ve çok platformlu koordinasyon katmanı.':
     'A live telemetry, mission-planning, and multi-platform coordination layer for controlling every platform through one interface.',
   'Yazılım Katmanı': 'Software Layer',
-  'Yapay Zeka & Yazılım Katmanı': 'AI & Software Layer',
-  'Mevcut donanımı yazılım güncellemeleriyle yenileyen AI katmanı; otonom algılama, veri füzyonu ve karar desteğini sahada güncellenebilir hale getirir.':
+  'Yapay Zekâ & Yazılım Katmanı': 'AI & Software Layer',
+  'İHA · DİKEY KALKIŞ · KÜÇÜK İHA': 'UAV · VTOL · SUAS',
+  'YZ ÇEKİRDEĞİ': 'AI CORE',
+  'Mevcut donanımı yazılım güncellemeleriyle yenileyen YZ katmanı; otonom algılama, veri füzyonu ve karar desteğini sahada güncellenebilir hale getirir.':
     'An AI layer that modernizes existing hardware through software updates and makes autonomous perception, data fusion, and decision support field-updatable.',
   'Durumsal Farkındalık': 'Situational Awareness',
   'Sensör Füzyonu & Durumsal Farkındalık': 'Sensor Fusion & Situational Awareness',
@@ -502,7 +504,7 @@ const english = {
   'Ön Yazı (opsiyonel)': 'Cover Letter (optional)',
   'Tam Zamanlı': 'Full Time',
   'Gömülü Yazılım Mühendisi': 'Embedded Software Engineer',
-  'Bilgisayarlı Görü / Yapay Zeka Mühendisi': 'Computer Vision / AI Engineer',
+  'Bilgisayarlı Görü / Yapay Zekâ Mühendisi': 'Computer Vision / AI Engineer',
   'Havacılık Sistemleri Mühendisi (VTOL/UAV)': 'Aerospace Systems Engineer (VTOL/UAV)',
   'Donanım / Elektronik Tasarım Mühendisi': 'Hardware / Electronics Design Engineer',
   'UAV ve AR-HUD sistemlerinin gerçek zamanlı gömülü yazılımlarını geliştirir.':

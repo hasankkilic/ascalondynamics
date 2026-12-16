@@ -18,3 +18,11 @@ renderFinalCta(document.getElementById('final-cta-root'));
 
 initI18n();
 initScrollReveal(document);
+
+// Hareket azaltma tercihinde hero videosu oynamaz, poster sabit kalır.
+if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  document.querySelectorAll('.hero-video').forEach((video) => {
+    video.removeAttribute('autoplay');
+    video.pause();
+  });
+}
