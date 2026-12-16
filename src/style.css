@@ -646,9 +646,10 @@ ul {
   border-radius: 50%;
   background: var(--accent-cyan);
   box-shadow: 0 0 6px rgba(249, 115, 22, 0.9);
-  animation: hud-blink 1.4s infinite;
 }
 
+/* Yanıp sönme yalnızca gerçek bir aşamayı/durumu gösteren noktalar içindir
+   (.hud-status-dot); eyebrow noktası sabit bir işarettir. */
 @keyframes hud-blink {
   50% {
     opacity: 0.25;
@@ -842,7 +843,6 @@ ul {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .eyebrow-tag-dot,
   .hud-status-dot {
     animation: none;
   }

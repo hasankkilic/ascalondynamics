@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-16T09:03:36.013Z",
+  "generatedAt": "2026-12-16T09:34:59.877Z",
   "title": "Design System: Ascalon Dynamics",
   "extensions": {
     "colorMeta": {
@@ -269,8 +269,8 @@
       },
       {
         "name": "hud-blink",
-        "value": "1.4s infinite, 50% opacity .25",
-        "purpose": "Status dot blink."
+        "value": "1.2s infinite, 50% opacity .25",
+        "purpose": "Only for dots tied to a real, documented stage (e.g. MVP TAMAMLANDI). Eyebrow and category dots are static."
       }
     ],
     "breakpoints": [
@@ -322,23 +322,23 @@
       "kind": "custom",
       "refersTo": "label",
       "description": "HUD label that introduces every section.",
-      "html": "<div class=\"ds-eyebrow\"><span class=\"ds-eyebrow-dot\"></span>SAHA RAPORU — CANLI VERİ AKIŞI</div>",
-      "css": ".ds-eyebrow{display:flex;align-items:center;gap:9px;font-family:Consolas,'Courier New',monospace;font-size:.72rem;letter-spacing:.28em;text-transform:uppercase;color:#f97316;text-shadow:0 0 8px rgba(249,115,22,.5)}.ds-eyebrow-dot{width:6px;height:6px;border-radius:50%;background:#f97316;box-shadow:0 0 6px rgba(249,115,22,.9);animation:ds-blink 1.4s infinite}@keyframes ds-blink{50%{opacity:.25}}@media (prefers-reduced-motion:reduce){.ds-eyebrow-dot{animation:none}}"
+      "html": "<div class=\"ds-eyebrow\"><span class=\"ds-eyebrow-dot\"></span>SAHA YAKLAŞIMI</div>",
+      "css": ".ds-eyebrow{display:flex;align-items:center;gap:9px;font-family:Consolas,'Courier New',monospace;font-size:.72rem;letter-spacing:.28em;text-transform:uppercase;color:#f97316;text-shadow:0 0 8px rgba(249,115,22,.5)}.ds-eyebrow-dot{width:6px;height:6px;border-radius:50%;background:#f97316;box-shadow:0 0 6px rgba(249,115,22,.9)}"
     },
     {
       "name": "HUD Card",
       "kind": "card",
       "refersTo": "hud-card",
       "description": "Signature panel with corner brackets, mono header, and stat row.",
-      "html": "<article class=\"ds-hud\" tabindex=\"0\"><span class=\"ds-hud-c ds-hud-tl\"></span><span class=\"ds-hud-c ds-hud-br\"></span><div class=\"ds-hud-head\"><span><i class=\"ds-hud-dot\"></i>DURUM: ÇÖZÜLDÜ</span><span>02 / ÇÖZÜM</span></div><h3 class=\"ds-hud-title\">Çözüm</h3><p class=\"ds-hud-text\">Yeni yapay zekâ destekli çözümleri 1-2 hafta içerisinde prototip hâline getiriyoruz.</p><div class=\"ds-hud-stat\"><span>PROTOTİP SÜRESİ</span><b>1–2 HAFTA</b></div></article>",
-      "css": ".ds-hud{position:relative;max-width:420px;padding:34px 30px;background:linear-gradient(180deg,rgba(249,115,22,.05),rgba(249,115,22,0) 45%),rgba(255,255,255,.82);border:1px solid rgba(0,0,0,.12);color:#1c1d1f;font-family:Inter,sans-serif;transition:box-shadow .3s ease,border-color .3s ease}.ds-hud:hover,.ds-hud:focus-visible{box-shadow:0 0 30px rgba(249,115,22,.14);border-color:rgba(249,115,22,.55);outline:none}.ds-hud:active{border-color:#f97316}.ds-hud-c{position:absolute;width:16px;height:16px;border:1.5px solid #f97316;opacity:.75}.ds-hud-tl{top:-1px;left:-1px;border-right:none;border-bottom:none}.ds-hud-br{bottom:-1px;right:-1px;border-left:none;border-top:none}.ds-hud-head{display:flex;justify-content:space-between;font-family:Consolas,monospace;font-size:.68rem;letter-spacing:.12em;color:#7a7c82}.ds-hud-dot{display:inline-block;width:6px;height:6px;margin-right:8px;border-radius:50%;background:#65d98b;box-shadow:0 0 10px rgba(101,217,139,.7)}.ds-hud-title{margin:18px 0 10px;font-family:Orbitron,sans-serif;font-weight:800;letter-spacing:.06em;text-transform:uppercase;font-size:1.3rem}.ds-hud-text{margin:0 0 22px;color:#4c4e53;font-size:.92rem;line-height:1.7}.ds-hud-stat{display:flex;justify-content:space-between;padding-top:14px;border-top:1px dashed rgba(0,0,0,.12);font-family:Consolas,monospace;font-size:.68rem;letter-spacing:.12em;color:#7a7c82}.ds-hud-stat b{color:#f97316}"
+      "html": "<article class=\"ds-hud\" tabindex=\"0\"><span class=\"ds-hud-c ds-hud-tl\"></span><span class=\"ds-hud-c ds-hud-br\"></span><div class=\"ds-hud-head\"><span><i class=\"ds-hud-dot\"></i>ÇEVİK PROTOTİPLEME</span><span>02 / ÇÖZÜM</span></div><h3 class=\"ds-hud-title\">Çözüm</h3><p class=\"ds-hud-text\">Yeni yapay zekâ destekli çözümleri 1-2 hafta içerisinde prototip hâline getiriyoruz.</p><div class=\"ds-hud-stat\"><span>PROTOTİP SÜRESİ</span><b>1–2 HAFTA</b></div></article>",
+      "css": ".ds-hud{position:relative;max-width:420px;padding:34px 30px;background:linear-gradient(180deg,rgba(249,115,22,.05),rgba(249,115,22,0) 45%),rgba(255,255,255,.82);border:1px solid rgba(0,0,0,.12);color:#1c1d1f;font-family:Inter,sans-serif;transition:box-shadow .3s ease,border-color .3s ease}.ds-hud:hover,.ds-hud:focus-visible{box-shadow:0 0 30px rgba(249,115,22,.14);border-color:rgba(249,115,22,.55);outline:none}.ds-hud:active{border-color:#f97316}.ds-hud-c{position:absolute;width:16px;height:16px;border:1.5px solid #f97316;opacity:.75}.ds-hud-tl{top:-1px;left:-1px;border-right:none;border-bottom:none}.ds-hud-br{bottom:-1px;right:-1px;border-left:none;border-top:none}.ds-hud-head{display:flex;justify-content:space-between;font-family:Consolas,monospace;font-size:.68rem;letter-spacing:.12em;color:#7a7c82}.ds-hud-dot{display:inline-block;width:6px;height:6px;margin-right:8px;border-radius:50%;background:#f97316;box-shadow:0 0 6px rgba(249,115,22,.9)}.ds-hud-title{margin:18px 0 10px;font-family:Orbitron,sans-serif;font-weight:800;letter-spacing:.06em;text-transform:uppercase;font-size:1.3rem}.ds-hud-text{margin:0 0 22px;color:#4c4e53;font-size:.92rem;line-height:1.7}.ds-hud-stat{display:flex;justify-content:space-between;padding-top:14px;border-top:1px dashed rgba(0,0,0,.12);font-family:Consolas,monospace;font-size:.68rem;letter-spacing:.12em;color:#7a7c82}.ds-hud-stat b{color:#f97316}"
     },
     {
       "name": "Mission Card",
       "kind": "card",
       "refersTo": "mission-card",
       "description": "Dark media window with bottom-aligned content and orange glow on hover.",
-      "html": "<a class=\"ds-mission\" href=\"#\"><div class=\"ds-mission-body\"><span class=\"ds-mission-kicker\">GİYİLEBİLİR SİSTEM</span><h3 class=\"ds-mission-title\">UMAY</h3><p class=\"ds-mission-text\">Kask üstü AR sistemi; termal, optik ve İHA beslemelerini tek görüş alanında birleştirir.</p><span class=\"ds-mission-cta\">Simülasyonu Başlat →</span></div></a>",
+      "html": "<a class=\"ds-mission\" href=\"#\"><div class=\"ds-mission-body\"><span class=\"ds-mission-kicker\">AR-HUD · SENSÖR FÜZYONU</span><h3 class=\"ds-mission-title\">UMAY</h3><p class=\"ds-mission-text\">Kask üstü AR sistemi; termal, optik ve İHA beslemelerini tek görüş alanında birleştirir.</p><span class=\"ds-mission-cta\">Simülasyonu Başlat →</span></div></a>",
       "css": ".ds-mission{position:relative;display:block;max-width:460px;min-height:320px;border:1px solid rgba(249,115,22,.22);text-decoration:none;color:#f5f5f5;background:linear-gradient(180deg,rgba(15,9,5,.15) 0%,rgba(12,8,5,.42) 45%,rgba(8,6,4,.94) 100%),#3a2c20;transition:transform .3s ease,border-color .3s ease,box-shadow .3s ease}.ds-mission:hover,.ds-mission:focus-visible{transform:translateY(-4px);border-color:rgba(249,115,22,.6);box-shadow:0 0 40px rgba(249,115,22,.16)}.ds-mission:focus-visible{outline:2px solid #f97316;outline-offset:4px}.ds-mission:active{transform:translateY(-2px)}.ds-mission-body{position:absolute;inset:auto 0 0 0;padding:30px}.ds-mission-kicker{font-family:Consolas,monospace;font-size:.68rem;letter-spacing:.14em;color:#f97316}.ds-mission-title{margin:8px 0 10px;font-family:Orbitron,sans-serif;font-weight:800;letter-spacing:.06em;font-size:1.6rem}.ds-mission-text{margin:0 0 18px;color:rgba(245,245,245,.8);font-family:Inter,sans-serif;font-size:.92rem;line-height:1.7}.ds-mission-cta{font-family:Inter,sans-serif;font-weight:600;font-size:.85rem;letter-spacing:.06em;text-transform:uppercase;color:#f97316}@media (prefers-reduced-motion:reduce){.ds-mission{transition:none}}"
     },
     {
@@ -368,7 +368,7 @@
   ],
   "narrative": {
     "northStar": "The Field HUD",
-    "overview": "The site behaves like the operator's helmet display that UMAY promises: a clean, bright field of view in which only the things that matter get marked. White and near-white surfaces are the open sky. Tactical Orange is the overlay, used for targets, readouts, status, and calls to action. Corner brackets, monospaced data labels, blinking status dots, and scan-line sweeps borrow from heads-up displays, but they sit on a calm, legible page rather than on a dark console.\n\nThe real world enters through media. Hero videos, mission cards, and project imagery are dark, warm, cinematic windows (anthracite with an orange cast) cut into the white field, and white text appears only on top of them. This contrast between a light interface and dark footage of real hardware is the system's signature: interface is light, evidence is dark.\n\nThe system explicitly rejects the dark \"gamer\" military look: all-black backgrounds, neon green, camouflage, and game-UI chrome. HUD vocabulary is an accent on a readable page, never a costume.",
+    "overview": "The site behaves like the operator's helmet display that UMAY promises: a clean, bright field of view in which only the things that matter get marked. White and near-white surfaces are the open sky. Tactical Orange is the overlay, used for targets, readouts, status, and calls to action. Corner brackets, monospaced data labels, signal dots, and scan-line sweeps borrow from heads-up displays, but they sit on a calm, legible page rather than on a dark console.\n\nThe real world enters through media. Hero videos, mission cards, and project imagery are dark, warm, cinematic windows (anthracite with an orange cast) cut into the white field, and white text appears only on top of them. This contrast between a light interface and dark footage of real hardware is the system's signature: interface is light, evidence is dark.\n\nThe system explicitly rejects the dark \"gamer\" military look: all-black backgrounds, neon green, camouflage, and game-UI chrome. HUD vocabulary is an accent on a readable page, never a costume.",
     "keyCharacteristics": [
       "Light field (white / #f4f4f5) with a single accent, Tactical Orange.",
       "Square geometry everywhere; the only round shapes are status dots.",
@@ -394,6 +394,11 @@
         "section": "colors"
       },
       {
+        "name": "The Honest Signal Rule",
+        "body": "HUD labels and dots name a category, never a state the site cannot verify. Words like CANLI, AKTİF, or ÇÖZÜLDÜ and blinking dots are reserved for a real, documented stage (for example \"MVP TAMAMLANDI\"); every other dot stays still.",
+        "section": "colors"
+      },
+      {
         "name": "The Readout Rule",
         "body": "Uppercase and wide tracking belong to Orbitron names and monospace labels. Sentences (leads, body, the value statement) are never set in uppercase.",
         "section": "typography"
@@ -416,6 +421,7 @@
       "**Do** set names, code names, and section titles in uppercase Orbitron, and set all reading text in sentence case Inter.",
       "**Do** put real footage of the hardware in dark, warm-graded media windows with On-Media (#f5f5f5) text.",
       "**Do** keep `prefers-reduced-motion` fallbacks for every reveal, tilt, blink, and sweep.",
+      "**Do** label HUD status slots with categories (GİYİLEBİLİR SİSTEM, HAVA PLATFORMU, AR-GE), and keep `hud-blink` only for dots tied to a real, documented stage.",
       "**Do** use the real token names (`--color-orange`, `--bg-secondary`, `--text-primary`) in new CSS."
     ],
     "donts": [
@@ -425,7 +431,8 @@
       "**Don't** introduce a second accent hue, red error colors, or use Status Green beyond tiny live indicators.",
       "**Don't** create filled orange buttons; CTAs are outline or text.",
       "**Don't** set body sentences or the value statement in uppercase or in Orbitron.",
-      "**Don't** trust legacy alias names: `--accent-cyan` is orange and `--surface-dark` is light gray."
+      "**Don't** trust legacy alias names: `--accent-cyan` is orange and `--surface-dark` is light gray.",
+      "**Don't** use CANLI, AKTİF, ÇÖZÜLDÜ or similar status words, invented readouts (\"GECİKME RİSKİ: YÜKSEK\"), or blinking dots to imply that a system is live or deployed."
     ]
   }
 }

@@ -111,7 +111,7 @@ components:
 
 **Creative North Star: "The Field HUD"**
 
-The site behaves like the operator's helmet display that UMAY promises: a clean, bright field of view in which only the things that matter get marked. White and near-white surfaces are the open sky. Tactical Orange is the overlay, used for targets, readouts, status, and calls to action. Corner brackets, monospaced data labels, blinking status dots, and scan-line sweeps borrow from heads-up displays, but they sit on a calm, legible page rather than on a dark console.
+The site behaves like the operator's helmet display that UMAY promises: a clean, bright field of view in which only the things that matter get marked. White and near-white surfaces are the open sky. Tactical Orange is the overlay, used for targets, readouts, status, and calls to action. Corner brackets, monospaced data labels, signal dots, and scan-line sweeps borrow from heads-up displays, but they sit on a calm, legible page rather than on a dark console.
 
 The real world enters through media. Hero videos, mission cards, and project imagery are dark, warm, cinematic windows (anthracite with an orange cast) cut into the white field, and white text appears only on top of them. This contrast between a light interface and dark footage of real hardware is the system's signature: interface is light, evidence is dark.
 
@@ -146,7 +146,7 @@ One warm signal on a cool, neutral field; every orange pixel should mean somethi
 - **Media Night** (#0c0906): Warm near-black behind project and mission media; overlays fade to `rgba(8, 6, 4, 0.94)`.
 
 ### Status
-- **Status Green** (#65d98b): Live or OK indicators only (blinking dots and their glow). Never used as a brand color.
+- **Status Green** (#65d98b): Live or OK indicators only (status dots and their glow). Never used as a brand color.
 
 ### Named Rules
 **The One Signal Rule.** Tactical Orange is the only accent hue. Risk uses the deep orange, not red, and green is reserved for tiny status dots.
@@ -154,6 +154,8 @@ One warm signal on a cool, neutral field; every orange pixel should mean somethi
 **The Light Interface, Dark Evidence Rule.** Interface surfaces stay light. Dark surfaces exist only behind real footage or imagery, and On-Media text appears only there.
 
 **The Legacy Alias Rule.** `src/style.css` keeps backward-compatible aliases whose names lie: `--accent-cyan` is Tactical Orange, `--surface-dark` is Field Gray, `--text-white` is Ink, `--accent-danger` is Tactical Orange Deep. New code uses the real names (`--color-orange`, `--bg-secondary`, `--text-primary`); never read an alias name as its literal color.
+
+**The Honest Signal Rule.** HUD labels and dots name a category, never a state the site cannot verify. Words like CANLI, AKTİF, or ÇÖZÜLDÜ and blinking dots are reserved for a real, documented stage (for example "MVP TAMAMLANDI"); every other dot stays still.
 
 ## Typography
 
@@ -192,7 +194,7 @@ The system is flat. Depth comes from hairline borders, alternating gray bands, a
 **Shadow Vocabulary**
 - **Orange glow** (`0 0 40px rgba(249, 115, 22, 0.16)`): Hover and focus state of mission cards. Resting cards have no shadow.
 - **HUD halo** (`0 0 30px rgba(249, 115, 22, 0.14)`): Hover on HUD cards.
-- **Signal dot** (`0 0 6px rgba(249, 115, 22, 0.9)`): Blinking status dots; green dots use `0 0 10–12px rgba(101, 217, 139, 0.7)`.
+- **Signal dot** (`0 0 6px rgba(249, 115, 22, 0.9)`): Eyebrow and category dots (static); green stage dots use `0 0 10–12px rgba(101, 217, 139, 0.7)`.
 - **Text glow** (`text-shadow: 0 0 8px rgba(249, 115, 22, 0.5)`): Eyebrow labels and code names.
 
 HUD cards also tilt toward the pointer (perspective 1000px, up to ±4°). The tilt is disabled for touch input and `prefers-reduced-motion`.
@@ -219,7 +221,7 @@ Outlined, square, and quiet until touched.
 - There is no filled primary button. Orange is always outline or text.
 
 ### Eyebrow Tag
-The HUD label that introduces every section: a Consolas 0.72rem uppercase line with 0.28em tracking in Tactical Orange with a soft glow, led by a 6px blinking orange dot (1.4s `hud-blink`).
+The HUD label that introduces every section: a Consolas 0.72rem uppercase line with 0.28em tracking in Tactical Orange with a soft glow, led by a static 6px orange dot. The dot is a marker, not a liveness signal, so it never blinks.
 
 ### HUD Card
 The signature component (Problem / Solution panel). It has a translucent white body (`rgba(255,255,255,0.82)`) with a faint orange top wash, a 1px hairline, and orange corner brackets (deep orange on the Problem variant). Inside: a monospace header row holding a status with a dot and an index tag (`01 / PROBLEM`), an Orbitron title, body text, and a footer stat row (mono label left, bold orange value right). It tilts with the pointer and glows on hover.
@@ -251,6 +253,7 @@ A full-viewport video that behaves as a fixed background with a dark cinematic o
 - **Do** set names, code names, and section titles in uppercase Orbitron, and set all reading text in sentence case Inter.
 - **Do** put real footage of the hardware in dark, warm-graded media windows with On-Media (#f5f5f5) text.
 - **Do** keep `prefers-reduced-motion` fallbacks for every reveal, tilt, blink, and sweep.
+- **Do** label HUD status slots with categories (GİYİLEBİLİR SİSTEM, HAVA PLATFORMU, AR-GE), and keep `hud-blink` only for dots tied to a real, documented stage.
 - **Do** use the real token names (`--color-orange`, `--bg-secondary`, `--text-primary`) in new CSS.
 
 ### Don't:
@@ -261,3 +264,4 @@ A full-viewport video that behaves as a fixed background with a dark cinematic o
 - **Don't** create filled orange buttons; CTAs are outline or text.
 - **Don't** set body sentences or the value statement in uppercase or in Orbitron.
 - **Don't** trust legacy alias names: `--accent-cyan` is orange and `--surface-dark` is light gray.
+- **Don't** use CANLI, AKTİF, ÇÖZÜLDÜ or similar status words, invented readouts ("GECİKME RİSKİ: YÜKSEK"), or blinking dots to imply that a system is live or deployed.
