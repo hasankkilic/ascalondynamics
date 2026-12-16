@@ -19,12 +19,15 @@ renderFinalCta(document.getElementById('final-cta-root'));
 initI18n();
 initScrollReveal(document);
 
-// Hareket azaltma tercihinde hero videosu oynamaz, poster sabit kalır.
+// Hero videosu HTML'de preload="none" ve autoplay olmadan gelir. Hareket
+// azaltma tercihi yoksa burada yüklenip başlatılır; tercih varsa hiç
+// indirilmez, poster sabit kalır.
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-if (reduceMotion) {
+if (!reduceMotion) {
   document.querySelectorAll('.hero-video').forEach((video) => {
-    video.removeAttribute('autoplay');
-    video.pause();
+    video.preload = 'auto';
+    video.autoplay = true;
+    video.play().catch(() => {});
   });
 }
 

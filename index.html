@@ -50,15 +50,17 @@
         <div class="hero-backdrop" aria-hidden="true"></div>
         <!-- Hız (1.5x) dosyaya işlenmiştir; JS ile playbackRate ayarlanmaz.
              Masaüstü kaynağı önce gelir: <source media> desteklemeyen
-             tarayıcılar ilk kaynağı seçer. -->
+             tarayıcılar ilk kaynağı seçer.
+             preload="none" ve autoplay yok: video src/main.js'te, yalnızca
+             hareket azaltma tercihi yoksa yüklenip başlatılır. Tercih varsa
+             (ya da JS yoksa) yalnızca poster iner. -->
         <video
           class="hero-video hero-video--main"
           aria-hidden="true"
-          autoplay
           muted
           loop
           playsinline
-          preload="auto"
+          preload="none"
           poster="/images/umay/umay-live-1-hero-poster.jpg"
         >
           <source src="/images/umay/umay-live-1-hero.mp4" type="video/mp4" media="(min-width: 761px)" />
