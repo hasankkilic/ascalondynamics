@@ -43,7 +43,12 @@
 
   --font-display: 'Orbitron', sans-serif;
   --font-body: 'Inter', sans-serif;
-  --header-h: 84px;
+  --header-h: 72px;
+  /* Sayfa içerik konteyneri: en fazla 1100px, yanlarda gutter. Header ve
+     Ürünler paneli aynı çizgileri kullanır. */
+  --gutter-x: clamp(20px, 5vw, 56px);
+  --container: 1100px;
+  --container-pad: max(var(--gutter-x), calc((100% - var(--container)) / 2));
 }
 
 /* Koyu medya yüzeylerinde vurgu metni açık mavi (koyu zeminde 7.4:1);
@@ -178,9 +183,10 @@ ul {
   z-index: 1000;
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: flex-start;
   height: var(--header-h);
-  padding: 0 clamp(20px, 5vw, 56px);
+  /* İçerik konteyneriyle aynı sol ve sağ çizgi (1100px ortada, dar ekranda gutter). */
+  padding: 0 var(--container-pad);
   background: var(--header-bg);
   font-family: var(--font-body);
   color: var(--text-white);
@@ -195,7 +201,7 @@ ul {
 }
 
 .brand-logo {
-  height: 44px;
+  height: 36px;
   width: auto;
 }
 
@@ -208,9 +214,10 @@ ul {
   white-space: nowrap;
 }
 
+/* Menü logonun hemen sağında, sola hizalı; sağ grup (EN + buton) en sağa itilir. */
 .nav-desktop {
-  margin: 0 auto;
-  padding: 0 16px;
+  margin: 0 auto 0 clamp(24px, 3vw, 48px);
+  padding: 0;
   align-self: stretch;
 }
 
@@ -291,7 +298,7 @@ ul {
   top: var(--header-h);
   left: 0;
   right: 0;
-  padding: 28px clamp(20px, 5vw, 56px) 36px;
+  padding: 28px var(--container-pad) 36px;
   background: var(--header-bg);
   border-top: 1px solid var(--border-default);
   border-bottom: 1px solid var(--border-default);
@@ -367,17 +374,17 @@ ul {
 .header-cta {
   order: 2;
   flex: 0 0 auto;
-  margin-left: 12px;
+  margin-left: 8px;
   display: inline-flex;
   align-items: center;
-  height: 44px;
-  padding: 0 20px;
+  height: 40px;
+  padding: 0 18px;
   border: 1px solid var(--color-orange);
   background: var(--color-orange);
   color: #fff;
   font-family: var(--font-body);
   font-weight: 600;
-  font-size: 0.9rem;
+  font-size: 0.875rem;
   letter-spacing: 0.01em;
   text-decoration: none;
   white-space: nowrap;
@@ -394,27 +401,30 @@ ul {
   outline-offset: 3px;
 }
 
+/* Dil seçimi: kutu değil, menüyle aynı dilde sade bir metin bağlantısı. */
 .language-switch {
   order: 1;
   flex: 0 0 auto;
-  margin-left: clamp(16px, 2vw, 28px);
-  padding: 7px 9px;
-  border: 1px solid var(--border-default);
-  color: var(--text-primary);
+  display: inline-flex;
+  align-items: center;
+  height: 40px;
+  padding: 0 8px;
+  border: 0;
+  color: var(--text-secondary);
   font-family: var(--font-body);
-  font-size: 0.78rem;
-  font-weight: 600;
-  letter-spacing: 0.12em;
+  font-size: 0.875rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
   line-height: 1;
   text-decoration: none;
-  transition: background 0.2s ease, color 0.2s ease;
+  transition: color 0.2s ease;
 }
 
 .language-switch:hover,
 .language-switch:focus-visible {
-  border-color: var(--text-primary);
-  background: var(--text-primary);
-  color: var(--header-bg);
+  color: var(--text-primary);
+  text-decoration: underline;
+  text-underline-offset: 4px;
 }
 
 /* Hamburger toggle (mobile) */
@@ -907,7 +917,7 @@ ul {
 
   .language-switch {
     margin-left: auto;
-    margin-right: 20px;
+    margin-right: 12px;
   }
 }
 
