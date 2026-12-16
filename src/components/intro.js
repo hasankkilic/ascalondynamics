@@ -40,7 +40,7 @@ export function renderIntro(container) {
             <h3 class="hud-card-title">Çözüm</h3>
             <p class="hud-card-text">Sahadaki operasyonel eksiklikleri hızla tespit ediyor, yeni yapay zekâ destekli çözümleri 1-2 hafta içerisinde prototip hâline getirerek ürünlerin gerçek kullanım değerini teknik olarak değerlendiriyor ve doğruluyoruz.</p>
             <div class="hud-card-stat">
-              <span>PROTOTİP SÜRESİ</span>
+              <span>HEDEF PROTOTİP SÜRESİ</span>
               <b>1–2 HAFTA</b>
             </div>
           </article>

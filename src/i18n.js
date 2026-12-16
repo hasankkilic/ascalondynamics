@@ -47,7 +47,7 @@ const english = {
   'Çözüm': 'Solution',
   'Sahadaki operasyonel eksiklikleri hızla tespit ediyor, yeni yapay zekâ destekli çözümleri 1-2 hafta içerisinde prototip hâline getirerek ürünlerin gerçek kullanım değerini teknik olarak değerlendiriyor ve doğruluyoruz.':
     'We quickly identify operational gaps, prototype new AI-enabled solutions within 1–2 weeks, and technically evaluate and validate their real-world value.',
-  'PROTOTİP SÜRESİ': 'PROTOTYPE TIME',
+  'HEDEF PROTOTİP SÜRESİ': 'TARGET PROTOTYPE TIME',
   '1–2 HAFTA': '1–2 WEEKS',
   'ÜRÜN AİLESİ': 'PRODUCT FAMILY',
   'ÇÖZÜMLERİMİZ': 'OUR SOLUTIONS',
