@@ -26,7 +26,7 @@ export function renderIntro(container) {
               <span class="hud-tag">01 / PROBLEM</span>
             </div>
             <h3 class="hud-card-title">Problem</h3>
-            <p class="hud-card-text">Savunma sanayiinin yüksek kurumsallığı ve ağır işleyişi, zaman zaman sahadaki operasyonel eksikliklerin görülmesini zorlaştırmakta ve yapay zekâ destekli çözüm seçeneklerinin denenmesini yavaşlatmaktadır.</p>
+            <p class="hud-card-text">Kapsamlı savunma programları, güvenilirlik ve ölçek gereği uzun soluklu süreçlerle ilerler. Sahadan gelen yeni ihtiyaçları bu programlara girmeden önce hızla prototipleyip doğrulayan çevik bir katman ise çoğu zaman eksik kalır.</p>
           </article>
 
           <article class="hud-card hud-card--solution" data-hud-card>

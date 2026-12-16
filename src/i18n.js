@@ -38,8 +38,8 @@ const english = {
     'Ascalon Dynamics is an agile technology company that rapidly identifies operational needs and turns them into AI-enabled defense technologies.',
   'SAHA İHTİYACI': 'FIELD NEED',
   'Problem': 'Problem',
-  'Savunma sanayiinin yüksek kurumsallığı ve ağır işleyişi, zaman zaman sahadaki operasyonel eksikliklerin görülmesini zorlaştırmakta ve yapay zekâ destekli çözüm seçeneklerinin denenmesini yavaşlatmaktadır.':
-    'Complex institutional processes in the defense industry can make field gaps harder to identify and slow down the testing of AI-enabled solutions.',
+  'Kapsamlı savunma programları, güvenilirlik ve ölçek gereği uzun soluklu süreçlerle ilerler. Sahadan gelen yeni ihtiyaçları bu programlara girmeden önce hızla prototipleyip doğrulayan çevik bir katman ise çoğu zaman eksik kalır.':
+    'Comprehensive defense programs require long-term processes for reliability and scale. What is often missing is an agile layer that rapidly prototypes and validates new field needs before they move into those programs.',
   'ÇEVİK PROTOTİPLEME': 'RAPID PROTOTYPING',
   '02 / ÇÖZÜM': '02 / SOLUTION',
   'Çözüm': 'Solution',
