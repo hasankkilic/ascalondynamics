@@ -11,8 +11,8 @@ export function renderFeaturedUmay(container) {
           <video
             class="featured-umay-video"
             src="/images/umay/umay-live-2-home.mp4"
-            width="1280"
-            height="720"
+            width="1920"
+            height="1080"
             aria-hidden="true"
             poster="/images/umay/umay-scenario-urban-web.jpg"
             muted
