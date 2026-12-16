@@ -266,12 +266,7 @@ const english = {
   'Yer Kontrol İstasyonu': 'Ground Control Station',
   'Tüm platformların tek arayüzden komuta kontrolü için canlı telemetri, görev planlama ve çok platformlu koordinasyon katmanı.':
     'A live telemetry, mission-planning, and multi-platform coordination layer for controlling every platform through one interface.',
-  'Yazılım Katmanı': 'Software Layer',
-  'Yapay Zekâ & Yazılım Katmanı': 'AI & Software Layer',
   'İHA · DİKEY KALKIŞ · KÜÇÜK İHA': 'UAV · VTOL · SUAS',
-  'YZ ÇEKİRDEĞİ': 'AI CORE',
-  'Mevcut donanımı yazılım güncellemeleriyle yenileyen YZ katmanı; otonom algılama, veri füzyonu ve karar desteğini sahada güncellenebilir hale getirir.':
-    'An AI layer that modernizes existing hardware through software updates and makes autonomous perception, data fusion, and decision support field-updatable.',
   'Durumsal Farkındalık': 'Situational Awareness',
   'Sensör Füzyonu & Durumsal Farkındalık': 'Sensor Fusion & Situational Awareness',
   'Çok spektrumlu sensör verisini birleştirerek operatör ve komuta katmanı için tek, tutarlı ve okunabilir harekât resmi oluşturur.':

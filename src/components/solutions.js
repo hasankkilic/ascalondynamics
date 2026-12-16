@@ -36,17 +36,7 @@ const cards = [
     cta: 'İncele',
   },
   {
-    href: '/yapay-zeka-yazilim.html',
-    media: { image: '/images/ai-software/ai-software-card.jpg', width: 1200, height: 555 },
-    status: 'Yazılım Katmanı',
-    kicker: 'YZ ÇEKİRDEĞİ',
-    title: 'Yapay Zekâ & Yazılım Katmanı',
-    text: 'Mevcut donanımı yazılım güncellemeleriyle yenileyen YZ katmanı; otonom algılama, veri füzyonu ve karar desteğini sahada güncellenebilir hale getirir.',
-    cta: 'İncele',
-  },
-  {
     href: '/ar-ge.html',
-    wide: true,
     media: { video: '/images/swarm/swarm-protection.mp4', poster: '/images/swarm/swarm-protection-poster.jpg', width: 848, height: 478 },
     status: 'AR-GE',
     kicker: 'SÜRÜ İHA · AĞLA YAKALAMA · KRİTİK ALTYAPI',

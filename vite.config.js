@@ -55,11 +55,6 @@ export const englishMeta = {
     description:
       'The Ascalon Dynamics GCS concept combines GIS maps, video management, sensor telemetry, and command workflows in a single ground-control interface.',
   },
-  'yapay-zeka-yazilim.html': {
-    title: 'AI & Software Layer | Ascalon Dynamics',
-    description:
-      'A field-updatable AI and software layer combining perception, sensor fusion, decision support, and edge AI deployment in one architecture.',
-  },
   'kariyer.html': {
     title: 'Careers | Ascalon Dynamics',
     description: 'Open positions and CV applications at Ascalon Dynamics.',
@@ -115,7 +110,6 @@ export function englishHtml(html, fileName) {
     .replaceAll('href="/umay.html"', 'href="/en/umay.html"')
     .replaceAll('href="/gcs.html"', 'href="/en/gcs.html"')
     .replaceAll('href="/ar-ge.html"', 'href="/en/ar-ge.html"')
-    .replaceAll('href="/yapay-zeka-yazilim.html"', 'href="/en/yapay-zeka-yazilim.html"')
     .replaceAll('href="/kariyer.html"', 'href="/en/kariyer.html"')
     .replaceAll('href="/iletisim.html"', 'href="/en/iletisim.html"');
 
@@ -170,7 +164,6 @@ export default defineConfig(() => {
           insansizAraclar: r('./insansiz-araclar.html'),
           gcs: r('./gcs.html'),
           arGe: r('./ar-ge.html'),
-          yapayZekaYazilim: r('./yapay-zeka-yazilim.html'),
           iletisim: r('./iletisim.html'),
           kariyer: r('./kariyer.html'),
         },
