@@ -11,7 +11,7 @@ export function renderIntro(container) {
       <div class="intro-inner">
         <div class="eyebrow-tag">
           <span class="eyebrow-tag-dot" aria-hidden="true"></span>
-          SAHA RAPORU — CANLI VERİ AKIŞI
+          SAHA YAKLAŞIMI
         </div>
         <h2 class="intro-title" id="intro-title">SAHADAKİ İHTİYAÇTAN DOĞRULANMIŞ ÇÖZÜME</h2>
         <p class="intro-lead">Ascalon Dynamics, sahadaki operasyonel ihtiyaçları hızla belirleyerek yapay zekâ destekli savunma teknolojilerine dönüştüren çevik bir teknoloji şirketidir.</p>
@@ -22,15 +22,11 @@ export function renderIntro(container) {
             <span class="hud-corner hud-corner--br" aria-hidden="true"></span>
 
             <div class="hud-card-head">
-              <span class="hud-status"><span class="hud-status-dot" aria-hidden="true"></span>TESPİT: AKTİF RİSK</span>
+              <span class="hud-status"><span class="hud-status-dot" aria-hidden="true"></span>SAHA İHTİYACI</span>
               <span class="hud-tag">01 / PROBLEM</span>
             </div>
             <h3 class="hud-card-title">Problem</h3>
-            <p class="hud-card-text">Savunma sanayiinin yüksek kurumsallığı ve ağır işleyişi, zaman zaman sahadaki operasyonel eksikliklerin görülmesini zorlaştırmakta ve yapay zekâ destekli çözüm seçeneklerinin denenmesini yavaşlatmaktadır.</p>
-            <div class="hud-card-stat">
-              <span>GECİKME RİSKİ</span>
-              <b>YÜKSEK</b>
-            </div>
+            <p class="hud-card-text">Kapsamlı savunma programları, güvenilirlik ve ölçek gereği uzun soluklu süreçlerle ilerler. Sahadan gelen yeni ihtiyaçları bu programlara girmeden önce hızla prototipleyip doğrulayan çevik bir katman ise çoğu zaman eksik kalır.</p>
           </article>
 
           <article class="hud-card hud-card--solution" data-hud-card>
@@ -38,13 +34,13 @@ export function renderIntro(container) {
             <span class="hud-corner hud-corner--br" aria-hidden="true"></span>
 
             <div class="hud-card-head">
-              <span class="hud-status"><span class="hud-status-dot" aria-hidden="true"></span>DURUM: ÇÖZÜLDÜ</span>
+              <span class="hud-status"><span class="hud-status-dot" aria-hidden="true"></span>ÇEVİK PROTOTİPLEME</span>
               <span class="hud-tag">02 / ÇÖZÜM</span>
             </div>
             <h3 class="hud-card-title">Çözüm</h3>
             <p class="hud-card-text">Sahadaki operasyonel eksiklikleri hızla tespit ediyor, yeni yapay zekâ destekli çözümleri 1-2 hafta içerisinde prototip hâline getirerek ürünlerin gerçek kullanım değerini teknik olarak değerlendiriyor ve doğruluyoruz.</p>
             <div class="hud-card-stat">
-              <span>PROTOTİP SÜRESİ</span>
+              <span>HEDEF PROTOTİP SÜRESİ</span>
               <b>1–2 HAFTA</b>
             </div>
           </article>

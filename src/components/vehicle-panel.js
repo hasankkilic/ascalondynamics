@@ -21,7 +21,7 @@ export function renderVehiclePanel(container) {
           ${vehicles
             .map(
               (v, i) => `
-            <article class="uav-entry reveal" data-uav-entry>
+            <article class="uav-entry reveal" id="${v.id}" data-uav-entry>
               <div class="uav-visual" data-uav-visual>
                 <span class="hud-corner hud-corner--tl" aria-hidden="true"></span>
                 <span class="hud-corner hud-corner--tr" aria-hidden="true"></span>

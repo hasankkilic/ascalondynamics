@@ -1,10 +1,13 @@
 const english = {
+  'İçeriğe geç': 'Skip to content',
+  'Videoyu duraklat': 'Pause video',
   'Ana Sayfa': 'Home',
+  'Ürünler': 'Products',
   'İnsansız Araçlar': 'Unmanned Systems',
   'Çevre Birimleri': 'Unmanned Systems',
   'Kontrol Arayüzü': 'GCS',
   'Ar-Ge': 'R&D',
-  'Yapay Zeka': 'AI',
+  'Yapay Zekâ': 'AI',
   'Kariyer': 'Careers',
   'KARİYER': 'CAREERS',
   'İletişim': 'Contact',
@@ -32,35 +35,32 @@ const english = {
   'yeni kabiliyetlere dönüştürüyoruz.': 'into new capabilities.',
   'Sensör füzyonu, otonom algılama ve karar destek yazılımlarını modüler platformlara entegre ederek operatör ve komuta katmanının aynı operasyonel resmi görmesini sağlıyoruz.':
     'By integrating sensor fusion, autonomous perception, and decision-support software into modular platforms, we give operators and command teams a shared operational picture.',
-  'SAHA RAPORU — CANLI VERİ AKIŞI': 'FIELD REPORT — LIVE DATA FEED',
+  'SAHA YAKLAŞIMI': 'FIELD APPROACH',
   'SAHADAKİ İHTİYAÇTAN DOĞRULANMIŞ ÇÖZÜME': 'FROM FIELD NEED TO VALIDATED SOLUTION',
   'Ascalon Dynamics, sahadaki operasyonel ihtiyaçları hızla belirleyerek yapay zekâ destekli savunma teknolojilerine dönüştüren çevik bir teknoloji şirketidir.':
     'Ascalon Dynamics is an agile technology company that rapidly identifies operational needs and turns them into AI-enabled defense technologies.',
-  'TESPİT: AKTİF RİSK': 'DETECTED: ACTIVE RISK',
+  'SAHA İHTİYACI': 'FIELD NEED',
   'Problem': 'Problem',
-  'Savunma sanayiinin yüksek kurumsallığı ve ağır işleyişi, zaman zaman sahadaki operasyonel eksikliklerin görülmesini zorlaştırmakta ve yapay zekâ destekli çözüm seçeneklerinin denenmesini yavaşlatmaktadır.':
-    'Complex institutional processes in the defense industry can make field gaps harder to identify and slow down the testing of AI-enabled solutions.',
-  'GECİKME RİSKİ': 'DELAY RISK',
-  'YÜKSEK': 'HIGH',
-  'DURUM: ÇÖZÜLDÜ': 'STATUS: RESOLVED',
+  'Kapsamlı savunma programları, güvenilirlik ve ölçek gereği uzun soluklu süreçlerle ilerler. Sahadan gelen yeni ihtiyaçları bu programlara girmeden önce hızla prototipleyip doğrulayan çevik bir katman ise çoğu zaman eksik kalır.':
+    'Comprehensive defense programs require long-term processes for reliability and scale. What is often missing is an agile layer that rapidly prototypes and validates new field needs before they move into those programs.',
+  'ÇEVİK PROTOTİPLEME': 'RAPID PROTOTYPING',
   '02 / ÇÖZÜM': '02 / SOLUTION',
   'Çözüm': 'Solution',
   'Sahadaki operasyonel eksiklikleri hızla tespit ediyor, yeni yapay zekâ destekli çözümleri 1-2 hafta içerisinde prototip hâline getirerek ürünlerin gerçek kullanım değerini teknik olarak değerlendiriyor ve doğruluyoruz.':
     'We quickly identify operational gaps, prototype new AI-enabled solutions within 1–2 weeks, and technically evaluate and validate their real-world value.',
-  'PROTOTİP SÜRESİ': 'PROTOTYPE TIME',
+  'HEDEF PROTOTİP SÜRESİ': 'TARGET PROTOTYPE TIME',
   '1–2 HAFTA': '1–2 WEEKS',
-  'AKTİF SİSTEMLER': 'ACTIVE SYSTEMS',
+  'ÜRÜN AİLESİ': 'PRODUCT FAMILY',
   'ÇÖZÜMLERİMİZ': 'OUR SOLUTIONS',
-  'AKTİF': 'ACTIVE',
-  'MODÜL 01': 'MODULE 01',
+  'GİYİLEBİLİR SİSTEM': 'WEARABLE SYSTEM',
   'İNSANSIZ ARAÇLAR': 'UNMANNED SYSTEMS',
   'ÇEVRE BİRİMLERİ': 'UNMANNED SYSTEMS',
   'Keşif, gözetleme ve saha desteği için göreve göre yapılandırılabilir modüler İHA platformları.':
     'Mission-configurable modular UAV platforms for reconnaissance, surveillance, and field support.',
   'İncele': 'Explore',
-  'CANLI': 'LIVE',
-  'MODÜL 02': 'MODULE 02',
-  'MODÜL 03': 'MODULE 03',
+  'HAVA PLATFORMU': 'AERIAL PLATFORM',
+  'FİLO KATALOĞU': 'FLEET CATALOG',
+  'Simülasyon verisiyle çalışan konsept demosu.': 'Concept demo running on simulated data.',
   'Uçuş Ekranı': 'Flight Screen',
   'Birincil uçuş göstergesi, harita ile 3B arazi görünümü, görev ilerlemesi, uçuş öncesi hazırlık listesi ve komut paneli tek ekranda.': 'Primary flight display, map with 3D terrain view, mission progress, pre-flight checklist and command panel on a single screen.',
   'Canlı telemetri': 'Live telemetry',
@@ -266,10 +266,7 @@ const english = {
   'Yer Kontrol İstasyonu': 'Ground Control Station',
   'Tüm platformların tek arayüzden komuta kontrolü için canlı telemetri, görev planlama ve çok platformlu koordinasyon katmanı.':
     'A live telemetry, mission-planning, and multi-platform coordination layer for controlling every platform through one interface.',
-  'Yazılım Katmanı': 'Software Layer',
-  'Yapay Zeka & Yazılım Katmanı': 'AI & Software Layer',
-  'Mevcut donanımı yazılım güncellemeleriyle yenileyen AI katmanı; otonom algılama, veri füzyonu ve karar desteğini sahada güncellenebilir hale getirir.':
-    'An AI layer that modernizes existing hardware through software updates and makes autonomous perception, data fusion, and decision support field-updatable.',
+  'İHA · DİKEY KALKIŞ · KÜÇÜK İHA': 'UAV · VTOL · SUAS',
   'Durumsal Farkındalık': 'Situational Awareness',
   'Sensör Füzyonu & Durumsal Farkındalık': 'Sensor Fusion & Situational Awareness',
   'Çok spektrumlu sensör verisini birleştirerek operatör ve komuta katmanı için tek, tutarlı ve okunabilir harekât resmi oluşturur.':
@@ -323,6 +320,7 @@ const english = {
   'Operasyonel ihtiyacınızı ve olası çözüm yaklaşımını birlikte değerlendirelim.':
     'Let’s evaluate your operational needs and the right solution approach together.',
   'İletişime Geç': 'Get in Touch',
+  'Görüşme Talep Et': 'Request a Meeting',
 
   'MODÜLER İHA PLATFORMLARI': 'MODULAR UAV PLATFORMS',
   'İNSANSIZ HAVA SİSTEMLERİ': 'UNMANNED AERIAL SYSTEMS',
@@ -499,7 +497,7 @@ const english = {
   'Ön Yazı (opsiyonel)': 'Cover Letter (optional)',
   'Tam Zamanlı': 'Full Time',
   'Gömülü Yazılım Mühendisi': 'Embedded Software Engineer',
-  'Bilgisayarlı Görü / Yapay Zeka Mühendisi': 'Computer Vision / AI Engineer',
+  'Bilgisayarlı Görü / Yapay Zekâ Mühendisi': 'Computer Vision / AI Engineer',
   'Havacılık Sistemleri Mühendisi (VTOL/UAV)': 'Aerospace Systems Engineer (VTOL/UAV)',
   'Donanım / Elektronik Tasarım Mühendisi': 'Hardware / Electronics Design Engineer',
   'UAV ve AR-HUD sistemlerinin gerçek zamanlı gömülü yazılımlarını geliştirir.':

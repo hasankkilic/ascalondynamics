@@ -27,6 +27,7 @@
     <link rel="stylesheet" href="/src/style.css" />
   </head>
   <body class="site-body">
+    <a class="skip-link" href="#main">İçeriğe geç</a>
     <noscript>
       <div class="noscript-notice">
         <p>Bu deneyim JavaScript gerektirir. Temel gezinme için aşağıdaki bağlantıları kullanabilirsiniz.</p>
@@ -42,49 +43,50 @@
     </noscript>
     <div id="header-root"></div>
 
-    <main>
-      <section class="hero" id="hero">
-        <video
-          class="hero-video hero-video--bg"
-          autoplay
-          muted
-          loop
-          playsinline
-          preload="auto"
-          aria-hidden="true"
-          src="/images/umay/umay-live-1-web.mp4"
-        ></video>
+    <main id="main" tabindex="-1">
+      <section class="hero hero--home" id="hero">
+        <!-- Bulanık zemin: videonun ikinci bir kopyası yerine posterin CSS
+             blur'u kullanılır (aynı görüntü, tek video indirmesi). -->
+        <div class="hero-backdrop" aria-hidden="true"></div>
+        <!-- Hız (1.5x) dosyaya işlenmiştir; JS ile playbackRate ayarlanmaz.
+             Masaüstü kaynağı önce gelir: <source media> desteklemeyen
+             tarayıcılar ilk kaynağı seçer.
+             preload="none" ve autoplay yok: video src/main.js'te, yalnızca
+             hareket azaltma tercihi yoksa yüklenip başlatılır. Tercih varsa
+             (ya da JS yoksa) yalnızca poster iner. -->
         <video
           class="hero-video hero-video--main"
-          autoplay
+          aria-hidden="true"
           muted
           loop
           playsinline
-          preload="auto"
-          src="/images/umay/umay-live-1-web.mp4"
-        ></video>
+          preload="none"
+          poster="/images/umay/umay-live-1-hero-poster.jpg"
+        >
+          <source src="/images/umay/umay-live-1-hero.mp4" type="video/mp4" media="(min-width: 761px)" />
+          <source src="/images/umay/umay-live-1-hero-mobile.mp4" type="video/mp4" />
+        </video>
+        <button class="hero-video-toggle" type="button" aria-label="Videoyu duraklat" data-hero-toggle hidden>
+          <svg viewBox="0 0 14 14" aria-hidden="true"><rect x="3" y="2" width="3" height="10" rx="1" /><rect x="8" y="2" width="3" height="10" rx="1" /></svg>
+        </button>
         <div class="hero-overlay"></div>
-        <h1 class="hero-title">SAHADAKİ YENİ GÖZ</h1>
+        <div class="hero-content">
+          <h1 class="hero-title">SAHADAKİ YENİ GÖZ</h1>
+          <p class="hero-statement">Mevcut donanımı, sahada güncellenebilir <span class="hero-statement-accent">yapay zekâ ve yazılım katmanlarıyla</span> yeni kabiliyetlere dönüştürüyoruz.</p>
+          <a class="hero-cta" href="/iletisim.html">Görüşme Talep Et <span aria-hidden="true">→</span></a>
+        </div>
       </section>
-    </main>
-
-    <div id="value-prop-root"></div>
 
     <div id="intro-root"></div>
 
     <div id="solutions-root"></div>
 
-    <div id="product-pillars-root"></div>
+    <div id="uav-lineup-root"></div>
 
     <div id="featured-umay-root"></div>
 
-    <div id="capabilities-root"></div>
-
-    <div id="evidence-root"></div>
-
-    <div id="vision-root"></div>
-
     <div id="final-cta-root"></div>
+    </main>
 
     <div id="footer-root"></div>
 

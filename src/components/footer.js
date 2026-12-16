@@ -1,11 +1,15 @@
 import { navLinks } from '../data/nav-links.js';
 
+// Yasal sayfalar henüz yayında değil. Bir link gerçek bir adrese
+// bağlanmadıkça "Yasal" sütunu gösterilmez; hepsi bağlanınca (href '#'
+// olmaktan çıkınca) sütun kendiliğinden geri gelir.
 const legalLinks = [
   { label: 'Gizlilik Politikası', href: '#' },
   { label: 'Çerez Politikası', href: '#' },
   { label: 'Kullanım Koşulları', href: '#' },
   { label: 'KVKK Aydınlatma Metni', href: '#' },
 ];
+const legalReady = legalLinks.every((item) => item.href && item.href !== '#');
 
 /**
  * Site genelinde tekrar kullanılabilir footer component'i.
@@ -15,10 +19,10 @@ const legalLinks = [
 export function renderFooter(container) {
   container.innerHTML = `
     <footer class="site-footer">
-      <div class="footer-inner">
+      <div class="footer-inner${legalReady ? ' footer-inner--legal' : ''}">
         <div class="footer-col footer-brand">
           <a href="/" class="footer-brand-row">
-            <img src="/images/brand/logo.png" alt="Ascalon Dynamics logosu" class="footer-logo" />
+            <img src="/images/brand/logo-navy-158.png" width="158" height="135" alt="Ascalon Dynamics logosu" class="footer-logo" />
             <span class="footer-brand-name">ASCALON DYNAMICS</span>
           </a>
           <p class="footer-tagline">Saha için otonom teknolojiler.</p>
@@ -26,7 +30,7 @@ export function renderFooter(container) {
         </div>
 
         <div class="footer-col">
-          <h4>Hızlı Bağlantılar</h4>
+          <h2>Hızlı Bağlantılar</h2>
           <ul>
             ${navLinks
               .map((item) => `<li><a href="${item.href}">${item.label}</a></li>`)
@@ -35,20 +39,22 @@ export function renderFooter(container) {
         </div>
 
         <div class="footer-col">
-          <h4>İletişim</h4>
+          <h2>İletişim</h2>
           <ul>
             <li><a href="/iletisim.html">İletişim</a></li>
           </ul>
         </div>
 
-        <div class="footer-col">
-          <h4>Yasal</h4>
+        ${
+          legalReady
+            ? `<div class="footer-col">
+          <h2>Yasal</h2>
           <ul>
-            ${legalLinks
-              .map((item) => `<li><a href="${item.href}">${item.label}</a></li>`)
-              .join('')}
+            ${legalLinks.map((item) => `<li><a href="${item.href}">${item.label}</a></li>`).join('')}
           </ul>
-        </div>
+        </div>`
+            : ''
+        }
       </div>
 
       <div class="footer-bottom">

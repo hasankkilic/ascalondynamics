@@ -10,9 +10,11 @@ export function renderFeaturedUmay(container) {
         <div class="featured-umay-media">
           <video
             class="featured-umay-video"
-            src="/images/umay/umay-live-2.mp4"
-            poster="/images/umay/umay-scenario-urban.jpg"
-            autoplay
+            src="/images/umay/umay-live-2-home.mp4"
+            width="1920"
+            height="1080"
+            aria-hidden="true"
+            poster="/images/umay/umay-scenario-urban-web.jpg"
             muted
             loop
             playsinline
@@ -35,7 +37,11 @@ export function renderFeaturedUmay(container) {
             <li><span class="featured-umay-flow-step">04</span>Operatör Karar Desteği</li>
           </ol>
 
-          <a class="featured-umay-cta" href="/umay.html">UMAY'ı İncele <span aria-hidden="true">→</span></a>
+          <div class="featured-umay-actions">
+            <a class="featured-umay-cta" href="/umay.html">UMAY'ı İncele <span aria-hidden="true">→</span></a>
+            <a class="featured-umay-sim" href="/umay.html#umayStage" aria-describedby="featured-umay-sim-note">Simülasyonu Dene <span aria-hidden="true">→</span></a>
+          </div>
+          <p class="featured-umay-note" id="featured-umay-sim-note">Simülasyon verisiyle çalışan konsept demosu.</p>
         </div>
       </div>
     </section>
@@ -44,11 +50,13 @@ export function renderFeaturedUmay(container) {
   const video = container.querySelector('.featured-umay-video');
   if (!video) return;
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (reduceMotion) {
-    video.pause();
+  // `autoplay` bilinçli olarak yok: video yalnızca görünüme girince
+  // oynatılır (ekran dışındayken indirme/çözme yükü oluşturmaz).
+  if (reduceMotion) return;
+  if (!('IntersectionObserver' in window)) {
+    video.play().catch(() => {});
     return;
   }
-  if (!('IntersectionObserver' in window)) return;
   const observer = new IntersectionObserver(
     (entries) => {
       entries.forEach((entry) => {

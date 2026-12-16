@@ -16,7 +16,7 @@ export const jobs = [
   },
   {
     id: 'bilgisayarli-goru',
-    title: 'Bilgisayarlı Görü / Yapay Zeka Mühendisi',
+    title: 'Bilgisayarlı Görü / Yapay Zekâ Mühendisi',
     location: 'Ankara',
     type: 'Tam Zamanlı',
     summary: 'Çok-spektrumlu sensör verisinden nesne tespiti ve hedef takibi algoritmaları geliştirir.',

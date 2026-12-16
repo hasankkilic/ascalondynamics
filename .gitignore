@@ -6,3 +6,6 @@ assets
 vite.config.js.timestamp-*.mjs
 .DS_Store
 images/*.mov
+.claude/settings.local.json
+.impeccable/config.local.json
+.claude/
