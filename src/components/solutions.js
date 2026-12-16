@@ -10,7 +10,7 @@
 const cards = [
   {
     href: '/umay.html',
-    media: { video: '/images/umay/umay-cinematic.mp4', poster: '/images/umay/umay-scenario-urban-web.jpg' },
+    media: { video: '/images/umay/umay-cinematic.mp4', poster: '/images/umay/umay-scenario-urban-web.jpg', width: 1600, height: 894 },
     status: 'GİYİLEBİLİR SİSTEM',
     tag: 'MODÜL 01',
     kicker: 'AR-HUD · SENSÖR FÜZYONU',
@@ -20,7 +20,7 @@ const cards = [
   },
   {
     href: '/insansiz-araclar.html',
-    media: { video: '/images/uav/attack-card.mp4', poster: '/images/uav/attack-card-poster.jpg' },
+    media: { video: '/images/uav/attack-card.mp4', poster: '/images/uav/attack-card-poster.jpg', width: 480, height: 376 },
     status: 'HAVA PLATFORMU',
     tag: 'MODÜL 02',
     kicker: 'İHA · DİKEY KALKIŞ · KÜÇÜK İHA',
@@ -30,7 +30,7 @@ const cards = [
   },
   {
     href: '/gcs.html',
-    media: { image: '/images/gcs/gcs-ui-card.jpg' },
+    media: { image: '/images/gcs/gcs-ui-card.jpg', width: 1200, height: 678 },
     status: 'Komuta Kontrol',
     tag: 'MODÜL 03',
     kicker: 'GCS',
@@ -40,7 +40,7 @@ const cards = [
   },
   {
     href: '/yapay-zeka-yazilim.html',
-    media: { image: '/images/ai-software/ai-software-card.jpg' },
+    media: { image: '/images/ai-software/ai-software-card.jpg', width: 1200, height: 555 },
     status: 'Yazılım Katmanı',
     tag: 'MODÜL 04',
     kicker: 'YZ ÇEKİRDEĞİ',
@@ -51,7 +51,7 @@ const cards = [
   {
     href: '/ar-ge.html',
     wide: true,
-    media: { video: '/images/swarm/swarm-protection.mp4', poster: '/images/swarm/swarm-protection-poster.jpg' },
+    media: { video: '/images/swarm/swarm-protection.mp4', poster: '/images/swarm/swarm-protection-poster.jpg', width: 848, height: 478 },
     status: 'AR-GE',
     tag: 'MODÜL 05',
     kicker: 'SÜRÜ İHA · AĞLA YAKALAMA · KRİTİK ALTYAPI',
@@ -63,9 +63,10 @@ const cards = [
 
 function mediaHtml(media) {
   if (media.video) {
-    return `<video class="mission-card-media" src="${media.video}" poster="${media.poster}" muted loop playsinline preload="metadata"></video>`;
+    // Dekoratif: kartın anlamı başlık ve metinde; ekran okuyucu videoyu atlar.
+    return `<video class="mission-card-media" src="${media.video}" poster="${media.poster}" width="${media.width}" height="${media.height}" aria-hidden="true" muted loop playsinline preload="metadata"></video>`;
   }
-  return `<img class="mission-card-media" src="${media.image}" alt="" loading="lazy" decoding="async" />`;
+  return `<img class="mission-card-media" src="${media.image}" width="${media.width}" height="${media.height}" alt="" loading="lazy" decoding="async" />`;
 }
 
 function missionCard(card) {

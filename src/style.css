@@ -8,6 +8,8 @@
   --bg-secondary: #f4f4f5;
   --bg-card: rgba(255, 255, 255, 0.82);
   --color-orange: #f97316;
+  /* Odak halkası: açık zeminde 3:1'in üstünde kalan koyu turuncu. */
+  --focus-ring: #c24400;
   --color-orange-bright: #ff8a1f;
   --color-orange-dark: #b94700;
   /* Açık zemin üzerindeki turuncu METİN için (AA: beyaz 5.1:1, #f4f4f5 4.6:1,
@@ -128,11 +130,28 @@ a {
   color: inherit;
 }
 
+/* Klavyeyle ilk Tab: içeriğe atla bağlantısı (yalnızca odakta görünür). */
+.skip-link {
+  position: absolute;
+  top: -100px;
+  left: 16px;
+  z-index: 2000;
+  padding: 10px 16px;
+  background: #fff;
+  color: #1c1d1f;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.skip-link:focus {
+  top: 12px;
+}
+
 /* Temel klavye odağı: tarayıcı varsayılanı yerine sistem turuncusu.
    Bileşenlere özel :focus-visible kuralları bunun üstüne yazar. */
 a:focus-visible,
 button:focus-visible {
-  outline: 2px solid var(--color-orange);
+  outline: 2px solid var(--focus-ring);
   outline-offset: 3px;
 }
 
@@ -257,7 +276,7 @@ ul {
 }
 
 .header-cta:focus-visible {
-  outline: 2px solid var(--color-orange);
+  outline: 2px solid var(--focus-ring);
   outline-offset: 3px;
 }
 
@@ -415,6 +434,36 @@ ul {
   z-index: 1;
 }
 
+/* Hero videosu oynat / duraklat düğmesi (5 sn'den uzun hareket, WCAG 2.2.2). */
+.hero-video-toggle {
+  position: absolute;
+  right: clamp(16px, 3vw, 32px);
+  bottom: clamp(16px, 3vw, 32px);
+  z-index: 4;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  border-radius: 50%;
+  background: rgba(8, 6, 4, 0.6);
+  color: #fff;
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.hero-video-toggle:hover {
+  background: rgba(8, 6, 4, 0.85);
+  border-color: #fff;
+}
+
+.hero-video-toggle svg {
+  width: 14px;
+  height: 14px;
+  fill: currentColor;
+}
+
 /* ılık antrasit + turuncu sinematik renk derecelendirmesi (hero videosu üstü) */
 .hero-overlay {
   position: absolute;
@@ -477,6 +526,13 @@ ul {
 
   .hero--home .hero-overlay {
     display: none;
+  }
+
+  /* Video üstte tam genişlikte (16:9): düğme videonun sağ alt köşesinde. */
+  .hero--home .hero-video-toggle {
+    top: calc(56.25vw - 56px);
+    bottom: auto;
+    right: 12px;
   }
 
   .hero--home .hero-content {
@@ -577,7 +633,7 @@ ul {
 }
 
 .hero-cta:focus-visible {
-  outline: 2px solid var(--color-orange);
+  outline: 2px solid var(--focus-ring);
   outline-offset: 4px;
 }
 
@@ -1171,7 +1227,8 @@ ul {
   position: absolute;
   inset: 0;
   z-index: 0;
-  background: linear-gradient(180deg, rgba(15, 9, 5, 0.15) 0%, rgba(12, 8, 5, 0.42) 45%, rgba(8, 6, 4, 0.94) 100%);
+  /* Üst etiket satırı da okunsun: overlay üstten de koyulaşır (kritik F36). */
+  background: linear-gradient(180deg, rgba(8, 6, 4, 0.78) 0%, rgba(8, 6, 4, 0.4) 22%, rgba(12, 8, 5, 0.5) 50%, rgba(8, 6, 4, 0.94) 100%);
   pointer-events: none;
 }
 
@@ -2413,7 +2470,7 @@ ul {
 }
 
 .uav-lineup-card:focus-visible {
-  outline: 2px solid var(--color-orange);
+  outline: 2px solid var(--focus-ring);
   outline-offset: 3px;
 }
 
@@ -3367,7 +3424,7 @@ ul {
 
 .featured-umay-cta:focus-visible,
 .featured-umay-sim:focus-visible {
-  outline: 2px solid var(--color-orange);
+  outline: 2px solid var(--focus-ring);
   outline-offset: 4px;
 }
 
@@ -3458,7 +3515,7 @@ ul {
 }
 
 .final-cta-button:focus-visible {
-  outline: 2px solid var(--color-orange);
+  outline: 2px solid var(--focus-ring);
   outline-offset: 4px;
 }
 
@@ -3510,7 +3567,7 @@ ul {
 }
 
 .final-cta-contact-link:focus-visible {
-  outline: 2px solid var(--color-orange);
+  outline: 2px solid var(--focus-ring);
   outline-offset: 3px;
 }
 

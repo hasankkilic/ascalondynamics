@@ -1,4 +1,6 @@
 const english = {
+  'İçeriğe geç': 'Skip to content',
+  'Videoyu duraklat': 'Pause video',
   'Ana Sayfa': 'Home',
   'İnsansız Araçlar': 'Unmanned Systems',
   'Çevre Birimleri': 'Unmanned Systems',
