@@ -16,5 +16,12 @@
         "reason": "DESIGN.md: body font of the incumbent system"
       }
     ]
+  },
+  "hook": {
+    "enabled": true,
+    "limits": {
+      "maxFindings": 5,
+      "maxChars": 8000
+    }
   }
 }
