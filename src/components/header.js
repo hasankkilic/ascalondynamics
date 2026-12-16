@@ -2,6 +2,36 @@ import { navLinks } from '../data/nav-links.js';
 
 const CONTACT_HREF = '/iletisim.html';
 
+// "Ürünler" panelindeki sayfalar. Görseller gerçek kayıt ve fotoğraflar;
+// alt satırlar sitede zaten kullanılan etiketler (i18n'de karşılıkları var).
+const PRODUCT_LINKS = [
+  {
+    href: '/insansiz-araclar.html',
+    label: 'Çevre Birimleri',
+    line: 'İHA · DİKEY KALKIŞ · KÜÇÜK İHA',
+    image: '/images/uav/atmaca-card.jpg',
+    width: 720,
+    height: 566,
+  },
+  {
+    href: '/umay.html',
+    label: 'UMAY',
+    line: 'AR-HUD · SENSÖR FÜZYONU',
+    image: '/images/umay/umay-live-1-hero-poster.jpg',
+    width: 1280,
+    height: 720,
+  },
+  {
+    href: '/gcs.html',
+    label: 'Kontrol Arayüzü',
+    line: 'Komuta Kontrol',
+    image: '/images/gcs/gcs-ui-card.jpg',
+    width: 1200,
+    height: 678,
+  },
+];
+const PRODUCT_HREFS = PRODUCT_LINKS.map((item) => item.href);
+
 // Geçerli sayfa: /en öneki ve /index.html ana sayfa sayılır.
 function currentPath() {
   const path = window.location.pathname.replace(/^\/en(?=\/|$)/, '') || '/';
@@ -18,12 +48,37 @@ function navItemsHtml(className, links = navLinks) {
     .join('');
 }
 
+function link(item, here) {
+  const current = item.href === here ? ' aria-current="page"' : '';
+  return `<li><a class="nav-link" href="${item.href}"${current}>${item.label}</a></li>`;
+}
+
+function productCard(item, here) {
+  const current = item.href === here ? ' aria-current="page"' : '';
+  return `
+              <li>
+                <a class="nav-panel-card" href="${item.href}"${current}>
+                  <span class="nav-panel-media"><img src="${item.image}" width="${item.width}" height="${item.height}" alt="" loading="lazy" decoding="async" /></span>
+                  <span class="nav-panel-title">${item.label}</span>
+                  <span class="nav-panel-line">${item.line}</span>
+                </a>
+              </li>`;
+}
+
 /**
  * Site genelinde tekrar kullanılabilir header component'i.
- * Verilen container elementinin içine markup basar ve
- * mobil hamburger menü davranışını bağlar.
+ * Masaüstünde: Ana Sayfa, "Ürünler" açılır paneli (Çevre Birimleri, UMAY,
+ * Kontrol Arayüzü) ve Ar-Ge; sağda dil düğmesi ve birincil CTA.
+ * Mobilde hamburger, canlı sitedeki menü listesini olduğu gibi açar.
  */
 export function renderHeader(container) {
+  const here = currentPath();
+  const home = navLinks.find((item) => item.href === '/');
+  const rest = navLinks.filter(
+    (item) => item.href !== '/' && item.href !== CONTACT_HREF && !PRODUCT_HREFS.includes(item.href)
+  );
+  const productsCurrent = PRODUCT_HREFS.includes(here) ? ' nav-link--current' : '';
+
   container.innerHTML = `
     <header class="site-header">
       <a href="/" class="brand">
@@ -32,7 +87,20 @@ export function renderHeader(container) {
       </a>
 
       <nav class="nav-desktop" aria-label="Ana menü">
-        <ul>${navItemsHtml('nav-link', navLinks.filter((item) => item.href !== CONTACT_HREF))}</ul>
+        <ul>
+          ${home ? link(home, here) : ''}
+          <li class="nav-products">
+            <button class="nav-link nav-products-toggle${productsCurrent}" type="button" aria-expanded="false" aria-controls="nav-products-panel">
+              Ürünler
+              <svg class="nav-chevron" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg>
+            </button>
+            <div class="nav-panel" id="nav-products-panel">
+              <ul class="nav-panel-grid">${PRODUCT_LINKS.map((item) => productCard(item, here)).join('')}
+              </ul>
+            </div>
+          </li>
+          ${rest.map((item) => link(item, here)).join('')}
+        </ul>
       </nav>
 
       <!-- Masaüstünde İletişim linkinin yerini alan birincil CTA; mobil
@@ -55,6 +123,8 @@ export function renderHeader(container) {
 
   const hamburger = container.querySelector('.hamburger');
   const mobileMenu = container.querySelector('#mobile-menu');
+  const productsItem = container.querySelector('.nav-products');
+  const productsToggle = container.querySelector('.nav-products-toggle');
 
   function closeMenu({ restoreFocus = false } = {}) {
     if (!mobileMenu.classList.contains('is-open')) return;
@@ -75,11 +145,46 @@ export function renderHeader(container) {
     if (isOpen) mobileMenu.querySelector('.mobile-nav-link')?.focus();
   }
 
+  // Ürünler paneli: fareyle üzerine gelince ya da tıklayınca açılır;
+  // Esc, dışarı tıklama veya odağın panelden çıkması kapatır.
+  function setProducts(open, { restoreFocus = false } = {}) {
+    productsItem.classList.toggle('is-open', open);
+    productsToggle.setAttribute('aria-expanded', String(open));
+    if (!open && restoreFocus) productsToggle.focus();
+  }
+
+  let hoverTimer = 0;
+  productsItem.addEventListener('pointerenter', (event) => {
+    if (event.pointerType !== 'mouse') return;
+    clearTimeout(hoverTimer);
+    hoverTimer = setTimeout(() => setProducts(true), 120);
+  });
+  productsItem.addEventListener('pointerleave', (event) => {
+    if (event.pointerType !== 'mouse') return;
+    clearTimeout(hoverTimer);
+    hoverTimer = setTimeout(() => setProducts(false), 160);
+  });
+  productsToggle.addEventListener('click', () => {
+    clearTimeout(hoverTimer);
+    setProducts(!productsItem.classList.contains('is-open'));
+  });
+  productsItem.addEventListener('focusout', (event) => {
+    if (!productsItem.contains(event.relatedTarget)) setProducts(false);
+  });
+  document.addEventListener('click', (event) => {
+    if (!productsItem.contains(event.target)) setProducts(false);
+  });
+
   hamburger.addEventListener('click', toggleMenu);
   document.addEventListener('keydown', (event) => {
-    if (event.key === 'Escape') closeMenu({ restoreFocus: true });
+    if (event.key !== 'Escape') return;
+    if (productsItem.classList.contains('is-open')) {
+      setProducts(false, { restoreFocus: productsItem.contains(document.activeElement) });
+      return;
+    }
+    closeMenu({ restoreFocus: true });
   });
-  mobileMenu.querySelectorAll('.mobile-nav-link').forEach((link) => {
-    link.addEventListener('click', closeMenu);
+  mobileMenu.querySelectorAll('.mobile-nav-link').forEach((item) => {
+    item.addEventListener('click', closeMenu);
   });
 }

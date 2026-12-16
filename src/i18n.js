@@ -2,6 +2,7 @@ const english = {
   'İçeriğe geç': 'Skip to content',
   'Videoyu duraklat': 'Pause video',
   'Ana Sayfa': 'Home',
+  'Ürünler': 'Products',
   'İnsansız Araçlar': 'Unmanned Systems',
   'Çevre Birimleri': 'Unmanned Systems',
   'Kontrol Arayüzü': 'GCS',
