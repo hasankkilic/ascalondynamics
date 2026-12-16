@@ -138,7 +138,7 @@ One warm signal on a cool, neutral field; every orange pixel should mean somethi
 
 ### Neutral
 - **Field White** (#ffffff): Page and header background.
-- **Field Gray** (#f4f4f5): Alternate section bands (intro, pillars, capabilities, evidence, featured UMAY, closing CTA) and select dropdowns.
+- **Field Gray** (#f4f4f5): Alternate section bands (intro, product family, fleet strip, featured UMAY, closing CTA) and select dropdowns.
 - **Footer Gray** (#f1f2f3): Footer band.
 - **Ink** (#1c1d1f): Headings and primary text.
 - **Ink Secondary** (#4c4e53): Lead paragraphs and body copy.
@@ -186,7 +186,7 @@ One warm signal on a cool, neutral field; every orange pixel should mean somethi
 - **Containers:** Content runs at max 1100px for most sections (1180px for wide grids, 1400px for the footer). Text columns cap at 760 to 860px.
 - **Gutters:** Horizontal page padding is `clamp(20px, 5vw, 56px)` on every section, header, and footer.
 - **Section rhythm:** Vertical padding is `clamp(56px, 8vw, 100px)` by default, and the closing sections stretch to `clamp(64px, 10vw, 130px)`. Sections alternate between Field White and Field Gray, separated by hairline borders.
-- **Grids:** Two-column card grids (Problem / Solution, mission cards, vehicle entry and specs) and three-column pillar grids collapse to one column at 760px. Vehicle entries alternate image-left and image-right.
+- **Grids:** Two-column card grids (Problem / Solution, mission cards, vehicle entry and specs) collapse to one column at 760px. The fleet strip is a five-column grid that becomes a horizontal scroll-snap row below 1100px (cards min 220px, 74% wide on phones) so the next card always peeks in. Vehicle entries alternate image-left and image-right.
 - **Header:** Fixed, 84px tall, white: logo left, uppercase nav centered by auto margins, then the header CTA and the EN switch on the right. A hamburger menu takes over at 1240px, the width where nav + CTA still fit on one line.
 - **Breakpoints:** 1240 (header), 1180, 980, 900, 760 (primary), 640, 560, 480px. Treat 760px as the canonical mobile switch.
 - **Small gaps:** 8px between chips and tags, 12 to 20px between grid items.
@@ -221,7 +221,7 @@ HUD cards also tilt toward the pointer (perspective 1000px, up to ±4°). The ti
 ### Buttons
 Outlined, square, and quiet until touched.
 - **Outline button** (`final-cta-button`, `contact-submit`): Transparent background, 1px Tactical Orange border with Tactical Orange Ink text, Inter 600 uppercase (0.85–0.9rem, 0.06–0.08em), padding 14px 32px (12px 28px in forms), 0px radius. On hover, the fill becomes `rgba(249,115,22,0.12)` (0.25s ease). A trailing `→` arrow is aria-hidden.
-- **Text CTA** (`evidence-cta`, `mission-card-cta`): `--text-accent` uppercase Inter 600 with an arrow and no border, used inside cards and sections.
+- **Text CTA** (`featured-umay-cta`, `mission-card-cta`): `--text-accent` uppercase Inter 600 with an arrow and no border, used inside cards and sections.
 - **Header CTA** (`header-cta`): The outline button at header scale (10px 18px, 0.82rem). It replaces the İletişim link in the desktop nav; the mobile menu keeps the link.
 - **Hero CTA** (`hero-cta`): The outline button on dark media: 1px Tactical Orange border, On-Media text, a translucent dark fill (`rgba(8,6,4,0.45)`) for legibility over video, an orange arrow that nudges 3px on hover, and a fill of `rgba(249,115,22,0.22)` on hover.
 - **One label for the primary action:** Header, hero, and closing CTAs all say "Görüşme Talep Et" / "Request a Meeting" and go to `/iletisim.html`.
@@ -234,13 +234,19 @@ The HUD label that introduces every section: a Consolas 0.72rem uppercase line w
 The signature component (Problem / Solution panel). It has a translucent white body (`rgba(255,255,255,0.82)`) with a faint orange top wash, a 1px hairline, and orange corner brackets (deep orange on the Problem variant). Inside: a monospace header row holding a status with a dot and an index tag (`01 / PROBLEM`), an Orbitron title, body text, and a footer stat row (mono label left, bold orange value right). It tilts with the pointer and glows on hover.
 
 ### Mission Card
-A dark media window on a light page. The full-bleed image (graded `grayscale(.15) brightness(.6) sepia(.12)`) sits under a warm gradient overlay fading to near-black. It has a 1px orange border at 0.22 alpha and min-height 420px; the content is bottom-aligned (mono head row, orange kicker, Orbitron title, On-Media body, orange text CTA). On hover it lifts 4px, the border goes to 0.6, the orange glow appears, and the image zooms to 1.06 and brightens. Focus shows a 2px orange outline with 4px offset. A `--wide` variant spans the full row.
+A dark media window on a light page. The full-bleed image (graded `grayscale(.15) brightness(.6) sepia(.12)`) sits under a warm gradient overlay fading to near-black. It has a 1px orange border at 0.22 alpha and min-height 420px; the content is bottom-aligned (mono head row, orange kicker, Orbitron title, On-Media body, orange text CTA). On hover it lifts 4px, the border goes to 0.6, the orange glow appears, and the image zooms to 1.06 and brightens. Focus shows a 2px orange outline with 4px offset. A `--wide` variant spans the full row. A `--still` variant (screenshots, renders) adds a dark top band to the overlay so the head row stays legible over busy UI imagery. Videos inside mission cards carry no `autoplay`; they play only while in view.
 
 ### Feature Tag
 A square chip with a 1px orange border at 0.3 alpha, Tactical Orange Ink Consolas 0.72rem uppercase text, and 6px 12px padding, wrapped with 8px gaps. Used for vehicle highlights.
 
 ### Spec List
 A two-column `dl` grid. Each spec is a muted Inter 0.78rem label above an Ink Inter 600 0.95rem value, separated by a dashed hairline. Vehicle code names above it use Orbitron 800 1.3rem in orange with a glow.
+
+### Fleet Strip
+The homepage proof row (`uav-lineup`): one white, square card per vehicle with a 4:3 photo, the code name in Orbitron 800 1.05rem `--text-accent`, the model in Ink Secondary, then a Spec List of exactly two föy values. Columns are fixed so vehicles compare at a glance: Havada Kalış and Faydalı Yük, with Azami Hız standing in where a föy has no payload (INTERCEPTOR). Every value is read from `src/data/vehicles.js`; none is typed into markup. Cards link to `/insansiz-araclar.html`; hover brightens the border and adds the HUD halo.
+
+### Secondary Link
+A quieter sibling of the Text CTA for optional paths (the UMAY simulator): Ink Secondary uppercase Inter 600 0.85rem with an orange underline (`--border-accent`, 5px offset), paired with a one-line note that labels what the destination is ("Simülasyon verisiyle çalışan konsept demosu.").
 
 ### Inputs
 Full width, translucent white, with a 1px hairline, 0px radius, 12px 14px padding, and Inter 0.95rem. On focus, the outline is removed, the border turns Tactical Orange, and the fill becomes `rgba(249,115,22,0.04)`. Selects use a custom orange chevron. Validation messages are written to a polite live region.
@@ -273,4 +279,5 @@ A full-viewport video that behaves as a fixed background with a dark cinematic o
 - **Don't** create filled orange buttons; CTAs are outline or text.
 - **Don't** set body sentences or the value statement in uppercase or in Orbitron.
 - **Don't** trust legacy alias names: `--accent-cyan` is orange and `--surface-dark` is light gray.
+- **Don't** add text-only card grids to the homepage; a product earns its place with real footage, a real screenshot, or föy values.
 - **Don't** use CANLI, AKTİF, ÇÖZÜLDÜ or similar status words, invented readouts ("GECİKME RİSKİ: YÜKSEK"), or blinking dots to imply that a system is live or deployed.

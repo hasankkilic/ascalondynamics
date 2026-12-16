@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-16T09:49:09.850Z",
+  "generatedAt": "2026-12-16T09:57:29.036Z",
   "title": "Design System: Ascalon Dynamics",
   "extensions": {
     "colorMeta": {
@@ -454,6 +454,7 @@
       "**Don't** create filled orange buttons; CTAs are outline or text.",
       "**Don't** set body sentences or the value statement in uppercase or in Orbitron.",
       "**Don't** trust legacy alias names: `--accent-cyan` is orange and `--surface-dark` is light gray.",
+      "**Don't** add text-only card grids to the homepage; a product earns its place with real footage, a real screenshot, or föy values.",
       "**Don't** use CANLI, AKTİF, ÇÖZÜLDÜ or similar status words, invented readouts (\"GECİKME RİSKİ: YÜKSEK\"), or blinking dots to imply that a system is live or deployed."
     ]
   }

@@ -34,7 +34,11 @@ export function renderFeaturedUmay(container) {
             <li><span class="featured-umay-flow-step">04</span>Operatör Karar Desteği</li>
           </ol>
 
-          <a class="featured-umay-cta" href="/umay.html">UMAY'ı İncele <span aria-hidden="true">→</span></a>
+          <div class="featured-umay-actions">
+            <a class="featured-umay-cta" href="/umay.html">UMAY'ı İncele <span aria-hidden="true">→</span></a>
+            <a class="featured-umay-sim" href="/umay.html#umayStage" aria-describedby="featured-umay-sim-note">Simülasyonu Dene <span aria-hidden="true">→</span></a>
+          </div>
+          <p class="featured-umay-note" id="featured-umay-sim-note">Simülasyon verisiyle çalışan konsept demosu.</p>
         </div>
       </div>
     </section>

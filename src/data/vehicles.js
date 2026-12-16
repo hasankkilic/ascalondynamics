@@ -27,6 +27,7 @@ export const vehicles = [
       { label: 'Otopilot', value: 'Otonom görev, otomatik kalkış/iniş, RTL' },
     ],
     image: '/images/uav/atmaca.png',
+    thumb: '/images/uav/atmaca-card.jpg',
     status: null,
   },
   {
@@ -45,6 +46,7 @@ export const vehicles = [
       { label: 'Yer Kontrol', value: 'Ascalon GCS' },
     ],
     image: '/images/uav/argus.png',
+    thumb: '/images/uav/argus-card.jpg',
     status: null,
   },
   {
@@ -63,11 +65,13 @@ export const vehicles = [
       { label: 'Azami Hız', value: '108 km/sa' },
     ],
     image: '/images/uav/şahin.png',
+    thumb: '/images/uav/sahin-card.jpg',
     status: null,
   },
   // Aşağıdaki iki ürünün kod adları henüz belirlenmedi; geçici olarak ürün
   // tipiyle anılıyor. Fiyatlar bilinçli olarak sitede yok.
   // `image: null` olursa arayüz "Görsel hazırlanıyor" alanı gösterir.
+  // `thumb`: ana sayfadaki İHA şeridi için hafif (≤720px) kart görseli.
   {
     id: 'interceptor',
     codeName: 'INTERCEPTOR',
@@ -83,6 +87,7 @@ export const vehicles = [
       { label: 'Yer Kontrol', value: 'Ascalon GCS' },
     ],
     image: '/images/uav/interceptor-web.jpg',
+    thumb: '/images/uav/interceptor-card.jpg',
     status: null,
   },
   {
@@ -100,6 +105,7 @@ export const vehicles = [
       { label: 'Menzil', value: '100 km' },
     ],
     image: '/images/uav/katapult-web.jpg',
+    thumb: '/images/uav/katapult-card.jpg',
     status: null,
   },
 ];
