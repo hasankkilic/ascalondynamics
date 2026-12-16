@@ -1097,11 +1097,6 @@ ul {
   color: var(--text-muted);
 }
 
-/* Koyu medya kartlarında etiket, On-Media renginden türetilir. */
-.mission-card .hud-tag {
-  color: rgba(245, 245, 245, 0.72);
-}
-
 .hud-card-title {
   margin: 0 0 14px;
   color: var(--text-white);

@@ -12,7 +12,6 @@ const cards = [
     href: '/umay.html',
     media: { video: '/images/umay/umay-cinematic.mp4', poster: '/images/umay/umay-scenario-urban-web.jpg', width: 1600, height: 894 },
     status: 'GİYİLEBİLİR SİSTEM',
-    tag: 'MODÜL 01',
     kicker: 'AR-HUD · SENSÖR FÜZYONU',
     title: 'UMAY',
     text: 'Kask üstü AR sistemi; termal, optik ve İHA beslemelerini tek görüş alanında birleştirir.',
@@ -22,7 +21,6 @@ const cards = [
     href: '/insansiz-araclar.html',
     media: { video: '/images/uav/attack-card.mp4', poster: '/images/uav/attack-card-poster.jpg', width: 480, height: 376 },
     status: 'HAVA PLATFORMU',
-    tag: 'MODÜL 02',
     kicker: 'İHA · DİKEY KALKIŞ · KÜÇÜK İHA',
     title: 'ÇEVRE BİRİMLERİ',
     text: 'Keşif, gözetleme ve saha desteği için göreve göre yapılandırılabilir modüler İHA platformları.',
@@ -32,7 +30,6 @@ const cards = [
     href: '/gcs.html',
     media: { image: '/images/gcs/gcs-ui-card.jpg', width: 1200, height: 678 },
     status: 'Komuta Kontrol',
-    tag: 'MODÜL 03',
     kicker: 'GCS',
     title: 'Yer Kontrol İstasyonu',
     text: 'Tüm platformların tek arayüzden komuta kontrolü için canlı telemetri, görev planlama ve çok platformlu koordinasyon katmanı.',
@@ -42,7 +39,6 @@ const cards = [
     href: '/yapay-zeka-yazilim.html',
     media: { image: '/images/ai-software/ai-software-card.jpg', width: 1200, height: 555 },
     status: 'Yazılım Katmanı',
-    tag: 'MODÜL 04',
     kicker: 'YZ ÇEKİRDEĞİ',
     title: 'Yapay Zekâ & Yazılım Katmanı',
     text: 'Mevcut donanımı yazılım güncellemeleriyle yenileyen YZ katmanı; otonom algılama, veri füzyonu ve karar desteğini sahada güncellenebilir hale getirir.',
@@ -53,7 +49,6 @@ const cards = [
     wide: true,
     media: { video: '/images/swarm/swarm-protection.mp4', poster: '/images/swarm/swarm-protection-poster.jpg', width: 848, height: 478 },
     status: 'AR-GE',
-    tag: 'MODÜL 05',
     kicker: 'SÜRÜ İHA · AĞLA YAKALAMA · KRİTİK ALTYAPI',
     title: 'KORUMA PROJELERİ',
     text: "Enerji tesisleri, gemiler ve havalimanları için çoklu İHA ile koruma ve izinsiz İHA'lara karşı yakalama projeleri.",
@@ -81,7 +76,6 @@ function missionCard(card) {
             <div class="mission-card-body">
               <div class="mission-card-head">
                 <span class="hud-status"><span class="hud-status-dot" aria-hidden="true"></span>${card.status}</span>
-                <span class="hud-tag">${card.tag}</span>
               </div>
               <span class="mission-card-kicker">${card.kicker}</span>
               <h3 class="mission-card-title">${card.title}</h3>
