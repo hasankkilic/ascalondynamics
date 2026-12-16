@@ -1,157 +1,127 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-16T10:04:42.980Z",
+  "generatedAt": "2026-12-16T12:24:58Z",
   "title": "Design System: Ascalon Dynamics",
   "extensions": {
     "colorMeta": {
-      "tactical-orange": {
+      "blueprint-blue": {
         "role": "primary",
-        "displayName": "Tactical Orange",
-        "canonical": "#f97316",
+        "displayName": "Blueprint Blue",
+        "canonical": "#2456d6",
         "tonalRamp": [
-          "#4a1f03",
-          "#7a3404",
-          "#b94700",
-          "#e2610c",
-          "#f97316",
-          "#fb9a55",
-          "#fdc79f",
-          "#fff1e6"
+          "#0c1a40",
+          "#14296a",
+          "#183c9c",
+          "#1f4cc0",
+          "#2456d6",
+          "#5b84ea",
+          "#9db8ff",
+          "#e8eeff"
         ]
       },
-      "tactical-orange-ink": {
+      "blueprint-ink": {
         "role": "primary",
-        "displayName": "Tactical Orange Ink (text on light)",
-        "canonical": "#c24400",
+        "displayName": "Blueprint Ink",
+        "canonical": "#183c9c",
         "tonalRamp": [
-          "#3d1500",
-          "#6b2500",
-          "#9a3500",
-          "#c24400",
-          "#e0601a",
-          "#f08c55",
-          "#f8c3a0",
-          "#fdeee4"
+          "#0a1636",
+          "#10255e",
+          "#183c9c",
+          "#2147b4",
+          "#2f5bd0",
+          "#6283e0",
+          "#a9bdf0",
+          "#e9eefb"
         ]
       },
-      "tactical-orange-bright": {
+      "night-blueprint": {
         "role": "primary",
-        "displayName": "Tactical Orange Bright",
-        "canonical": "#ff8a1f",
+        "displayName": "Night Blueprint",
+        "canonical": "#7a9cf0",
         "tonalRamp": [
-          "hsl(29 60% 15%)",
-          "hsl(29 100% 25%)",
-          "hsl(29 100% 35%)",
-          "hsl(29 100% 45%)",
-          "hsl(29 100% 55%)",
-          "hsl(29 100% 70%)",
-          "hsl(29 100% 85%)",
-          "hsl(29 60% 95%)"
+          "#1a2a55",
+          "#2a4290",
+          "#3f62d0",
+          "#5b84ea",
+          "#7a9cf0",
+          "#9db8ff",
+          "#c6d5ff",
+          "#eef2ff"
         ]
       },
-      "tactical-orange-deep": {
-        "role": "primary",
-        "displayName": "Tactical Orange Deep (risk)",
-        "canonical": "#b94700",
-        "tonalRamp": [
-          "hsl(23 60% 15%)",
-          "hsl(23 100% 25%)",
-          "hsl(23 100% 35%)",
-          "hsl(23 100% 45%)",
-          "hsl(23 100% 55%)",
-          "hsl(23 100% 70%)",
-          "hsl(23 100% 85%)",
-          "hsl(23 60% 95%)"
-        ]
-      },
-      "field-white": {
+      "field-stone": {
         "role": "neutral",
-        "displayName": "Field White",
-        "canonical": "#ffffff",
+        "displayName": "Field Stone",
+        "canonical": "#dfdedb",
         "tonalRamp": [
-          "hsl(240 3% 15%)",
-          "hsl(240 5% 25%)",
-          "hsl(240 5% 35%)",
-          "hsl(240 5% 45%)",
-          "hsl(240 5% 55%)",
-          "hsl(240 5% 70%)",
-          "hsl(240 5% 85%)",
-          "hsl(240 3% 95%)"
+          "#26251e",
+          "#3c3a32",
+          "#5a5850",
+          "#8a8880",
+          "#bdbbb5",
+          "#d3d2ce",
+          "#dfdedb",
+          "#f1f0ee"
         ]
       },
-      "field-gray": {
+      "stone-surface": {
         "role": "neutral",
-        "displayName": "Field Gray",
-        "canonical": "#f4f4f5",
+        "displayName": "Stone Surface",
+        "canonical": "#d3d2ce",
         "tonalRamp": [
-          "hsl(240 3% 15%)",
-          "hsl(240 5% 25%)",
-          "hsl(240 5% 35%)",
-          "hsl(240 5% 45%)",
-          "hsl(240 5% 55%)",
-          "hsl(240 5% 70%)",
-          "hsl(240 5% 85%)",
-          "hsl(240 3% 95%)"
-        ]
-      },
-      "footer-gray": {
-        "role": "neutral",
-        "displayName": "Footer Gray",
-        "canonical": "#f1f2f3",
-        "tonalRamp": [
-          "hsl(210 4% 15%)",
-          "hsl(210 6% 25%)",
-          "hsl(210 6% 35%)",
-          "hsl(210 6% 45%)",
-          "hsl(210 6% 55%)",
-          "hsl(210 6% 70%)",
-          "hsl(210 6% 85%)",
-          "hsl(210 4% 95%)"
+          "#26251e",
+          "#3c3a32",
+          "#5a5850",
+          "#8a8880",
+          "#bdbbb5",
+          "#d3d2ce",
+          "#dfdedb",
+          "#f1f0ee"
         ]
       },
       "ink": {
         "role": "neutral",
         "displayName": "Ink",
-        "canonical": "#1c1d1f",
+        "canonical": "#26251e",
         "tonalRamp": [
-          "hsl(220 3% 15%)",
-          "hsl(220 5% 25%)",
-          "hsl(220 5% 35%)",
-          "hsl(220 5% 45%)",
-          "hsl(220 5% 55%)",
-          "hsl(220 5% 70%)",
-          "hsl(220 5% 85%)",
-          "hsl(220 3% 95%)"
+          "#14130f",
+          "#26251e",
+          "#3c3a32",
+          "#4a4942",
+          "#5a5850",
+          "#8a8880",
+          "#bdbbb5",
+          "#dfdedb"
         ]
       },
       "ink-secondary": {
         "role": "neutral",
         "displayName": "Ink Secondary",
-        "canonical": "#4c4e53",
+        "canonical": "#4a4942",
         "tonalRamp": [
-          "hsl(223 2% 15%)",
-          "hsl(223 4% 25%)",
-          "hsl(223 4% 35%)",
-          "hsl(223 4% 45%)",
-          "hsl(223 4% 55%)",
-          "hsl(223 4% 70%)",
-          "hsl(223 4% 85%)",
-          "hsl(223 2% 95%)"
+          "#14130f",
+          "#26251e",
+          "#3c3a32",
+          "#4a4942",
+          "#5a5850",
+          "#8a8880",
+          "#bdbbb5",
+          "#dfdedb"
         ]
       },
       "ink-muted": {
         "role": "neutral",
         "displayName": "Ink Muted",
-        "canonical": "#7a7c82",
+        "canonical": "#5a5850",
         "tonalRamp": [
-          "hsl(225 2% 15%)",
-          "hsl(225 4% 25%)",
-          "hsl(225 4% 35%)",
-          "hsl(225 4% 45%)",
-          "hsl(225 4% 55%)",
-          "hsl(225 4% 70%)",
-          "hsl(225 4% 85%)",
-          "hsl(225 2% 95%)"
+          "#14130f",
+          "#26251e",
+          "#3c3a32",
+          "#4a4942",
+          "#5a5850",
+          "#8a8880",
+          "#bdbbb5",
+          "#dfdedb"
         ]
       },
       "on-media": {
@@ -159,14 +129,14 @@
         "displayName": "On-Media",
         "canonical": "#f5f5f5",
         "tonalRamp": [
-          "hsl(0 0% 15%)",
-          "hsl(0 0% 25%)",
-          "hsl(0 0% 35%)",
-          "hsl(0 0% 45%)",
-          "hsl(0 0% 55%)",
-          "hsl(0 0% 70%)",
-          "hsl(0 0% 85%)",
-          "hsl(0 0% 95%)"
+          "#262626",
+          "#404040",
+          "#5c5c5c",
+          "#8a8a8a",
+          "#b8b8b8",
+          "#dedede",
+          "#f5f5f5",
+          "#ffffff"
         ]
       },
       "media-night": {
@@ -174,14 +144,14 @@
         "displayName": "Media Night",
         "canonical": "#0c0906",
         "tonalRamp": [
-          "hsl(30 20% 15%)",
-          "hsl(30 33% 25%)",
-          "hsl(30 33% 35%)",
-          "hsl(30 33% 45%)",
-          "hsl(30 33% 55%)",
-          "hsl(30 33% 70%)",
-          "hsl(30 33% 85%)",
-          "hsl(30 20% 95%)"
+          "#0c0906",
+          "#1a140e",
+          "#2a2118",
+          "#3d3125",
+          "#5a4a3a",
+          "#7d6b58",
+          "#a89785",
+          "#d8cdc1"
         ]
       },
       "status-green": {
@@ -189,14 +159,14 @@
         "displayName": "Status Green",
         "canonical": "#65d98b",
         "tonalRamp": [
-          "hsl(139 36% 15%)",
-          "hsl(139 60% 25%)",
-          "hsl(139 60% 35%)",
-          "hsl(139 60% 45%)",
-          "hsl(139 60% 55%)",
-          "hsl(139 60% 70%)",
-          "hsl(139 60% 85%)",
-          "hsl(139 36% 95%)"
+          "#0f3a1d",
+          "#17592c",
+          "#21803f",
+          "#3aa85b",
+          "#65d98b",
+          "#8fe4aa",
+          "#bdeecb",
+          "#ebfaf0"
         ]
       }
     },
@@ -227,7 +197,7 @@
       },
       "nav": {
         "displayName": "Nav / Button",
-        "purpose": "Navigation links, CTAs, submit buttons."
+        "purpose": "Desktop menu links and the Ürünler trigger, sentence case."
       },
       "label": {
         "displayName": "HUD Label",
@@ -236,29 +206,34 @@
     },
     "shadows": [
       {
-        "name": "orange-glow",
-        "value": "0 0 40px rgba(249, 115, 22, 0.16)",
-        "purpose": "Mission card hover/focus."
+        "name": "blue-glow",
+        "value": "0 0 40px rgba(36, 86, 214, 0.16)",
+        "purpose": "Hover and focus state of mission cards."
       },
       {
         "name": "hud-halo",
-        "value": "0 0 30px rgba(249, 115, 22, 0.14)",
-        "purpose": "HUD card hover."
+        "value": "0 0 30px rgba(36, 86, 214, 0.14)",
+        "purpose": "Hover on HUD cards and fleet cards."
+      },
+      {
+        "name": "hud-halo-risk",
+        "value": "0 0 30px rgba(24, 60, 156, 0.15)",
+        "purpose": "Hover on the Problem HUD card."
       },
       {
         "name": "signal-dot",
-        "value": "0 0 6px rgba(249, 115, 22, 0.9)",
-        "purpose": "Blinking orange status dots."
+        "value": "0 0 6px rgba(36, 86, 214, 0.9)",
+        "purpose": "Static eyebrow and category dots."
       },
       {
-        "name": "status-dot-green",
-        "value": "0 0 10px rgba(101, 217, 139, 0.7)",
-        "purpose": "Live/OK indicator dots."
-      },
-      {
-        "name": "label-glow",
-        "value": "text-shadow: 0 0 8px rgba(249, 115, 22, 0.5)",
+        "name": "text-glow",
+        "value": "text-shadow: 0 0 8px rgba(36, 86, 214, 0.5)",
         "purpose": "Eyebrow labels and code names."
+      },
+      {
+        "name": "panel-drop",
+        "value": "0 24px 48px -32px rgba(38, 37, 30, 0.45)",
+        "purpose": "The open Ürünler panel under the header; the only soft shadow."
       }
     ],
     "motion": [
@@ -294,8 +269,12 @@
         "value": "1180px"
       },
       {
+        "name": "fleet",
+        "value": "1100px"
+      },
+      {
         "name": "nav",
-        "value": "1040px"
+        "value": "1024px"
       },
       {
         "name": "lg",
@@ -317,20 +296,28 @@
   },
   "components": [
     {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The only filled button: the header call to action.",
+      "html": "<a class=\"ds-btn-primary\" href=\"#\">Görüşme Talep Et</a>",
+      "css": ".ds-btn-primary { display: inline-flex; align-items: center; height: 44px; padding: 0 20px; border: 1px solid #2456d6; background: #2456d6; color: #fff; font: 600 0.9rem/1 Inter, sans-serif; text-decoration: none; transition: background 0.2s ease, border-color 0.2s ease; } .ds-btn-primary:hover { background: #183c9c; border-color: #183c9c; } .ds-btn-primary:focus-visible { outline: 2px solid #183c9c; outline-offset: 3px; } .ds-btn-primary:active { background: #14296a; }"
+    },
+    {
       "name": "Outline Button",
       "kind": "button",
       "refersTo": "button-outline",
-      "description": "The only button style: square, orange outline, uppercase.",
+      "description": "The only button style: square, blue outline, uppercase.",
       "html": "<a class=\"ds-btn-outline\" href=\"#\">İletişime Geç <span aria-hidden=\"true\">→</span></a>",
-      "css": ".ds-btn-outline{display:inline-flex;align-items:center;gap:8px;padding:14px 32px;border:1px solid #f97316;color:#c24400;background:transparent;text-decoration:none;font-family:Inter,sans-serif;font-weight:600;font-size:.9rem;letter-spacing:.06em;text-transform:uppercase;transition:background .25s ease}.ds-btn-outline:hover{background:rgba(249,115,22,.12)}.ds-btn-outline:focus-visible{outline:2px solid #f97316;outline-offset:4px}.ds-btn-outline:active{background:rgba(249,115,22,.2)}"
+      "css": ".ds-btn-outline{display:inline-flex;align-items:center;gap:8px;padding:14px 32px;border:1px solid #2456d6;color:#183c9c;background:transparent;text-decoration:none;font-family:Inter,sans-serif;font-weight:600;font-size:.9rem;letter-spacing:.06em;text-transform:uppercase;transition:background .25s ease}.ds-btn-outline:hover{background:rgba(36, 86, 214,.12)}.ds-btn-outline:focus-visible{outline:2px solid #2456d6;outline-offset:4px}.ds-btn-outline:active{background:rgba(36, 86, 214,.2)}"
     },
     {
       "name": "Text CTA",
       "kind": "button",
       "refersTo": "link-cta",
-      "description": "Borderless orange uppercase link with arrow, inside cards and sections.",
+      "description": "Borderless blue uppercase link with arrow, inside cards and sections.",
       "html": "<a class=\"ds-cta\" href=\"#\">Simülasyonu Dene <span aria-hidden=\"true\">→</span></a>",
-      "css": ".ds-cta{display:inline-flex;align-items:center;gap:8px;color:#c24400;text-decoration:none;font-family:Inter,sans-serif;font-weight:600;font-size:.9rem;letter-spacing:.05em;text-transform:uppercase}.ds-cta:hover{color:#b94700}.ds-cta:focus-visible{outline:2px solid #f97316;outline-offset:4px}.ds-cta:active{color:#b94700}"
+      "css": ".ds-cta{display:inline-flex;align-items:center;gap:8px;color:#183c9c;text-decoration:none;font-family:Inter,sans-serif;font-weight:600;font-size:.9rem;letter-spacing:.05em;text-transform:uppercase}.ds-cta:hover{color:#183c9c}.ds-cta:focus-visible{outline:2px solid #2456d6;outline-offset:4px}.ds-cta:active{color:#183c9c}"
     },
     {
       "name": "Eyebrow Tag",
@@ -338,7 +325,7 @@
       "refersTo": "label",
       "description": "HUD label that introduces every section.",
       "html": "<div class=\"ds-eyebrow\"><span class=\"ds-eyebrow-dot\"></span>SAHA YAKLAŞIMI</div>",
-      "css": ".ds-eyebrow{display:flex;align-items:center;gap:9px;font-family:Consolas,'Courier New',monospace;font-size:.72rem;letter-spacing:.28em;text-transform:uppercase;color:#c24400;text-shadow:0 0 8px rgba(249,115,22,.5)}.ds-eyebrow-dot{width:6px;height:6px;border-radius:50%;background:#f97316;box-shadow:0 0 6px rgba(249,115,22,.9)}"
+      "css": ".ds-eyebrow{display:flex;align-items:center;gap:9px;font-family:Consolas,'Courier New',monospace;font-size:.72rem;letter-spacing:.28em;text-transform:uppercase;color:#183c9c;text-shadow:0 0 8px rgba(36, 86, 214,.5)}.ds-eyebrow-dot{width:6px;height:6px;border-radius:50%;background:#2456d6;box-shadow:0 0 6px rgba(36, 86, 214,.9)}"
     },
     {
       "name": "HUD Card",
@@ -346,86 +333,94 @@
       "refersTo": "hud-card",
       "description": "Signature panel with corner brackets, mono header, and stat row.",
       "html": "<article class=\"ds-hud\" tabindex=\"0\"><span class=\"ds-hud-c ds-hud-tl\"></span><span class=\"ds-hud-c ds-hud-br\"></span><div class=\"ds-hud-head\"><span><i class=\"ds-hud-dot\"></i>ÇEVİK PROTOTİPLEME</span><span>02 / ÇÖZÜM</span></div><h3 class=\"ds-hud-title\">Çözüm</h3><p class=\"ds-hud-text\">Yeni yapay zekâ destekli çözümleri 1-2 hafta içerisinde prototip hâline getiriyoruz.</p><div class=\"ds-hud-stat\"><span>PROTOTİP SÜRESİ</span><b>1–2 HAFTA</b></div></article>",
-      "css": ".ds-hud{position:relative;max-width:420px;padding:34px 30px;background:linear-gradient(180deg,rgba(249,115,22,.05),rgba(249,115,22,0) 45%),rgba(255,255,255,.82);border:1px solid rgba(0,0,0,.12);color:#1c1d1f;font-family:Inter,sans-serif;transition:box-shadow .3s ease,border-color .3s ease}.ds-hud:hover,.ds-hud:focus-visible{box-shadow:0 0 30px rgba(249,115,22,.14);border-color:rgba(249,115,22,.55);outline:none}.ds-hud:active{border-color:#f97316}.ds-hud-c{position:absolute;width:16px;height:16px;border:1.5px solid #f97316;opacity:.75}.ds-hud-tl{top:-1px;left:-1px;border-right:none;border-bottom:none}.ds-hud-br{bottom:-1px;right:-1px;border-left:none;border-top:none}.ds-hud-head{display:flex;justify-content:space-between;font-family:Consolas,monospace;font-size:.68rem;letter-spacing:.12em;color:#7a7c82}.ds-hud-dot{display:inline-block;width:6px;height:6px;margin-right:8px;border-radius:50%;background:#f97316;box-shadow:0 0 6px rgba(249,115,22,.9)}.ds-hud-title{margin:18px 0 10px;font-family:Orbitron,sans-serif;font-weight:800;letter-spacing:.06em;text-transform:uppercase;font-size:1.3rem}.ds-hud-text{margin:0 0 22px;color:#4c4e53;font-size:.92rem;line-height:1.7}.ds-hud-stat{display:flex;justify-content:space-between;padding-top:14px;border-top:1px dashed rgba(0,0,0,.12);font-family:Consolas,monospace;font-size:.68rem;letter-spacing:.12em;color:#7a7c82}.ds-hud-stat b{color:#c24400}"
+      "css": ".ds-hud{position:relative;max-width:420px;padding:34px 30px;background:linear-gradient(180deg,rgba(36, 86, 214,.05),rgba(36, 86, 214,0) 45%),rgba(223, 222, 219, 0.86);border:1px solid rgba(38, 37, 30, 0.14);color:#26251e;font-family:Inter,sans-serif;transition:box-shadow .3s ease,border-color .3s ease}.ds-hud:hover,.ds-hud:focus-visible{box-shadow:0 0 30px rgba(36, 86, 214,.14);border-color:rgba(36, 86, 214,.55);outline:none}.ds-hud:active{border-color:#2456d6}.ds-hud-c{position:absolute;width:16px;height:16px;border:1.5px solid #2456d6;opacity:.75}.ds-hud-tl{top:-1px;left:-1px;border-right:none;border-bottom:none}.ds-hud-br{bottom:-1px;right:-1px;border-left:none;border-top:none}.ds-hud-head{display:flex;justify-content:space-between;font-family:Consolas,monospace;font-size:.68rem;letter-spacing:.12em;color:#7a7c82}.ds-hud-dot{display:inline-block;width:6px;height:6px;margin-right:8px;border-radius:50%;background:#2456d6;box-shadow:0 0 6px rgba(36, 86, 214,.9)}.ds-hud-title{margin:18px 0 10px;font-family:Orbitron,sans-serif;font-weight:800;letter-spacing:.06em;text-transform:uppercase;font-size:1.3rem}.ds-hud-text{margin:0 0 22px;color:#4a4942;font-size:.92rem;line-height:1.7}.ds-hud-stat{display:flex;justify-content:space-between;padding-top:14px;border-top:1px dashed rgba(38, 37, 30, 0.14);font-family:Consolas,monospace;font-size:.68rem;letter-spacing:.12em;color:#7a7c82}.ds-hud-stat b{color:#183c9c}"
     },
     {
       "name": "Mission Card",
       "kind": "card",
       "refersTo": "mission-card",
-      "description": "Dark media window with bottom-aligned content and orange glow on hover.",
+      "description": "Dark media window with bottom-aligned content and blue glow on hover.",
       "html": "<a class=\"ds-mission\" href=\"#\"><div class=\"ds-mission-body\"><span class=\"ds-mission-kicker\">AR-HUD · SENSÖR FÜZYONU</span><h3 class=\"ds-mission-title\">UMAY</h3><p class=\"ds-mission-text\">Kask üstü AR sistemi; termal, optik ve İHA beslemelerini tek görüş alanında birleştirir.</p><span class=\"ds-mission-cta\">Simülasyonu Başlat →</span></div></a>",
-      "css": ".ds-mission{position:relative;display:block;max-width:460px;min-height:320px;border:1px solid rgba(249,115,22,.22);text-decoration:none;color:#f5f5f5;background:linear-gradient(180deg,rgba(15,9,5,.15) 0%,rgba(12,8,5,.42) 45%,rgba(8,6,4,.94) 100%),#3a2c20;transition:transform .3s ease,border-color .3s ease,box-shadow .3s ease}.ds-mission:hover,.ds-mission:focus-visible{transform:translateY(-4px);border-color:rgba(249,115,22,.6);box-shadow:0 0 40px rgba(249,115,22,.16)}.ds-mission:focus-visible{outline:2px solid #f97316;outline-offset:4px}.ds-mission:active{transform:translateY(-2px)}.ds-mission-body{position:absolute;inset:auto 0 0 0;padding:30px}.ds-mission-kicker{font-family:Consolas,monospace;font-size:.68rem;letter-spacing:.14em;color:#f97316}.ds-mission-title{margin:8px 0 10px;font-family:Orbitron,sans-serif;font-weight:800;letter-spacing:.06em;font-size:1.6rem}.ds-mission-text{margin:0 0 18px;color:rgba(245,245,245,.8);font-family:Inter,sans-serif;font-size:.92rem;line-height:1.7}.ds-mission-cta{font-family:Inter,sans-serif;font-weight:600;font-size:.85rem;letter-spacing:.06em;text-transform:uppercase;color:#f97316}@media (prefers-reduced-motion:reduce){.ds-mission{transition:none}}"
+      "css": ".ds-mission{position:relative;display:block;max-width:460px;min-height:320px;border:1px solid rgba(36, 86, 214,.22);text-decoration:none;color:#f5f5f5;background:linear-gradient(180deg,rgba(15,9,5,.15) 0%,rgba(12,8,5,.42) 45%,rgba(8,6,4,.94) 100%),#3a2c20;transition:transform .3s ease,border-color .3s ease,box-shadow .3s ease}.ds-mission:hover,.ds-mission:focus-visible{transform:translateY(-4px);border-color:rgba(36, 86, 214,.6);box-shadow:0 0 40px rgba(36, 86, 214,.16)}.ds-mission:focus-visible{outline:2px solid #2456d6;outline-offset:4px}.ds-mission:active{transform:translateY(-2px)}.ds-mission-body{position:absolute;inset:auto 0 0 0;padding:30px}.ds-mission-kicker{font-family:Consolas,monospace;font-size:.68rem;letter-spacing:.14em;color:#2456d6}.ds-mission-title{margin:8px 0 10px;font-family:Orbitron,sans-serif;font-weight:800;letter-spacing:.06em;font-size:1.6rem}.ds-mission-text{margin:0 0 18px;color:rgba(245,245,245,.8);font-family:Inter,sans-serif;font-size:.92rem;line-height:1.7}.ds-mission-cta{font-family:Inter,sans-serif;font-weight:600;font-size:.85rem;letter-spacing:.06em;text-transform:uppercase;color:#2456d6}@media (prefers-reduced-motion:reduce){.ds-mission{transition:none}}"
     },
     {
       "name": "Feature Tag",
       "kind": "chip",
       "refersTo": "feature-tag",
-      "description": "Square orange-outlined mono chip for vehicle highlights.",
+      "description": "Square blue-outlined mono chip for vehicle highlights.",
       "html": "<div class=\"ds-tags\"><span class=\"ds-tag\">Pistsiz VTOL Kalkış</span><span class=\"ds-tag\">EO/IR ve Nesne Tespiti</span><span class=\"ds-tag\">Otonom Görev</span></div>",
-      "css": ".ds-tags{display:flex;flex-wrap:wrap;gap:8px}.ds-tag{padding:6px 12px;border:1px solid rgba(249,115,22,.3);color:#c24400;font-family:Consolas,'Courier New',monospace;font-size:.72rem;letter-spacing:.05em;text-transform:uppercase;transition:border-color .25s ease}.ds-tag:hover{border-color:rgba(249,115,22,.6)}"
+      "css": ".ds-tags{display:flex;flex-wrap:wrap;gap:8px}.ds-tag{padding:6px 12px;border:1px solid rgba(36, 86, 214,.3);color:#183c9c;font-family:Consolas,'Courier New',monospace;font-size:.72rem;letter-spacing:.05em;text-transform:uppercase;transition:border-color .25s ease}.ds-tag:hover{border-color:rgba(36, 86, 214,.6)}"
     },
     {
       "name": "Text Input",
       "kind": "input",
       "refersTo": "input",
-      "description": "Square translucent field; orange border on focus.",
+      "description": "Square translucent field; blue border on focus.",
       "html": "<label class=\"ds-label\" for=\"ds-name\">Ad Soyad</label><input class=\"ds-input\" id=\"ds-name\" type=\"text\" />",
-      "css": ".ds-label{display:block;margin-bottom:8px;font-family:Consolas,monospace;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:#7a7c82}.ds-input{width:100%;max-width:420px;box-sizing:border-box;padding:12px 14px;background:rgba(255,255,255,.82);border:1px solid rgba(0,0,0,.12);border-radius:0;color:#1c1d1f;font-family:Inter,sans-serif;font-size:.95rem;transition:border-color .25s ease,background .25s ease}.ds-input:hover{border-color:rgba(249,115,22,.34)}.ds-input:focus,.ds-input:focus-visible{outline:none;border-color:#f97316;background:rgba(249,115,22,.04)}"
+      "css": ".ds-label{display:block;margin-bottom:8px;font-family:Consolas,monospace;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:#7a7c82}.ds-input{width:100%;max-width:420px;box-sizing:border-box;padding:12px 14px;background:rgba(223, 222, 219, 0.86);border:1px solid rgba(38, 37, 30, 0.14);border-radius:0;color:#26251e;font-family:Inter,sans-serif;font-size:.95rem;transition:border-color .25s ease,background .25s ease}.ds-input:hover{border-color:rgba(36, 86, 214,.34)}.ds-input:focus,.ds-input:focus-visible{outline:none;border-color:#2456d6;background:rgba(36, 86, 214,.04)}"
     },
     {
       "name": "Navigation",
       "kind": "nav",
       "refersTo": "site-header",
-      "description": "Fixed white header with uppercase links and growing underline.",
-      "html": "<nav class=\"ds-nav\"><span class=\"ds-nav-brand\">ASCALON DYNAMICS</span><div class=\"ds-nav-links\"><a href=\"#\">Ana Sayfa</a><a href=\"#\">Çevre Birimleri</a><a href=\"#\">UMAY</a><a href=\"#\">İletişim</a></div><a class=\"ds-nav-lang\" href=\"#\">EN</a></nav>",
-      "css": ".ds-nav{display:flex;align-items:center;justify-content:space-between;gap:24px;height:84px;padding:0 32px;background:#fff;border-bottom:1px solid rgba(0,0,0,.12);font-family:Inter,sans-serif;color:#1c1d1f}.ds-nav-brand{font-family:Orbitron,sans-serif;font-weight:800;letter-spacing:.08em;font-size:.95rem}.ds-nav-links{display:flex;gap:28px}.ds-nav-links a{position:relative;padding-bottom:4px;color:#1c1d1f;text-decoration:none;font-weight:500;font-size:.92rem;letter-spacing:.04em;text-transform:uppercase}.ds-nav-links a::after{content:'';position:absolute;left:0;bottom:0;width:0;height:1px;background:#1c1d1f;transition:width .25s ease}.ds-nav-links a:hover::after,.ds-nav-links a:focus-visible::after{width:100%}.ds-nav-links a:focus-visible{outline:2px solid #f97316;outline-offset:4px}.ds-nav-links a:active{opacity:.7}.ds-nav-lang{padding:4px 8px;color:#1c1d1f;text-decoration:none;font-size:.8rem;font-weight:600}.ds-nav-lang:focus-visible{background:#1c1d1f;color:#fff;outline:none}"
+      "description": "Field Stone bar with sentence-case links and the Ürünler panel trigger.",
+      "html": "<nav class=\"ds-nav\"><a class=\"ds-nav-link\" href=\"#\" aria-current=\"page\">Ana Sayfa</a><button class=\"ds-nav-link\" type=\"button\" aria-expanded=\"false\">Ürünler <svg viewBox=\"0 0 12 12\" width=\"12\" height=\"12\" aria-hidden=\"true\"><path d=\"M3 4.5l3 3 3-3\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></button><a class=\"ds-nav-link\" href=\"#\">Ar-Ge</a></nav>",
+      "css": ".ds-nav { display: flex; gap: 16px; align-items: center; height: 84px; padding: 0 24px; background: #dfdedb; border-bottom: 1px solid rgba(38, 37, 30, 0.14); } .ds-nav-link { position: relative; display: inline-flex; align-items: center; gap: 6px; height: 40px; padding: 0 10px; border: 0; background: none; color: #26251e; font: 500 0.95rem/1 Inter, sans-serif; text-decoration: none; cursor: pointer; } .ds-nav-link::after { content: \"\"; position: absolute; left: 10px; right: 10px; bottom: 2px; height: 2px; background: currentColor; transform: scaleX(0); transform-origin: right; transition: transform 0.25s ease; } .ds-nav-link:hover::after { transform: scaleX(1); transform-origin: left; } .ds-nav-link[aria-current=\"page\"]::after { transform: scaleX(1); background: #2456d6; } .ds-nav-link:focus-visible { outline: 2px solid #183c9c; outline-offset: 3px; }"
+    },
+    {
+      "name": "Products Panel Card",
+      "kind": "card",
+      "refersTo": "nav-panel",
+      "description": "One card of the Ürünler panel: real image, page name, existing site label.",
+      "html": "<a class=\"ds-panel-card\" href=\"#\"><span class=\"ds-panel-media\"></span><span class=\"ds-panel-title\">UMAY</span><span class=\"ds-panel-line\">AR-HUD · SENSÖR FÜZYONU</span></a>",
+      "css": ".ds-panel-card { display: grid; gap: 6px; width: 320px; padding: 16px; background: #dfdedb; color: #26251e; text-decoration: none; } .ds-panel-media { display: block; aspect-ratio: 16 / 9; margin-bottom: 8px; background: linear-gradient(135deg, #0c0906, #2a2118); } .ds-panel-title { font: 600 1rem/1.3 Inter, sans-serif; } .ds-panel-line { color: #5a5850; font: 400 0.8rem/1.4 Inter, sans-serif; letter-spacing: 0.04em; } .ds-panel-card:hover .ds-panel-title { color: #183c9c; } .ds-panel-card:focus-visible { outline: 2px solid #183c9c; outline-offset: 3px; }"
     }
   ],
   "narrative": {
-    "northStar": "The Field HUD",
-    "overview": "The site behaves like the operator's helmet display that UMAY promises: a clean, bright field of view in which only the things that matter get marked. White and near-white surfaces are the open sky. Tactical Orange is the overlay, used for targets, readouts, status, and calls to action. Corner brackets, monospaced data labels, signal dots, and scan-line sweeps borrow from heads-up displays, but they sit on a calm, legible page rather than on a dark console.\n\nThe real world enters through media. Hero videos, mission cards, and project imagery are dark, warm, cinematic windows (anthracite with an orange cast) cut into the white field, and white text appears only on top of them. This contrast between a light interface and dark footage of real hardware is the system's signature: interface is light, evidence is dark.\n\nThe system explicitly rejects the dark \"gamer\" military look: all-black backgrounds, neon green, camouflage, and game-UI chrome. HUD vocabulary is an accent on a readable page, never a costume.",
+    "northStar": "The Field Blueprint",
+    "overview": "The site reads like an engineering sheet laid out on a field table: a warm stone page on which only the things that matter are drawn in blueprint blue. The company turns an operational gap in the field into a working plan, and the interface wears that idea. Field Stone surfaces are the paper; Blueprint Blue is the drafting line, used for borders, markers, the current place in the menu, and the one filled call to action. Corner brackets, monospaced data labels, and signal dots keep the heads-up-display vocabulary of UMAY, but they sit on a calm, legible sheet rather than on a dark console.\n\nThe real world enters through media. Hero videos, mission cards, and project imagery are dark, warm, cinematic windows cut into the stone page, and light text appears only on top of them; there the blue turns to its night variant so it stays readable. The contrast between a light, drafted interface and dark footage of real hardware remains the system's signature: interface is paper, evidence is footage.\n\nThe system explicitly rejects the dark \"gamer\" military look: all-black pages, neon green, camouflage, and game-UI chrome. HUD and blueprint vocabulary are accents on a readable page, never a costume.",
     "keyCharacteristics": [
-      "Light field (white / #f4f4f5) with a single accent, Tactical Orange.",
-      "Square geometry everywhere; the only round shapes are status dots.",
-      "Orbitron in uppercase with wide tracking for names and headings; Inter for reading.",
-      "Monospaced, letter-spaced HUD labels (`01 / PROBLEM`, `TESPİT: AKTİF RİSK`).",
+      "Warm stone field (#dfdedb / #d3d2ce) with a single accent family, Blueprint Blue.",
+      "Square geometry everywhere; the only round shapes are status dots and the video play/pause control.",
+      "Orbitron in uppercase with wide tracking for names and headings; Inter for reading and for the menu.",
+      "Monospaced, letter-spaced HUD labels (`01 / PROBLEM`, `HEDEF PROTOTİP SÜRESİ`).",
       "Corner brackets and hairline borders instead of shadows.",
       "Dark cinematic media panels carry real footage of the products."
     ],
     "rules": [
       {
         "name": "The One Signal Rule",
-        "body": "Tactical Orange is the only accent hue. Risk uses the deep orange, not red, and green is reserved for tiny status dots.",
+        "body": "Blueprint Blue is the only accent hue. Risk uses Blueprint Ink, not red, and green is reserved for tiny status dots.",
         "section": "colors"
       },
       {
         "name": "The Light Interface, Dark Evidence Rule",
-        "body": "Interface surfaces stay light. Dark surfaces exist only behind real footage or imagery, and On-Media text appears only there.",
+        "body": "Interface surfaces stay on stone. Dark surfaces exist only behind real footage or imagery, and On-Media text appears only there.",
         "section": "colors"
       },
       {
         "name": "The Ink on Light Rule",
-        "body": "Orange text on a light surface is always `--text-accent` (Tactical Orange Ink). #f97316 on white is 2.8:1 and never carries words there; dark containers (`.hero`, `.mission-card`, `.project-card-media`, `.gcs-hero`, `.ai-hero`…) remap `--text-accent` to #f97316. A new dark container must add itself to that list.",
+        "body": "Blue text on a light surface is always `--text-accent` (Blueprint Ink). Blueprint Blue never carries words on stone except as a button fill; dark containers (`.hero`, `.mission-card`, `.swarm-media`, `.project-card-media`, `.film-dialog`, `.gcs-hero`, `.ai-hero`…) remap `--text-accent` to Night Blueprint. A new dark container must add itself to that list.",
         "section": "colors"
       },
       {
         "name": "The Legacy Alias Rule",
-        "body": "`src/style.css` keeps backward-compatible aliases whose names lie: `--accent-cyan` is Tactical Orange, `--surface-dark` is Field Gray, `--text-white` is Ink, `--accent-danger` is Tactical Orange Deep. New code uses the real names (`--color-orange`, `--bg-secondary`, `--text-primary`); never read an alias name as its literal color.",
+        "body": "`src/style.css` keeps variable names whose words lie. The \"orange\" names now hold the blue family: `--color-orange` is Blueprint Blue, `--color-orange-ink` and `--color-orange-dark` are Blueprint Ink, `--color-orange-bright` is Night Blueprint. Older aliases still apply: `--accent-cyan` is Blueprint Blue, `--surface-dark` is Stone Surface, `--text-white` is Ink. Never read a variable name as its literal color.",
         "section": "colors"
       },
       {
         "name": "The Honest Signal Rule",
-        "body": "HUD labels and dots name a category, never a state the site cannot verify. Words like CANLI, AKTİF, or ÇÖZÜLDÜ and blinking dots are reserved for a real, documented stage (for example \"MVP TAMAMLANDI\"); every other dot stays still.",
+        "body": "HUD labels and dots name a category, never a state the site cannot verify. Words like CANLI, AKTİF, or ÇÖZÜLDÜ and blinking dots are reserved for a real, documented stage (for example \"MVP TAMAMLANDI\"); every other dot stays still. Targets are labelled as targets (\"HEDEF PROTOTİP SÜRESİ\").",
         "section": "colors"
       },
       {
         "name": "The Readout Rule",
-        "body": "Uppercase and wide tracking belong to Orbitron names and monospace labels. Sentences (leads, body, the value statement) are never set in uppercase.",
+        "body": "Uppercase and wide tracking belong to Orbitron names and monospace labels. Sentences (leads, body, the value statement) and the menu are never set in uppercase.",
         "section": "typography"
       },
       {
         "name": "The Glow, Not Shadow Rule",
-        "body": "Elevation is signalled by light, never by a dark drop shadow: an orange glow, a brightened border, or a 4px lift.",
+        "body": "Elevation is signalled by light, never by a dark drop shadow: a blue glow, a brightened border, or a 4px lift. The only exception is the overlay panel under the header.",
         "section": "elevation"
       },
       {
@@ -435,26 +430,26 @@
       }
     ],
     "dos": [
-      "**Do** keep every accent in Tactical Orange (#f97316) and its alpha tints. Use Tactical Orange Deep (#b94700) for risk.",
-      "**Do** color orange text with `var(--text-accent)`, never with `--accent-cyan` or #f97316 directly.",
-      "**Do** use 0px corners on every frame, and add 16px orange corner brackets when a panel needs emphasis.",
-      "**Do** introduce sections with the monospace Eyebrow Tag (0.72rem, 0.28em, uppercase, orange dot).",
-      "**Do** set names, code names, and section titles in uppercase Orbitron, and set all reading text in sentence case Inter.",
+      "**Do** keep every accent in the Blueprint family: Blueprint Blue (#2456d6) for marks and the primary fill, Blueprint Ink (#183c9c) for text and risk on stone, Night Blueprint (#7a9cf0) for text on dark media.",
+      "**Do** color accent text with `var(--text-accent)`, never with `--accent-cyan` or #2456d6 directly.",
+      "**Do** use 0px corners on every frame, and add 16px blue corner brackets when a panel needs emphasis.",
+      "**Do** introduce sections with the monospace Eyebrow Tag (0.72rem, 0.28em, uppercase, blue dot).",
+      "**Do** set names, code names, and section titles in uppercase Orbitron, and set all reading text and the menu in sentence case Inter.",
       "**Do** put real footage of the hardware in dark, warm-graded media windows with On-Media (#f5f5f5) text.",
-      "**Do** keep `prefers-reduced-motion` fallbacks for every reveal, tilt, blink, sweep, and video (the hero pauses on its poster).",
-      "**Do** keep functional labels at 0.75rem (12px) or larger, and rely on the base focus ring (2px Tactical Orange outline, 3px offset on every link and button) unless a component defines its own.",
+      "**Do** keep `prefers-reduced-motion` fallbacks for every reveal, tilt, blink, sweep, and video (the hero stays on its poster and never downloads the video).",
+      "**Do** keep functional labels at 0.75rem (12px) or larger, tap targets at 44px, and rely on the base focus ring (2px Blueprint Ink `--focus-ring`, 3px offset on every link and button) unless a component defines its own.",
       "**Do** label HUD status slots with categories (GİYİLEBİLİR SİSTEM, HAVA PLATFORMU, AR-GE), and keep `hud-blink` only for dots tied to a real, documented stage.",
-      "**Do** use the real token names (`--color-orange`, `--bg-secondary`, `--text-primary`) in new CSS."
+      "**Do** use the real token names (`--color-orange`, `--bg-secondary`, `--text-primary`, `--focus-ring`) in new CSS, remembering that the \"orange\" names hold blue values."
     ],
     "donts": [
       "**Don't** drift into the dark \"gamer\" military look: all-black pages, neon green, camouflage textures, or game-UI chrome.",
       "**Don't** add border-radius, pill buttons, or rounded cards.",
-      "**Don't** use dark drop shadows for elevation; use the orange glow or a border change.",
-      "**Don't** set text in #f97316 on a light surface; it fails WCAG AA (2.5–2.8:1).",
-      "**Don't** introduce a second accent hue, red error colors, or use Status Green beyond tiny live indicators.",
-      "**Don't** create filled orange buttons; CTAs are outline or text.",
-      "**Don't** set body sentences or the value statement in uppercase or in Orbitron.",
-      "**Don't** trust legacy alias names: `--accent-cyan` is orange and `--surface-dark` is light gray.",
+      "**Don't** use dark drop shadows for elevation; use the blue glow or a border change (the Ürünler panel is the one exception).",
+      "**Don't** set text in #2456d6 on a stone surface (4.1–4.6:1); words take Blueprint Ink.",
+      "**Don't** bring back Tactical Orange or introduce any second accent hue, red error colors, or Status Green beyond tiny live indicators.",
+      "**Don't** add a second filled button to a view; the header's primary button is the only fill, every other CTA is outline or text.",
+      "**Don't** set body sentences, the value statement, or the menu in uppercase or in Orbitron.",
+      "**Don't** trust variable names: `--color-orange` and `--accent-cyan` are blue, and `--surface-dark` is light stone.",
       "**Don't** add text-only card grids to the homepage; a product earns its place with real footage, a real screenshot, or föy values.",
       "**Don't** use CANLI, AKTİF, ÇÖZÜLDÜ or similar status words, invented readouts (\"GECİKME RİSKİ: YÜKSEK\"), or blinking dots to imply that a system is live or deployed."
     ]
