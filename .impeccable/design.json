@@ -1,0 +1,431 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-16T09:03:36.013Z",
+  "title": "Design System: Ascalon Dynamics",
+  "extensions": {
+    "colorMeta": {
+      "tactical-orange": {
+        "role": "primary",
+        "displayName": "Tactical Orange",
+        "canonical": "#f97316",
+        "tonalRamp": [
+          "#4a1f03",
+          "#7a3404",
+          "#b94700",
+          "#e2610c",
+          "#f97316",
+          "#fb9a55",
+          "#fdc79f",
+          "#fff1e6"
+        ]
+      },
+      "tactical-orange-bright": {
+        "role": "primary",
+        "displayName": "Tactical Orange Bright",
+        "canonical": "#ff8a1f",
+        "tonalRamp": [
+          "hsl(29 60% 15%)",
+          "hsl(29 100% 25%)",
+          "hsl(29 100% 35%)",
+          "hsl(29 100% 45%)",
+          "hsl(29 100% 55%)",
+          "hsl(29 100% 70%)",
+          "hsl(29 100% 85%)",
+          "hsl(29 60% 95%)"
+        ]
+      },
+      "tactical-orange-deep": {
+        "role": "primary",
+        "displayName": "Tactical Orange Deep (risk)",
+        "canonical": "#b94700",
+        "tonalRamp": [
+          "hsl(23 60% 15%)",
+          "hsl(23 100% 25%)",
+          "hsl(23 100% 35%)",
+          "hsl(23 100% 45%)",
+          "hsl(23 100% 55%)",
+          "hsl(23 100% 70%)",
+          "hsl(23 100% 85%)",
+          "hsl(23 60% 95%)"
+        ]
+      },
+      "field-white": {
+        "role": "neutral",
+        "displayName": "Field White",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "hsl(240 3% 15%)",
+          "hsl(240 5% 25%)",
+          "hsl(240 5% 35%)",
+          "hsl(240 5% 45%)",
+          "hsl(240 5% 55%)",
+          "hsl(240 5% 70%)",
+          "hsl(240 5% 85%)",
+          "hsl(240 3% 95%)"
+        ]
+      },
+      "field-gray": {
+        "role": "neutral",
+        "displayName": "Field Gray",
+        "canonical": "#f4f4f5",
+        "tonalRamp": [
+          "hsl(240 3% 15%)",
+          "hsl(240 5% 25%)",
+          "hsl(240 5% 35%)",
+          "hsl(240 5% 45%)",
+          "hsl(240 5% 55%)",
+          "hsl(240 5% 70%)",
+          "hsl(240 5% 85%)",
+          "hsl(240 3% 95%)"
+        ]
+      },
+      "footer-gray": {
+        "role": "neutral",
+        "displayName": "Footer Gray",
+        "canonical": "#f1f2f3",
+        "tonalRamp": [
+          "hsl(210 4% 15%)",
+          "hsl(210 6% 25%)",
+          "hsl(210 6% 35%)",
+          "hsl(210 6% 45%)",
+          "hsl(210 6% 55%)",
+          "hsl(210 6% 70%)",
+          "hsl(210 6% 85%)",
+          "hsl(210 4% 95%)"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "canonical": "#1c1d1f",
+        "tonalRamp": [
+          "hsl(220 3% 15%)",
+          "hsl(220 5% 25%)",
+          "hsl(220 5% 35%)",
+          "hsl(220 5% 45%)",
+          "hsl(220 5% 55%)",
+          "hsl(220 5% 70%)",
+          "hsl(220 5% 85%)",
+          "hsl(220 3% 95%)"
+        ]
+      },
+      "ink-secondary": {
+        "role": "neutral",
+        "displayName": "Ink Secondary",
+        "canonical": "#4c4e53",
+        "tonalRamp": [
+          "hsl(223 2% 15%)",
+          "hsl(223 4% 25%)",
+          "hsl(223 4% 35%)",
+          "hsl(223 4% 45%)",
+          "hsl(223 4% 55%)",
+          "hsl(223 4% 70%)",
+          "hsl(223 4% 85%)",
+          "hsl(223 2% 95%)"
+        ]
+      },
+      "ink-muted": {
+        "role": "neutral",
+        "displayName": "Ink Muted",
+        "canonical": "#7a7c82",
+        "tonalRamp": [
+          "hsl(225 2% 15%)",
+          "hsl(225 4% 25%)",
+          "hsl(225 4% 35%)",
+          "hsl(225 4% 45%)",
+          "hsl(225 4% 55%)",
+          "hsl(225 4% 70%)",
+          "hsl(225 4% 85%)",
+          "hsl(225 2% 95%)"
+        ]
+      },
+      "on-media": {
+        "role": "neutral",
+        "displayName": "On-Media",
+        "canonical": "#f5f5f5",
+        "tonalRamp": [
+          "hsl(0 0% 15%)",
+          "hsl(0 0% 25%)",
+          "hsl(0 0% 35%)",
+          "hsl(0 0% 45%)",
+          "hsl(0 0% 55%)",
+          "hsl(0 0% 70%)",
+          "hsl(0 0% 85%)",
+          "hsl(0 0% 95%)"
+        ]
+      },
+      "media-night": {
+        "role": "neutral",
+        "displayName": "Media Night",
+        "canonical": "#0c0906",
+        "tonalRamp": [
+          "hsl(30 20% 15%)",
+          "hsl(30 33% 25%)",
+          "hsl(30 33% 35%)",
+          "hsl(30 33% 45%)",
+          "hsl(30 33% 55%)",
+          "hsl(30 33% 70%)",
+          "hsl(30 33% 85%)",
+          "hsl(30 20% 95%)"
+        ]
+      },
+      "status-green": {
+        "role": "status",
+        "displayName": "Status Green",
+        "canonical": "#65d98b",
+        "tonalRamp": [
+          "hsl(139 36% 15%)",
+          "hsl(139 60% 25%)",
+          "hsl(139 60% 35%)",
+          "hsl(139 60% 45%)",
+          "hsl(139 60% 55%)",
+          "hsl(139 60% 70%)",
+          "hsl(139 60% 85%)",
+          "hsl(139 36% 95%)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Hero tagline over video only."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Section titles."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Card and closing-section titles."
+      },
+      "statement": {
+        "displayName": "Statement",
+        "purpose": "The single homepage value proposition."
+      },
+      "lead": {
+        "displayName": "Lead",
+        "purpose": "Section intro paragraphs."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Card and detail text."
+      },
+      "nav": {
+        "displayName": "Nav / Button",
+        "purpose": "Navigation links, CTAs, submit buttons."
+      },
+      "label": {
+        "displayName": "HUD Label",
+        "purpose": "Eyebrows, kickers, tags, status lines."
+      }
+    },
+    "shadows": [
+      {
+        "name": "orange-glow",
+        "value": "0 0 40px rgba(249, 115, 22, 0.16)",
+        "purpose": "Mission card hover/focus."
+      },
+      {
+        "name": "hud-halo",
+        "value": "0 0 30px rgba(249, 115, 22, 0.14)",
+        "purpose": "HUD card hover."
+      },
+      {
+        "name": "signal-dot",
+        "value": "0 0 6px rgba(249, 115, 22, 0.9)",
+        "purpose": "Blinking orange status dots."
+      },
+      {
+        "name": "status-dot-green",
+        "value": "0 0 10px rgba(101, 217, 139, 0.7)",
+        "purpose": "Live/OK indicator dots."
+      },
+      {
+        "name": "label-glow",
+        "value": "text-shadow: 0 0 8px rgba(249, 115, 22, 0.5)",
+        "purpose": "Eyebrow labels and code names."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-ui",
+        "value": "0.25s ease",
+        "purpose": "Hover fills, borders, underline growth, card tilt."
+      },
+      {
+        "name": "ease-card",
+        "value": "0.3s ease",
+        "purpose": "Mission card lift, border and glow."
+      },
+      {
+        "name": "ease-media",
+        "value": "transform 0.6s ease, filter 0.4s ease",
+        "purpose": "Image zoom and brighten on card hover."
+      },
+      {
+        "name": "reveal",
+        "value": "opacity 0.7s ease, transform 0.7s ease (translateY 24px)",
+        "purpose": "Scroll reveal of sections."
+      },
+      {
+        "name": "hud-blink",
+        "value": "1.4s infinite, 50% opacity .25",
+        "purpose": "Status dot blink."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "xl",
+        "value": "1180px"
+      },
+      {
+        "name": "nav",
+        "value": "1040px"
+      },
+      {
+        "name": "lg",
+        "value": "980px"
+      },
+      {
+        "name": "md",
+        "value": "760px"
+      },
+      {
+        "name": "sm",
+        "value": "640px"
+      },
+      {
+        "name": "xs",
+        "value": "480px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Outline Button",
+      "kind": "button",
+      "refersTo": "button-outline",
+      "description": "The only button style: square, orange outline, uppercase.",
+      "html": "<a class=\"ds-btn-outline\" href=\"#\">İletişime Geç <span aria-hidden=\"true\">→</span></a>",
+      "css": ".ds-btn-outline{display:inline-flex;align-items:center;gap:8px;padding:14px 32px;border:1px solid #f97316;color:#f97316;background:transparent;text-decoration:none;font-family:Inter,sans-serif;font-weight:600;font-size:.9rem;letter-spacing:.06em;text-transform:uppercase;transition:background .25s ease}.ds-btn-outline:hover{background:rgba(249,115,22,.12)}.ds-btn-outline:focus-visible{outline:2px solid #f97316;outline-offset:4px}.ds-btn-outline:active{background:rgba(249,115,22,.2)}"
+    },
+    {
+      "name": "Text CTA",
+      "kind": "button",
+      "refersTo": "link-cta",
+      "description": "Borderless orange uppercase link with arrow, inside cards and sections.",
+      "html": "<a class=\"ds-cta\" href=\"#\">Simülasyonu Dene <span aria-hidden=\"true\">→</span></a>",
+      "css": ".ds-cta{display:inline-flex;align-items:center;gap:8px;color:#f97316;text-decoration:none;font-family:Inter,sans-serif;font-weight:600;font-size:.9rem;letter-spacing:.05em;text-transform:uppercase}.ds-cta:hover{color:#b94700}.ds-cta:focus-visible{outline:2px solid #f97316;outline-offset:4px}.ds-cta:active{color:#b94700}"
+    },
+    {
+      "name": "Eyebrow Tag",
+      "kind": "custom",
+      "refersTo": "label",
+      "description": "HUD label that introduces every section.",
+      "html": "<div class=\"ds-eyebrow\"><span class=\"ds-eyebrow-dot\"></span>SAHA RAPORU — CANLI VERİ AKIŞI</div>",
+      "css": ".ds-eyebrow{display:flex;align-items:center;gap:9px;font-family:Consolas,'Courier New',monospace;font-size:.72rem;letter-spacing:.28em;text-transform:uppercase;color:#f97316;text-shadow:0 0 8px rgba(249,115,22,.5)}.ds-eyebrow-dot{width:6px;height:6px;border-radius:50%;background:#f97316;box-shadow:0 0 6px rgba(249,115,22,.9);animation:ds-blink 1.4s infinite}@keyframes ds-blink{50%{opacity:.25}}@media (prefers-reduced-motion:reduce){.ds-eyebrow-dot{animation:none}}"
+    },
+    {
+      "name": "HUD Card",
+      "kind": "card",
+      "refersTo": "hud-card",
+      "description": "Signature panel with corner brackets, mono header, and stat row.",
+      "html": "<article class=\"ds-hud\" tabindex=\"0\"><span class=\"ds-hud-c ds-hud-tl\"></span><span class=\"ds-hud-c ds-hud-br\"></span><div class=\"ds-hud-head\"><span><i class=\"ds-hud-dot\"></i>DURUM: ÇÖZÜLDÜ</span><span>02 / ÇÖZÜM</span></div><h3 class=\"ds-hud-title\">Çözüm</h3><p class=\"ds-hud-text\">Yeni yapay zekâ destekli çözümleri 1-2 hafta içerisinde prototip hâline getiriyoruz.</p><div class=\"ds-hud-stat\"><span>PROTOTİP SÜRESİ</span><b>1–2 HAFTA</b></div></article>",
+      "css": ".ds-hud{position:relative;max-width:420px;padding:34px 30px;background:linear-gradient(180deg,rgba(249,115,22,.05),rgba(249,115,22,0) 45%),rgba(255,255,255,.82);border:1px solid rgba(0,0,0,.12);color:#1c1d1f;font-family:Inter,sans-serif;transition:box-shadow .3s ease,border-color .3s ease}.ds-hud:hover,.ds-hud:focus-visible{box-shadow:0 0 30px rgba(249,115,22,.14);border-color:rgba(249,115,22,.55);outline:none}.ds-hud:active{border-color:#f97316}.ds-hud-c{position:absolute;width:16px;height:16px;border:1.5px solid #f97316;opacity:.75}.ds-hud-tl{top:-1px;left:-1px;border-right:none;border-bottom:none}.ds-hud-br{bottom:-1px;right:-1px;border-left:none;border-top:none}.ds-hud-head{display:flex;justify-content:space-between;font-family:Consolas,monospace;font-size:.68rem;letter-spacing:.12em;color:#7a7c82}.ds-hud-dot{display:inline-block;width:6px;height:6px;margin-right:8px;border-radius:50%;background:#65d98b;box-shadow:0 0 10px rgba(101,217,139,.7)}.ds-hud-title{margin:18px 0 10px;font-family:Orbitron,sans-serif;font-weight:800;letter-spacing:.06em;text-transform:uppercase;font-size:1.3rem}.ds-hud-text{margin:0 0 22px;color:#4c4e53;font-size:.92rem;line-height:1.7}.ds-hud-stat{display:flex;justify-content:space-between;padding-top:14px;border-top:1px dashed rgba(0,0,0,.12);font-family:Consolas,monospace;font-size:.68rem;letter-spacing:.12em;color:#7a7c82}.ds-hud-stat b{color:#f97316}"
+    },
+    {
+      "name": "Mission Card",
+      "kind": "card",
+      "refersTo": "mission-card",
+      "description": "Dark media window with bottom-aligned content and orange glow on hover.",
+      "html": "<a class=\"ds-mission\" href=\"#\"><div class=\"ds-mission-body\"><span class=\"ds-mission-kicker\">GİYİLEBİLİR SİSTEM</span><h3 class=\"ds-mission-title\">UMAY</h3><p class=\"ds-mission-text\">Kask üstü AR sistemi; termal, optik ve İHA beslemelerini tek görüş alanında birleştirir.</p><span class=\"ds-mission-cta\">Simülasyonu Başlat →</span></div></a>",
+      "css": ".ds-mission{position:relative;display:block;max-width:460px;min-height:320px;border:1px solid rgba(249,115,22,.22);text-decoration:none;color:#f5f5f5;background:linear-gradient(180deg,rgba(15,9,5,.15) 0%,rgba(12,8,5,.42) 45%,rgba(8,6,4,.94) 100%),#3a2c20;transition:transform .3s ease,border-color .3s ease,box-shadow .3s ease}.ds-mission:hover,.ds-mission:focus-visible{transform:translateY(-4px);border-color:rgba(249,115,22,.6);box-shadow:0 0 40px rgba(249,115,22,.16)}.ds-mission:focus-visible{outline:2px solid #f97316;outline-offset:4px}.ds-mission:active{transform:translateY(-2px)}.ds-mission-body{position:absolute;inset:auto 0 0 0;padding:30px}.ds-mission-kicker{font-family:Consolas,monospace;font-size:.68rem;letter-spacing:.14em;color:#f97316}.ds-mission-title{margin:8px 0 10px;font-family:Orbitron,sans-serif;font-weight:800;letter-spacing:.06em;font-size:1.6rem}.ds-mission-text{margin:0 0 18px;color:rgba(245,245,245,.8);font-family:Inter,sans-serif;font-size:.92rem;line-height:1.7}.ds-mission-cta{font-family:Inter,sans-serif;font-weight:600;font-size:.85rem;letter-spacing:.06em;text-transform:uppercase;color:#f97316}@media (prefers-reduced-motion:reduce){.ds-mission{transition:none}}"
+    },
+    {
+      "name": "Feature Tag",
+      "kind": "chip",
+      "refersTo": "feature-tag",
+      "description": "Square orange-outlined mono chip for vehicle highlights.",
+      "html": "<div class=\"ds-tags\"><span class=\"ds-tag\">Pistsiz VTOL Kalkış</span><span class=\"ds-tag\">EO/IR ve Nesne Tespiti</span><span class=\"ds-tag\">Otonom Görev</span></div>",
+      "css": ".ds-tags{display:flex;flex-wrap:wrap;gap:8px}.ds-tag{padding:6px 12px;border:1px solid rgba(249,115,22,.3);color:#f97316;font-family:Consolas,'Courier New',monospace;font-size:.72rem;letter-spacing:.05em;text-transform:uppercase;transition:border-color .25s ease}.ds-tag:hover{border-color:rgba(249,115,22,.6)}"
+    },
+    {
+      "name": "Text Input",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "Square translucent field; orange border on focus.",
+      "html": "<label class=\"ds-label\" for=\"ds-name\">Ad Soyad</label><input class=\"ds-input\" id=\"ds-name\" type=\"text\" />",
+      "css": ".ds-label{display:block;margin-bottom:8px;font-family:Consolas,monospace;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:#7a7c82}.ds-input{width:100%;max-width:420px;box-sizing:border-box;padding:12px 14px;background:rgba(255,255,255,.82);border:1px solid rgba(0,0,0,.12);border-radius:0;color:#1c1d1f;font-family:Inter,sans-serif;font-size:.95rem;transition:border-color .25s ease,background .25s ease}.ds-input:hover{border-color:rgba(249,115,22,.34)}.ds-input:focus,.ds-input:focus-visible{outline:none;border-color:#f97316;background:rgba(249,115,22,.04)}"
+    },
+    {
+      "name": "Navigation",
+      "kind": "nav",
+      "refersTo": "site-header",
+      "description": "Fixed white header with uppercase links and growing underline.",
+      "html": "<nav class=\"ds-nav\"><span class=\"ds-nav-brand\">ASCALON DYNAMICS</span><div class=\"ds-nav-links\"><a href=\"#\">Ana Sayfa</a><a href=\"#\">Çevre Birimleri</a><a href=\"#\">UMAY</a><a href=\"#\">İletişim</a></div><a class=\"ds-nav-lang\" href=\"#\">EN</a></nav>",
+      "css": ".ds-nav{display:flex;align-items:center;justify-content:space-between;gap:24px;height:84px;padding:0 32px;background:#fff;border-bottom:1px solid rgba(0,0,0,.12);font-family:Inter,sans-serif;color:#1c1d1f}.ds-nav-brand{font-family:Orbitron,sans-serif;font-weight:800;letter-spacing:.08em;font-size:.95rem}.ds-nav-links{display:flex;gap:28px}.ds-nav-links a{position:relative;padding-bottom:4px;color:#1c1d1f;text-decoration:none;font-weight:500;font-size:.92rem;letter-spacing:.04em;text-transform:uppercase}.ds-nav-links a::after{content:'';position:absolute;left:0;bottom:0;width:0;height:1px;background:#1c1d1f;transition:width .25s ease}.ds-nav-links a:hover::after,.ds-nav-links a:focus-visible::after{width:100%}.ds-nav-links a:focus-visible{outline:2px solid #f97316;outline-offset:4px}.ds-nav-links a:active{opacity:.7}.ds-nav-lang{padding:4px 8px;color:#1c1d1f;text-decoration:none;font-size:.8rem;font-weight:600}.ds-nav-lang:focus-visible{background:#1c1d1f;color:#fff;outline:none}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Field HUD",
+    "overview": "The site behaves like the operator's helmet display that UMAY promises: a clean, bright field of view in which only the things that matter get marked. White and near-white surfaces are the open sky. Tactical Orange is the overlay, used for targets, readouts, status, and calls to action. Corner brackets, monospaced data labels, blinking status dots, and scan-line sweeps borrow from heads-up displays, but they sit on a calm, legible page rather than on a dark console.\n\nThe real world enters through media. Hero videos, mission cards, and project imagery are dark, warm, cinematic windows (anthracite with an orange cast) cut into the white field, and white text appears only on top of them. This contrast between a light interface and dark footage of real hardware is the system's signature: interface is light, evidence is dark.\n\nThe system explicitly rejects the dark \"gamer\" military look: all-black backgrounds, neon green, camouflage, and game-UI chrome. HUD vocabulary is an accent on a readable page, never a costume.",
+    "keyCharacteristics": [
+      "Light field (white / #f4f4f5) with a single accent, Tactical Orange.",
+      "Square geometry everywhere; the only round shapes are status dots.",
+      "Orbitron in uppercase with wide tracking for names and headings; Inter for reading.",
+      "Monospaced, letter-spaced HUD labels (`01 / PROBLEM`, `TESPİT: AKTİF RİSK`).",
+      "Corner brackets and hairline borders instead of shadows.",
+      "Dark cinematic media panels carry real footage of the products."
+    ],
+    "rules": [
+      {
+        "name": "The One Signal Rule",
+        "body": "Tactical Orange is the only accent hue. Risk uses the deep orange, not red, and green is reserved for tiny status dots.",
+        "section": "colors"
+      },
+      {
+        "name": "The Light Interface, Dark Evidence Rule",
+        "body": "Interface surfaces stay light. Dark surfaces exist only behind real footage or imagery, and On-Media text appears only there.",
+        "section": "colors"
+      },
+      {
+        "name": "The Legacy Alias Rule",
+        "body": "`src/style.css` keeps backward-compatible aliases whose names lie: `--accent-cyan` is Tactical Orange, `--surface-dark` is Field Gray, `--text-white` is Ink, `--accent-danger` is Tactical Orange Deep. New code uses the real names (`--color-orange`, `--bg-secondary`, `--text-primary`); never read an alias name as its literal color.",
+        "section": "colors"
+      },
+      {
+        "name": "The Readout Rule",
+        "body": "Uppercase and wide tracking belong to Orbitron names and monospace labels. Sentences (leads, body, the value statement) are never set in uppercase.",
+        "section": "typography"
+      },
+      {
+        "name": "The Glow, Not Shadow Rule",
+        "body": "Elevation is signalled by light, never by a dark drop shadow: an orange glow, a brightened border, or a 4px lift.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Square Frame Rule",
+        "body": "No border-radius on anything that frames content. If it needs emphasis, give it corner brackets, not rounding.",
+        "section": "shapes"
+      }
+    ],
+    "dos": [
+      "**Do** keep every accent in Tactical Orange (#f97316) and its alpha tints. Use Tactical Orange Deep (#b94700) for risk.",
+      "**Do** use 0px corners on every frame, and add 16px orange corner brackets when a panel needs emphasis.",
+      "**Do** introduce sections with the monospace Eyebrow Tag (0.72rem, 0.28em, uppercase, orange dot).",
+      "**Do** set names, code names, and section titles in uppercase Orbitron, and set all reading text in sentence case Inter.",
+      "**Do** put real footage of the hardware in dark, warm-graded media windows with On-Media (#f5f5f5) text.",
+      "**Do** keep `prefers-reduced-motion` fallbacks for every reveal, tilt, blink, and sweep.",
+      "**Do** use the real token names (`--color-orange`, `--bg-secondary`, `--text-primary`) in new CSS."
+    ],
+    "donts": [
+      "**Don't** drift into the dark \"gamer\" military look: all-black pages, neon green, camouflage textures, or game-UI chrome.",
+      "**Don't** add border-radius, pill buttons, or rounded cards.",
+      "**Don't** use dark drop shadows for elevation; use the orange glow or a border change.",
+      "**Don't** introduce a second accent hue, red error colors, or use Status Green beyond tiny live indicators.",
+      "**Don't** create filled orange buttons; CTAs are outline or text.",
+      "**Don't** set body sentences or the value statement in uppercase or in Orbitron.",
+      "**Don't** trust legacy alias names: `--accent-cyan` is orange and `--surface-dark` is light gray."
+    ]
+  }
+}
