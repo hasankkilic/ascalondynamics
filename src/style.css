@@ -173,10 +173,15 @@ ul {
   white-space: nowrap;
 }
 
+.nav-desktop {
+  margin: 0 auto;
+  padding: 0 16px;
+}
+
 .nav-desktop ul {
   display: flex;
   align-items: center;
-  gap: clamp(20px, 2.6vw, 40px);
+  gap: clamp(18px, 2vw, 40px);
   list-style: none;
 }
 
@@ -189,6 +194,7 @@ ul {
   font-size: 0.92rem;
   letter-spacing: 0.04em;
   text-transform: uppercase;
+  white-space: nowrap;
   padding-bottom: 4px;
   transition: opacity 0.2s ease;
 }
@@ -210,6 +216,31 @@ ul {
 
 .nav-link:hover::after {
   width: 100%;
+}
+
+/* Birincil CTA — nav'dan ayrı, kare, turuncu çerçeveli. */
+.header-cta {
+  flex: 0 0 auto;
+  padding: 10px 18px;
+  border: 1px solid var(--color-orange);
+  color: var(--text-accent);
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 0.82rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background 0.25s ease;
+}
+
+.header-cta:hover {
+  background: rgba(249, 115, 22, 0.12);
+}
+
+.header-cta:focus-visible {
+  outline: 2px solid var(--color-orange);
+  outline-offset: 3px;
 }
 
 .language-switch {
@@ -370,6 +401,22 @@ ul {
   );
 }
 
+/* Hero içeriği: slogan, değer önermesi ve birincil CTA tek blokta. */
+.hero-content {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(16px, 2.2vw, 28px);
+  padding: 0 clamp(20px, 5vw, 56px) clamp(32px, 6vh, 72px);
+  text-align: center;
+  /* metnin arkasında hafif bir koyulaştırma; video kenarlarda görünür kalır */
+  background: radial-gradient(ellipse 60% 48% at 50% 46%, rgba(8, 6, 4, 0.5), rgba(8, 6, 4, 0) 70%);
+}
+
 .hero-title {
   position: absolute;
   top: 30%;
@@ -388,6 +435,74 @@ ul {
   letter-spacing: clamp(0.06em, 1.2vw, 0.2em);
   line-height: 1.15;
   text-shadow: 0 6px 40px rgba(0, 0, 0, 0.55);
+}
+
+/* Ana sayfada başlık, içerik bloğunun akışında durur (diğer sayfalarda
+   tek başına mutlak konumlu kalır). */
+.hero-content .hero-title {
+  position: static;
+  transform: none;
+  width: auto;
+}
+
+.hero-statement {
+  margin: 0;
+  max-width: 760px;
+  color: var(--text-on-media);
+  font-family: 'Space Grotesk', var(--font-body), sans-serif;
+  font-weight: 600;
+  font-size: clamp(1.1rem, 2vw, 1.6rem);
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+  text-shadow: 0 2px 18px rgba(0, 0, 0, 0.7);
+}
+
+.hero-statement-accent {
+  color: var(--text-accent);
+}
+
+.hero-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 4px;
+  padding: 15px 34px;
+  border: 1px solid var(--color-orange);
+  background: rgba(8, 6, 4, 0.45);
+  color: var(--text-on-media);
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 0.92rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: background 0.25s ease, border-color 0.25s ease;
+}
+
+.hero-cta span {
+  color: var(--text-accent);
+  transition: transform 0.25s ease;
+}
+
+.hero-cta:hover {
+  background: rgba(249, 115, 22, 0.22);
+  border-color: var(--color-orange-bright);
+}
+
+.hero-cta:hover span {
+  transform: translateX(3px);
+}
+
+.hero-cta:focus-visible {
+  outline: 2px solid var(--color-orange);
+  outline-offset: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-cta span {
+    transition: none;
+  }
 }
 
 /* video, kutulanmış bir "hero" bloğu değil, sabit (fixed) bir arka plan
@@ -521,8 +636,10 @@ ul {
    Responsive
    ========================================================================== */
 
-@media (max-width: 1040px) {
-  .nav-desktop {
+/* Nav + CTA tek satıra ~1230px'te sığar; altında hamburger menü. */
+@media (max-width: 1240px) {
+  .nav-desktop,
+  .header-cta {
     display: none;
   }
 
@@ -536,7 +653,7 @@ ul {
   }
 }
 
-@media (min-width: 1041px) {
+@media (min-width: 1241px) {
   .mobile-menu {
     display: none;
   }
@@ -2115,41 +2232,6 @@ ul {
    köşe dekorasyonu yalnızca gerektiğinde, ölçülü kullanılır.
    ========================================================================== */
 
-.value-prop {
-  background: var(--surface-dark, #0d1117);
-  padding: clamp(56px, 9vw, 96px) clamp(20px, 5vw, 56px);
-  border-bottom: 1px solid var(--divider);
-}
-
-.value-prop-inner {
-  max-width: 860px;
-  margin: 0 auto;
-  text-align: center;
-}
-
-.value-prop-statement {
-  margin: 0 0 24px;
-  color: var(--text-white, #fff);
-  font-family: 'Space Grotesk', var(--font-body), sans-serif;
-  font-weight: 600;
-  letter-spacing: -0.015em;
-  font-size: clamp(1.6rem, 3.9vw, 2.75rem);
-  line-height: 1.22;
-  text-wrap: balance;
-}
-
-.value-prop-accent {
-  color: var(--text-accent);
-}
-
-.value-prop-support {
-  margin: 0 auto;
-  max-width: 640px;
-  color: var(--text-soft, #c7cbd0);
-  font-size: clamp(0.95rem, 1.4vw, 1.05rem);
-  line-height: 1.8;
-}
-
 /* ---------- ürün ve kabiliyet katmanları ---------- */
 .product-pillars {
   background: var(--surface-dark, #0d1117);
@@ -3383,6 +3465,63 @@ ul {
 
 .final-cta-button:hover {
   background: rgba(249, 115, 22, 0.12);
+}
+
+.final-cta-button:focus-visible {
+  outline: 2px solid var(--color-orange);
+  outline-offset: 4px;
+}
+
+/* Doğrudan iletişim: butonun altında, hairline ile ayrılmış iki sütun. */
+.final-cta-contact {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 16px clamp(32px, 6vw, 64px);
+  margin: 40px 0 0;
+  padding-top: 28px;
+  border-top: 1px solid var(--divider);
+}
+
+.final-cta-contact-item {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  text-align: left;
+}
+
+@media (max-width: 560px) {
+  .final-cta-contact-item {
+    text-align: center;
+  }
+}
+
+.final-cta-contact dt {
+  color: var(--text-secondary);
+  font-family: Consolas, 'Courier New', monospace;
+  font-size: 0.75rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.final-cta-contact dd {
+  margin: 0;
+  color: var(--text-primary);
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+.final-cta-contact-link {
+  color: var(--text-accent);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+  overflow-wrap: anywhere;
+}
+
+.final-cta-contact-link:focus-visible {
+  outline: 2px solid var(--color-orange);
+  outline-offset: 3px;
 }
 
 select.contact-input {

@@ -1,6 +1,5 @@
 import { renderHeader } from './components/header.js';
 import { renderFooter } from './components/footer.js';
-import { renderValueProp } from './components/value-prop.js';
 import { renderIntro } from './components/intro.js';
 import { renderSolutions } from './components/solutions.js';
 import { renderProductPillars } from './components/product-pillars.js';
@@ -14,7 +13,6 @@ import { initI18n } from './i18n.js';
 
 renderHeader(document.getElementById('header-root'));
 renderFooter(document.getElementById('footer-root'));
-renderValueProp(document.getElementById('value-prop-root'));
 renderIntro(document.getElementById('intro-root'));
 renderSolutions(document.getElementById('solutions-root'));
 renderProductPillars(document.getElementById('product-pillars-root'));

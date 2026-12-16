@@ -1,4 +1,4 @@
-const CONTACT_EMAIL = 'applications@ascalondynamics.com';
+import { CONTACT_EMAIL, CONTACT_ADDRESS_LINES } from '../data/contact.js';
 
 /**
  * İletişim sayfası — solda iletişim bilgileri, sağda form.
@@ -20,7 +20,7 @@ export function renderContactPanel(container) {
 
           <div class="uav-detail-row">
             <span class="uav-detail-label">Adres</span>
-            <span class="uav-detail-value">Beytepe Kampüsü,<br />Çankaya / Ankara, Türkiye</span>
+            <span class="uav-detail-value">${CONTACT_ADDRESS_LINES.join('<br />')}</span>
           </div>
           <div class="uav-detail-row">
             <span class="uav-detail-label">E-posta</span>

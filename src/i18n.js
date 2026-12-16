@@ -321,6 +321,7 @@ const english = {
   'Operasyonel ihtiyacınızı ve olası çözüm yaklaşımını birlikte değerlendirelim.':
     'Let’s evaluate your operational needs and the right solution approach together.',
   'İletişime Geç': 'Get in Touch',
+  'Görüşme Talep Et': 'Request a Meeting',
 
   'MODÜLER İHA PLATFORMLARI': 'MODULAR UAV PLATFORMS',
   'İNSANSIZ HAVA SİSTEMLERİ': 'UNMANNED AERIAL SYSTEMS',

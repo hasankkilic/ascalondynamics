@@ -1,7 +1,9 @@
 import { navLinks } from '../data/nav-links.js';
 
-function navItemsHtml(className) {
-  return navLinks
+const CONTACT_HREF = '/iletisim.html';
+
+function navItemsHtml(className, links = navLinks) {
+  return links
     .map(
       (item) =>
         `<li><a class="${className}" href="${item.href}">${item.label}</a></li>`
@@ -23,8 +25,12 @@ export function renderHeader(container) {
       </a>
 
       <nav class="nav-desktop" aria-label="Ana menü">
-        <ul>${navItemsHtml('nav-link')}</ul>
+        <ul>${navItemsHtml('nav-link', navLinks.filter((item) => item.href !== CONTACT_HREF))}</ul>
       </nav>
+
+      <!-- Masaüstünde İletişim linkinin yerini alan birincil CTA; mobil
+           menüde İletişim linki olduğu gibi kalır. -->
+      <a class="header-cta" href="${CONTACT_HREF}">Görüşme Talep Et</a>
 
       <button class="hamburger" type="button" aria-label="Menüyü aç" aria-expanded="false">
         <span></span>

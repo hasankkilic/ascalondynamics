@@ -1,0 +1,20 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "overused-font",
+        "value": "space grotesk",
+        "createdAt": "2026-12-16T09:46:32.565Z",
+        "reason": "DESIGN.md: hero value statement font, incumbent system choice"
+      },
+      {
+        "rule": "overused-font",
+        "value": "inter",
+        "createdAt": "2026-12-16T09:46:32.672Z",
+        "reason": "DESIGN.md: body font of the incumbent system"
+      }
+    ]
+  }
+}

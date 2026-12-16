@@ -35,10 +35,10 @@ typography:
     letterSpacing: "0.06em"
   statement:
     fontFamily: "Space Grotesk, Inter, sans-serif"
-    fontSize: "clamp(1.6rem, 3.9vw, 2.75rem)"
+    fontSize: "clamp(1.1rem, 2vw, 1.6rem)"
     fontWeight: 600
-    lineHeight: 1.22
-    letterSpacing: "-0.015em"
+    lineHeight: 1.3
+    letterSpacing: "-0.01em"
   lead:
     fontFamily: "Inter, sans-serif"
     fontSize: "clamp(1rem, 1.5vw, 1.15rem)"
@@ -138,7 +138,7 @@ One warm signal on a cool, neutral field; every orange pixel should mean somethi
 
 ### Neutral
 - **Field White** (#ffffff): Page and header background.
-- **Field Gray** (#f4f4f5): Alternate section bands (value statement, pillars, capabilities, evidence, featured UMAY) and select dropdowns.
+- **Field Gray** (#f4f4f5): Alternate section bands (intro, pillars, capabilities, evidence, featured UMAY, closing CTA) and select dropdowns.
 - **Footer Gray** (#f1f2f3): Footer band.
 - **Ink** (#1c1d1f): Headings and primary text.
 - **Ink Secondary** (#4c4e53): Lead paragraphs and body copy.
@@ -164,7 +164,7 @@ One warm signal on a cool, neutral field; every orange pixel should mean somethi
 ## Typography
 
 **Display Font:** Orbitron (Google Fonts, 700/800/900), always uppercase with positive tracking. It is the voice of names: the tagline, section titles, product code names, card titles.
-**Statement Font:** Space Grotesk (600), used only for the homepage value statement, set in sentence case with slight negative tracking so the core message reads as human prose, not as a readout.
+**Statement Font:** Space Grotesk (600), used only for the value statement under the homepage hero tagline, set in sentence case with slight negative tracking so the core message reads as human prose, not as a readout.
 **Body Font:** Inter (400/500/600) for all reading text, navigation, buttons, and form fields.
 **Label Font:** Consolas / Courier New monospace for HUD data labels, kickers, tags, and status lines.
 
@@ -172,7 +172,7 @@ One warm signal on a cool, neutral field; every orange pixel should mean somethi
 - **Display** (Orbitron 900, clamp(1.9rem → 4.6rem), line-height 1.15, tracking up to 0.2em, uppercase): Hero tagline over video, with `0 6px 40px rgba(0,0,0,0.55)` text shadow for legibility.
 - **Headline** (Orbitron 800, clamp(1.4rem → 2.2rem), line-height 1.3, 0.08em, uppercase): Section titles.
 - **Title** (Orbitron 800, clamp(1.3rem → 1.9rem), 0.06em, uppercase): Card and closing-section titles.
-- **Statement** (Space Grotesk 600, clamp(1.6rem → 2.75rem), line-height 1.22, −0.015em, balanced wrap): The single value proposition.
+- **Statement** (Space Grotesk 600, clamp(1.1rem → 1.6rem), line-height 1.3, −0.01em, balanced wrap, On-Media with a soft dark text shadow): The single value proposition, set in the hero directly under the tagline. Its accent phrase uses `--text-accent`.
 - **Lead** (Inter 400, clamp(1rem → 1.15rem), line-height 1.85, max 780px): Section intros.
 - **Body** (Inter 400, 0.92rem, line-height 1.7): Card and detail text.
 - **Nav / Button** (Inter 500–600, 0.85–0.92rem, 0.04–0.08em, uppercase): Navigation, CTAs, submit buttons.
@@ -187,8 +187,8 @@ One warm signal on a cool, neutral field; every orange pixel should mean somethi
 - **Gutters:** Horizontal page padding is `clamp(20px, 5vw, 56px)` on every section, header, and footer.
 - **Section rhythm:** Vertical padding is `clamp(56px, 8vw, 100px)` by default, and the closing sections stretch to `clamp(64px, 10vw, 130px)`. Sections alternate between Field White and Field Gray, separated by hairline borders.
 - **Grids:** Two-column card grids (Problem / Solution, mission cards, vehicle entry and specs) and three-column pillar grids collapse to one column at 760px. Vehicle entries alternate image-left and image-right.
-- **Header:** Fixed, 84px tall, white, with the logo left, uppercase nav center, and the EN switch right. A hamburger menu takes over at 1040px.
-- **Breakpoints:** 1180, 1040, 980, 900, 760 (primary), 640, 560, 480px. Treat 760px as the canonical mobile switch.
+- **Header:** Fixed, 84px tall, white: logo left, uppercase nav centered by auto margins, then the header CTA and the EN switch on the right. A hamburger menu takes over at 1240px, the width where nav + CTA still fit on one line.
+- **Breakpoints:** 1240 (header), 1180, 980, 900, 760 (primary), 640, 560, 480px. Treat 760px as the canonical mobile switch.
 - **Small gaps:** 8px between chips and tags, 12 to 20px between grid items.
 
 ## Elevation & Depth
@@ -222,6 +222,9 @@ HUD cards also tilt toward the pointer (perspective 1000px, up to ±4°). The ti
 Outlined, square, and quiet until touched.
 - **Outline button** (`final-cta-button`, `contact-submit`): Transparent background, 1px Tactical Orange border with Tactical Orange Ink text, Inter 600 uppercase (0.85–0.9rem, 0.06–0.08em), padding 14px 32px (12px 28px in forms), 0px radius. On hover, the fill becomes `rgba(249,115,22,0.12)` (0.25s ease). A trailing `→` arrow is aria-hidden.
 - **Text CTA** (`evidence-cta`, `mission-card-cta`): `--text-accent` uppercase Inter 600 with an arrow and no border, used inside cards and sections.
+- **Header CTA** (`header-cta`): The outline button at header scale (10px 18px, 0.82rem). It replaces the İletişim link in the desktop nav; the mobile menu keeps the link.
+- **Hero CTA** (`hero-cta`): The outline button on dark media: 1px Tactical Orange border, On-Media text, a translucent dark fill (`rgba(8,6,4,0.45)`) for legibility over video, an orange arrow that nudges 3px on hover, and a fill of `rgba(249,115,22,0.22)` on hover.
+- **One label for the primary action:** Header, hero, and closing CTAs all say "Görüşme Talep Et" / "Request a Meeting" and go to `/iletisim.html`.
 - There is no filled primary button. Orange is always outline or text.
 
 ### Eyebrow Tag
@@ -243,10 +246,10 @@ A two-column `dl` grid. Each spec is a muted Inter 0.78rem label above an Ink In
 Full width, translucent white, with a 1px hairline, 0px radius, 12px 14px padding, and Inter 0.95rem. On focus, the outline is removed, the border turns Tactical Orange, and the fill becomes `rgba(249,115,22,0.04)`. Selects use a custom orange chevron. Validation messages are written to a polite live region.
 
 ### Navigation
-The fixed white header has the logo and the "ASCALON DYNAMICS" wordmark on the left and uppercase Inter 500 links (0.92rem, 0.04em) with a 1px underline that grows from left on hover (0.25s). The EN language switch inverts to Ink on focus. Below 1040px a hamburger opens a full menu and locks body scroll.
+The fixed white header has the logo and the "ASCALON DYNAMICS" wordmark on the left and uppercase Inter 500 links (0.92rem, 0.04em) with a 1px underline that grows from left on hover (0.25s). The EN language switch inverts to Ink on focus. The İletişim link is replaced on desktop by the header CTA. Below 1240px a hamburger opens a full menu (with İletişim) and locks body scroll.
 
 ### Media Hero
-A full-viewport video that behaves as a fixed background with a dark cinematic overlay. The Display tagline is centered at 30% height. On the homepage, HUD overlays (radar, detection boxes) are part of the footage itself.
+A full-viewport video that behaves as a fixed background with a dark cinematic overlay. On inner pages the Display tagline sits alone at 30% height. On the homepage a centered content block (tagline, statement, hero CTA) sits over a soft radial scrim (`rgba(8,6,4,0.5)` fading out by 70%) so text reads while the footage stays visible at the edges. On the homepage, HUD overlays (radar, detection boxes) are part of the footage itself.
 
 ## Do's and Don'ts
 
