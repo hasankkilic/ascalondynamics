@@ -50,7 +50,7 @@ function lineupCard(vehicle) {
 
   return `
           <li class="uav-lineup-item">
-            <a class="uav-lineup-card" href="/insansiz-araclar.html">
+            <a class="uav-lineup-card" href="/insansiz-araclar.html#${vehicle.id}">
               <div class="uav-lineup-media">${media}</div>
               <div class="uav-lineup-body">
                 <span class="uav-lineup-code">${vehicle.codeName}</span>

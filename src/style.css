@@ -778,8 +778,9 @@ ul {
    Responsive
    ========================================================================== */
 
-/* Nav + CTA tek satıra ~1230px'te sığar; altında hamburger menü. */
-@media (max-width: 1240px) {
+/* Nav (Yapay Zekâ dahil 6 öğe) + CTA + EN tek satıra ~1400px'te sığar;
+   altında hamburger menü. */
+@media (max-width: 1400px) {
   .nav-desktop,
   .header-cta {
     display: none;
@@ -795,8 +796,8 @@ ul {
   }
 }
 
-/* Tablet: menü hamburgerde, ama birincil CTA çubukta kompakt hâlde kalır. */
-@media (min-width: 761px) and (max-width: 1240px) {
+/* Tablet ve dar masaüstü: menü hamburgerde, ama birincil CTA çubukta kompakt hâlde kalır. */
+@media (min-width: 761px) and (max-width: 1400px) {
   .header-cta {
     display: inline-flex;
     margin-left: auto;
@@ -809,7 +810,7 @@ ul {
   }
 }
 
-@media (min-width: 1241px) {
+@media (min-width: 1401px) {
   .mobile-menu {
     display: none;
   }
@@ -1382,6 +1383,8 @@ ul {
 }
 
 .uav-entry {
+  /* Çapayla gelinince sabit header başlığı örtmesin. */
+  scroll-margin-top: calc(var(--header-h) + 24px);
   display: flex;
   gap: 32px;
   align-items: stretch;
