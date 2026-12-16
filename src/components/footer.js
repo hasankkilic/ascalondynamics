@@ -22,7 +22,7 @@ export function renderFooter(container) {
       <div class="footer-inner${legalReady ? ' footer-inner--legal' : ''}">
         <div class="footer-col footer-brand">
           <a href="/" class="footer-brand-row">
-            <img src="/images/brand/logo1-transparent-132.png" width="158" height="132" alt="Ascalon Dynamics logosu" class="footer-logo" />
+            <img src="/images/brand/logo-navy-158.png" width="158" height="135" alt="Ascalon Dynamics logosu" class="footer-logo" />
             <span class="footer-brand-name">ASCALON DYNAMICS</span>
           </a>
           <p class="footer-tagline">Saha için otonom teknolojiler.</p>

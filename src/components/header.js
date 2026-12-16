@@ -27,7 +27,7 @@ export function renderHeader(container) {
   container.innerHTML = `
     <header class="site-header">
       <a href="/" class="brand">
-        <img src="/images/brand/logo1-transparent-132.png" width="158" height="132" alt="Ascalon Dynamics logosu" class="brand-logo" />
+        <img src="/images/brand/logo-navy-158.png" width="158" height="135" alt="Ascalon Dynamics logosu" class="brand-logo" />
         <span class="brand-name">ASCALON DYNAMICS</span>
       </a>
 
