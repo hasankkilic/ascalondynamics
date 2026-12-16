@@ -10,9 +10,8 @@ export function renderFeaturedUmay(container) {
         <div class="featured-umay-media">
           <video
             class="featured-umay-video"
-            src="/images/umay/umay-live-2.mp4"
-            poster="/images/umay/umay-scenario-urban.jpg"
-            autoplay
+            src="/images/umay/umay-live-2-home.mp4"
+            poster="/images/umay/umay-scenario-urban-web.jpg"
             muted
             loop
             playsinline
@@ -44,11 +43,13 @@ export function renderFeaturedUmay(container) {
   const video = container.querySelector('.featured-umay-video');
   if (!video) return;
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (reduceMotion) {
-    video.pause();
+  // `autoplay` bilinçli olarak yok: video yalnızca görünüme girince
+  // oynatılır (ekran dışındayken indirme/çözme yükü oluşturmaz).
+  if (reduceMotion) return;
+  if (!('IntersectionObserver' in window)) {
+    video.play().catch(() => {});
     return;
   }
-  if (!('IntersectionObserver' in window)) return;
   const observer = new IntersectionObserver(
     (entries) => {
       entries.forEach((entry) => {

@@ -21,8 +21,7 @@ export function renderSolutions(container) {
             <video
               class="mission-card-media"
               src="/images/umay/umay-cinematic.mp4"
-              poster="/images/umay/umay-scenario-urban.jpg"
-              autoplay
+              poster="/images/umay/umay-scenario-urban-web.jpg"
               muted
               loop
               playsinline
@@ -50,7 +49,6 @@ export function renderSolutions(container) {
               class="mission-card-media"
               src="/images/uav/attack-card.mp4"
               poster="/images/uav/attack-card-poster.jpg"
-              autoplay
               muted
               loop
               playsinline
@@ -78,7 +76,6 @@ export function renderSolutions(container) {
               class="mission-card-media"
               src="/images/swarm/swarm-protection.mp4"
               poster="/images/swarm/swarm-protection-poster.jpg"
-              autoplay
               muted
               loop
               playsinline
@@ -117,12 +114,14 @@ function initMissionCards(container) {
   if (!videos.length) return;
 
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (reduceMotion) {
-    videos.forEach((video) => video.pause());
+  // `autoplay` bilinçli olarak yok: videolar yalnızca görünüme girince
+  // oynatılır; reduced-motion'da poster sabit kalır.
+  if (reduceMotion) return;
+
+  if (!('IntersectionObserver' in window)) {
+    videos.forEach((video) => video.play().catch(() => {}));
     return;
   }
-
-  if (!('IntersectionObserver' in window)) return;
 
   const observer = new IntersectionObserver(
     (entries) => {

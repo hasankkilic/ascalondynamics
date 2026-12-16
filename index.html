@@ -44,16 +44,12 @@
 
     <main>
       <section class="hero" id="hero">
-        <video
-          class="hero-video hero-video--bg"
-          autoplay
-          muted
-          loop
-          playsinline
-          preload="auto"
-          aria-hidden="true"
-          src="/images/umay/umay-live-1-web.mp4"
-        ></video>
+        <!-- Bulanık zemin: videonun ikinci bir kopyası yerine posterin CSS
+             blur'u kullanılır (aynı görüntü, tek video indirmesi). -->
+        <div class="hero-backdrop" aria-hidden="true"></div>
+        <!-- Hız (1.5x) dosyaya işlenmiştir; JS ile playbackRate ayarlanmaz.
+             Masaüstü kaynağı önce gelir: <source media> desteklemeyen
+             tarayıcılar ilk kaynağı seçer. -->
         <video
           class="hero-video hero-video--main"
           autoplay
@@ -61,8 +57,11 @@
           loop
           playsinline
           preload="auto"
-          src="/images/umay/umay-live-1-web.mp4"
-        ></video>
+          poster="/images/umay/umay-live-1-hero-poster.jpg"
+        >
+          <source src="/images/umay/umay-live-1-hero.mp4" type="video/mp4" media="(min-width: 761px)" />
+          <source src="/images/umay/umay-live-1-hero-mobile.mp4" type="video/mp4" />
+        </video>
         <div class="hero-overlay"></div>
         <h1 class="hero-title">SAHADAKİ YENİ GÖZ</h1>
       </section>
