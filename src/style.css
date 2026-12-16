@@ -10,6 +10,10 @@
   --color-orange: #f97316;
   --color-orange-bright: #ff8a1f;
   --color-orange-dark: #b94700;
+  /* Açık zemin üzerindeki turuncu METİN için (AA: beyaz 5.1:1, #f4f4f5 4.6:1,
+     #f1f2f3 4.55:1). #f97316 açık zeminde yalnızca kenarlık, nokta, braket. */
+  --color-orange-ink: #c24400;
+  --text-accent: var(--color-orange-ink);
   --text-primary: #1c1d1f;
   --text-secondary: #4c4e53;
   --text-muted: #7a7c82;
@@ -36,6 +40,21 @@
   --font-display: 'Orbitron', sans-serif;
   --font-body: 'Inter', sans-serif;
   --header-h: 84px;
+}
+
+/* Koyu medya yüzeylerinde turuncu metin parlak tonda kalır (#f97316 koyu
+   zeminde 6–7:1). */
+.hero,
+.mission-card,
+.swarm-media,
+.project-card-media,
+.film-dialog,
+.gcs-hero,
+.gcs-capability-visual,
+.featured-umay-badge,
+.ai-hero,
+.ai-stage-visual {
+  --text-accent: var(--color-orange);
 }
 
 * {
@@ -90,7 +109,7 @@ body.menu-open {
 }
 
 .noscript-notice a {
-  color: var(--accent-cyan, #f97316);
+  color: var(--text-accent);
   text-decoration: underline;
 }
 
@@ -636,7 +655,7 @@ ul {
   font-size: 0.72rem;
   letter-spacing: 0.28em;
   text-transform: uppercase;
-  color: var(--accent-cyan);
+  color: var(--text-accent);
   text-shadow: 0 0 8px rgba(249, 115, 22, 0.5);
 }
 
@@ -774,7 +793,7 @@ ul {
   display: flex;
   align-items: center;
   gap: 6px;
-  color: var(--accent-cyan);
+  color: var(--text-accent);
 }
 
 .hud-card--problem .hud-status {
@@ -837,7 +856,7 @@ ul {
 }
 
 .hud-card-stat b {
-  color: var(--accent-cyan);
+  color: var(--text-accent);
   font-size: 0.85rem;
   letter-spacing: 0.06em;
 }
@@ -960,7 +979,7 @@ ul {
   font-size: 0.68rem;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--accent-cyan);
+  color: var(--text-accent);
   opacity: 0.85;
 }
 
@@ -990,7 +1009,7 @@ ul {
   font-size: 0.85rem;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: var(--accent-cyan);
+  color: var(--text-accent);
 }
 
 .mission-card-cta span {
@@ -1192,7 +1211,7 @@ ul {
   font-weight: 800;
   letter-spacing: 0.1em;
   font-size: 1.3rem;
-  color: var(--accent-cyan);
+  color: var(--text-accent);
   text-shadow: 0 0 10px rgba(249, 115, 22, 0.4);
 }
 
@@ -1205,7 +1224,7 @@ ul {
 .uav-feature-tag {
   padding: 6px 12px;
   border: 1px solid rgba(249, 115, 22, 0.3);
-  color: var(--accent-cyan);
+  color: var(--text-accent);
   font-family: Consolas, 'Courier New', monospace;
   font-size: 0.72rem;
   letter-spacing: 0.05em;
@@ -1375,7 +1394,7 @@ ul {
 
 .project-card-play-icon {
   font-size: 0.7rem;
-  color: var(--accent-cyan);
+  color: var(--text-accent);
   transition: color 0.25s ease;
 }
 
@@ -1409,7 +1428,7 @@ ul {
 }
 
 .film-dialog-title {
-  color: var(--accent-cyan);
+  color: var(--text-accent);
   font-family: Consolas, 'Courier New', monospace;
   font-size: 0.74rem;
   letter-spacing: 0.14em;
@@ -1429,7 +1448,7 @@ ul {
 .film-dialog-close:hover,
 .film-dialog-close:focus-visible {
   border-color: var(--accent-cyan);
-  color: var(--accent-cyan);
+  color: var(--text-accent);
 }
 
 .film-dialog-video {
@@ -1448,7 +1467,7 @@ ul {
   gap: 6px;
   padding: 5px 9px;
   background: rgba(8, 6, 4, 0.75);
-  color: var(--accent-cyan);
+  color: var(--text-accent);
   font-family: Consolas, 'Courier New', monospace;
   font-size: 0.66rem;
   letter-spacing: 0.14em;
@@ -1495,7 +1514,7 @@ ul {
 .project-card-facts li {
   padding: 5px 10px;
   border: 1px solid rgba(249, 115, 22, 0.3);
-  color: var(--accent-cyan);
+  color: var(--text-accent);
   font-family: Consolas, 'Courier New', monospace;
   font-size: 0.7rem;
   letter-spacing: 0.04em;
@@ -1567,7 +1586,7 @@ ul {
 }
 
 .uav-visual-placeholder span {
-  color: var(--accent-cyan);
+  color: var(--text-accent);
   font-family: var(--font-display);
   font-weight: 800;
   font-size: 1.5rem;
@@ -1637,7 +1656,7 @@ ul {
   gap: 8px;
   padding: 8px 12px;
   border: 1px solid var(--border-accent);
-  color: var(--accent-cyan);
+  color: var(--text-accent);
   font-family: Consolas, 'Courier New', monospace;
   font-size: 0.72rem;
   letter-spacing: 0.14em;
@@ -1712,12 +1731,12 @@ ul {
   right: -11px;
   z-index: 1;
   transform: translateY(-50%);
-  color: var(--accent-cyan);
+  color: var(--text-accent);
   font-size: 0.9rem;
 }
 
 .umay-roadmap-num {
-  color: var(--accent-cyan);
+  color: var(--text-accent);
   font-family: var(--font-display);
   font-weight: 800;
   font-size: 1.2rem;
@@ -1784,7 +1803,7 @@ ul {
 }
 
 .contact-link {
-  color: var(--accent-cyan);
+  color: var(--text-accent);
   text-decoration: none;
   transition: opacity 0.2s ease;
   overflow-wrap: break-word;
@@ -1846,7 +1865,7 @@ ul {
   padding: 12px 28px;
   background: transparent;
   border: 1px solid var(--accent-cyan);
-  color: var(--accent-cyan);
+  color: var(--text-accent);
   font-family: var(--font-body);
   font-weight: 600;
   font-size: 0.85rem;
@@ -1870,7 +1889,7 @@ ul {
 .contact-status {
   margin: 0;
   min-height: 1em;
-  color: var(--accent-cyan);
+  color: var(--text-accent);
   font-size: 0.82rem;
 }
 
@@ -1947,7 +1966,7 @@ ul {
   font-family: Consolas, 'Courier New', monospace;
   font-size: 0.75rem;
   letter-spacing: 0.12em;
-  color: var(--accent-cyan);
+  color: var(--text-accent);
   opacity: 0.8;
 }
 
@@ -1976,7 +1995,7 @@ ul {
   font-family: Consolas, 'Courier New', monospace;
   font-size: 1.4rem;
   line-height: 1;
-  color: var(--accent-cyan);
+  color: var(--text-accent);
   transition: transform 0.3s ease;
 }
 
@@ -2032,7 +2051,7 @@ ul {
   padding: 10px 22px;
   background: transparent;
   border: 1px solid var(--accent-cyan);
-  color: var(--accent-cyan);
+  color: var(--text-accent);
   font-family: var(--font-body);
   font-weight: 600;
   font-size: 0.82rem;
@@ -2120,7 +2139,7 @@ ul {
 }
 
 .value-prop-accent {
-  color: var(--accent-cyan, #f97316);
+  color: var(--text-accent);
 }
 
 .value-prop-support {
@@ -2230,7 +2249,7 @@ ul {
 .product-pillar-index,
 .product-pillar-label,
 .product-pillar-action {
-  color: var(--accent-cyan, #f97316);
+  color: var(--text-accent);
 }
 
 .product-pillar-kind {
@@ -2403,7 +2422,7 @@ ul {
 
 .gcs-primary-link {
   border: 1px solid var(--accent-cyan);
-  color: var(--accent-cyan);
+  color: var(--text-accent);
   background: rgba(249, 115, 22, 0.08);
 }
 
@@ -2524,7 +2543,7 @@ ul {
 }
 
 .gcs-screen-tab span {
-  color: var(--accent-cyan);
+  color: var(--text-accent);
   font-family: Consolas, 'Courier New', monospace;
   font-size: 0.72rem;
   letter-spacing: 0.12em;
@@ -2711,7 +2730,7 @@ ul {
 .gcs-capability-card .gcs-capability-number {
   display: block;
   margin: 0 0 14px;
-  color: var(--accent-cyan);
+  color: var(--text-accent);
   font-family: Consolas, 'Courier New', monospace;
   font-size: 0.72rem;
   letter-spacing: 0.12em;
@@ -2752,7 +2771,7 @@ ul {
 }
 
 .gcs-capability-action b {
-  color: var(--accent-cyan);
+  color: var(--text-accent);
   font-size: 1rem;
   transition: transform 0.25s ease;
 }
@@ -2833,7 +2852,7 @@ ul {
 .gcs-capability-detail-label {
   display: block;
   margin-bottom: 12px;
-  color: var(--accent-cyan);
+  color: var(--text-accent);
   font-family: Consolas, 'Courier New', monospace;
   font-size: 0.7rem;
   letter-spacing: 0.12em;
@@ -3108,7 +3127,7 @@ ul {
 .featured-umay-flow-step {
   font-family: Consolas, 'Courier New', monospace;
   font-size: 0.75rem;
-  color: var(--accent-cyan, #f97316);
+  color: var(--text-accent);
   letter-spacing: 0.1em;
 }
 
@@ -3116,7 +3135,7 @@ ul {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  color: var(--accent-cyan, #f97316);
+  color: var(--text-accent);
   text-decoration: none;
   font-weight: 600;
   font-size: 0.9rem;
@@ -3168,7 +3187,7 @@ ul {
   margin-bottom: 12px;
   font-family: Consolas, 'Courier New', monospace;
   font-size: 0.75rem;
-  color: var(--accent-cyan, #f97316);
+  color: var(--text-accent);
   letter-spacing: 0.1em;
 }
 
@@ -3270,7 +3289,7 @@ ul {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  color: var(--accent-cyan, #f97316);
+  color: var(--text-accent);
   text-decoration: none;
   font-weight: 600;
   font-size: 0.9rem;
@@ -3353,7 +3372,7 @@ ul {
   gap: 8px;
   padding: 14px 32px;
   border: 1px solid var(--accent-cyan, #f97316);
-  color: var(--accent-cyan, #f97316);
+  color: var(--text-accent);
   text-decoration: none;
   font-weight: 600;
   font-size: 0.9rem;
@@ -3390,7 +3409,7 @@ select.contact-input option {
   padding: 6px 14px;
   background: rgba(249, 115, 22, 0.1);
   border: 1px solid var(--border-accent);
-  color: var(--accent-cyan);
+  color: var(--text-accent);
   font-family: var(--font-body);
   font-size: 0.8rem;
   text-transform: uppercase;

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-16T09:34:59.877Z",
+  "generatedAt": "2026-12-16T09:38:12.684Z",
   "title": "Design System: Ascalon Dynamics",
   "extensions": {
     "colorMeta": {
@@ -17,6 +17,21 @@
           "#fb9a55",
           "#fdc79f",
           "#fff1e6"
+        ]
+      },
+      "tactical-orange-ink": {
+        "role": "primary",
+        "displayName": "Tactical Orange Ink (text on light)",
+        "canonical": "#c24400",
+        "tonalRamp": [
+          "#3d1500",
+          "#6b2500",
+          "#9a3500",
+          "#c24400",
+          "#e0601a",
+          "#f08c55",
+          "#f8c3a0",
+          "#fdeee4"
         ]
       },
       "tactical-orange-bright": {
@@ -307,7 +322,7 @@
       "refersTo": "button-outline",
       "description": "The only button style: square, orange outline, uppercase.",
       "html": "<a class=\"ds-btn-outline\" href=\"#\">İletişime Geç <span aria-hidden=\"true\">→</span></a>",
-      "css": ".ds-btn-outline{display:inline-flex;align-items:center;gap:8px;padding:14px 32px;border:1px solid #f97316;color:#f97316;background:transparent;text-decoration:none;font-family:Inter,sans-serif;font-weight:600;font-size:.9rem;letter-spacing:.06em;text-transform:uppercase;transition:background .25s ease}.ds-btn-outline:hover{background:rgba(249,115,22,.12)}.ds-btn-outline:focus-visible{outline:2px solid #f97316;outline-offset:4px}.ds-btn-outline:active{background:rgba(249,115,22,.2)}"
+      "css": ".ds-btn-outline{display:inline-flex;align-items:center;gap:8px;padding:14px 32px;border:1px solid #f97316;color:#c24400;background:transparent;text-decoration:none;font-family:Inter,sans-serif;font-weight:600;font-size:.9rem;letter-spacing:.06em;text-transform:uppercase;transition:background .25s ease}.ds-btn-outline:hover{background:rgba(249,115,22,.12)}.ds-btn-outline:focus-visible{outline:2px solid #f97316;outline-offset:4px}.ds-btn-outline:active{background:rgba(249,115,22,.2)}"
     },
     {
       "name": "Text CTA",
@@ -315,7 +330,7 @@
       "refersTo": "link-cta",
       "description": "Borderless orange uppercase link with arrow, inside cards and sections.",
       "html": "<a class=\"ds-cta\" href=\"#\">Simülasyonu Dene <span aria-hidden=\"true\">→</span></a>",
-      "css": ".ds-cta{display:inline-flex;align-items:center;gap:8px;color:#f97316;text-decoration:none;font-family:Inter,sans-serif;font-weight:600;font-size:.9rem;letter-spacing:.05em;text-transform:uppercase}.ds-cta:hover{color:#b94700}.ds-cta:focus-visible{outline:2px solid #f97316;outline-offset:4px}.ds-cta:active{color:#b94700}"
+      "css": ".ds-cta{display:inline-flex;align-items:center;gap:8px;color:#c24400;text-decoration:none;font-family:Inter,sans-serif;font-weight:600;font-size:.9rem;letter-spacing:.05em;text-transform:uppercase}.ds-cta:hover{color:#b94700}.ds-cta:focus-visible{outline:2px solid #f97316;outline-offset:4px}.ds-cta:active{color:#b94700}"
     },
     {
       "name": "Eyebrow Tag",
@@ -323,7 +338,7 @@
       "refersTo": "label",
       "description": "HUD label that introduces every section.",
       "html": "<div class=\"ds-eyebrow\"><span class=\"ds-eyebrow-dot\"></span>SAHA YAKLAŞIMI</div>",
-      "css": ".ds-eyebrow{display:flex;align-items:center;gap:9px;font-family:Consolas,'Courier New',monospace;font-size:.72rem;letter-spacing:.28em;text-transform:uppercase;color:#f97316;text-shadow:0 0 8px rgba(249,115,22,.5)}.ds-eyebrow-dot{width:6px;height:6px;border-radius:50%;background:#f97316;box-shadow:0 0 6px rgba(249,115,22,.9)}"
+      "css": ".ds-eyebrow{display:flex;align-items:center;gap:9px;font-family:Consolas,'Courier New',monospace;font-size:.72rem;letter-spacing:.28em;text-transform:uppercase;color:#c24400;text-shadow:0 0 8px rgba(249,115,22,.5)}.ds-eyebrow-dot{width:6px;height:6px;border-radius:50%;background:#f97316;box-shadow:0 0 6px rgba(249,115,22,.9)}"
     },
     {
       "name": "HUD Card",
@@ -331,7 +346,7 @@
       "refersTo": "hud-card",
       "description": "Signature panel with corner brackets, mono header, and stat row.",
       "html": "<article class=\"ds-hud\" tabindex=\"0\"><span class=\"ds-hud-c ds-hud-tl\"></span><span class=\"ds-hud-c ds-hud-br\"></span><div class=\"ds-hud-head\"><span><i class=\"ds-hud-dot\"></i>ÇEVİK PROTOTİPLEME</span><span>02 / ÇÖZÜM</span></div><h3 class=\"ds-hud-title\">Çözüm</h3><p class=\"ds-hud-text\">Yeni yapay zekâ destekli çözümleri 1-2 hafta içerisinde prototip hâline getiriyoruz.</p><div class=\"ds-hud-stat\"><span>PROTOTİP SÜRESİ</span><b>1–2 HAFTA</b></div></article>",
-      "css": ".ds-hud{position:relative;max-width:420px;padding:34px 30px;background:linear-gradient(180deg,rgba(249,115,22,.05),rgba(249,115,22,0) 45%),rgba(255,255,255,.82);border:1px solid rgba(0,0,0,.12);color:#1c1d1f;font-family:Inter,sans-serif;transition:box-shadow .3s ease,border-color .3s ease}.ds-hud:hover,.ds-hud:focus-visible{box-shadow:0 0 30px rgba(249,115,22,.14);border-color:rgba(249,115,22,.55);outline:none}.ds-hud:active{border-color:#f97316}.ds-hud-c{position:absolute;width:16px;height:16px;border:1.5px solid #f97316;opacity:.75}.ds-hud-tl{top:-1px;left:-1px;border-right:none;border-bottom:none}.ds-hud-br{bottom:-1px;right:-1px;border-left:none;border-top:none}.ds-hud-head{display:flex;justify-content:space-between;font-family:Consolas,monospace;font-size:.68rem;letter-spacing:.12em;color:#7a7c82}.ds-hud-dot{display:inline-block;width:6px;height:6px;margin-right:8px;border-radius:50%;background:#f97316;box-shadow:0 0 6px rgba(249,115,22,.9)}.ds-hud-title{margin:18px 0 10px;font-family:Orbitron,sans-serif;font-weight:800;letter-spacing:.06em;text-transform:uppercase;font-size:1.3rem}.ds-hud-text{margin:0 0 22px;color:#4c4e53;font-size:.92rem;line-height:1.7}.ds-hud-stat{display:flex;justify-content:space-between;padding-top:14px;border-top:1px dashed rgba(0,0,0,.12);font-family:Consolas,monospace;font-size:.68rem;letter-spacing:.12em;color:#7a7c82}.ds-hud-stat b{color:#f97316}"
+      "css": ".ds-hud{position:relative;max-width:420px;padding:34px 30px;background:linear-gradient(180deg,rgba(249,115,22,.05),rgba(249,115,22,0) 45%),rgba(255,255,255,.82);border:1px solid rgba(0,0,0,.12);color:#1c1d1f;font-family:Inter,sans-serif;transition:box-shadow .3s ease,border-color .3s ease}.ds-hud:hover,.ds-hud:focus-visible{box-shadow:0 0 30px rgba(249,115,22,.14);border-color:rgba(249,115,22,.55);outline:none}.ds-hud:active{border-color:#f97316}.ds-hud-c{position:absolute;width:16px;height:16px;border:1.5px solid #f97316;opacity:.75}.ds-hud-tl{top:-1px;left:-1px;border-right:none;border-bottom:none}.ds-hud-br{bottom:-1px;right:-1px;border-left:none;border-top:none}.ds-hud-head{display:flex;justify-content:space-between;font-family:Consolas,monospace;font-size:.68rem;letter-spacing:.12em;color:#7a7c82}.ds-hud-dot{display:inline-block;width:6px;height:6px;margin-right:8px;border-radius:50%;background:#f97316;box-shadow:0 0 6px rgba(249,115,22,.9)}.ds-hud-title{margin:18px 0 10px;font-family:Orbitron,sans-serif;font-weight:800;letter-spacing:.06em;text-transform:uppercase;font-size:1.3rem}.ds-hud-text{margin:0 0 22px;color:#4c4e53;font-size:.92rem;line-height:1.7}.ds-hud-stat{display:flex;justify-content:space-between;padding-top:14px;border-top:1px dashed rgba(0,0,0,.12);font-family:Consolas,monospace;font-size:.68rem;letter-spacing:.12em;color:#7a7c82}.ds-hud-stat b{color:#c24400}"
     },
     {
       "name": "Mission Card",
@@ -347,7 +362,7 @@
       "refersTo": "feature-tag",
       "description": "Square orange-outlined mono chip for vehicle highlights.",
       "html": "<div class=\"ds-tags\"><span class=\"ds-tag\">Pistsiz VTOL Kalkış</span><span class=\"ds-tag\">EO/IR ve Nesne Tespiti</span><span class=\"ds-tag\">Otonom Görev</span></div>",
-      "css": ".ds-tags{display:flex;flex-wrap:wrap;gap:8px}.ds-tag{padding:6px 12px;border:1px solid rgba(249,115,22,.3);color:#f97316;font-family:Consolas,'Courier New',monospace;font-size:.72rem;letter-spacing:.05em;text-transform:uppercase;transition:border-color .25s ease}.ds-tag:hover{border-color:rgba(249,115,22,.6)}"
+      "css": ".ds-tags{display:flex;flex-wrap:wrap;gap:8px}.ds-tag{padding:6px 12px;border:1px solid rgba(249,115,22,.3);color:#c24400;font-family:Consolas,'Courier New',monospace;font-size:.72rem;letter-spacing:.05em;text-transform:uppercase;transition:border-color .25s ease}.ds-tag:hover{border-color:rgba(249,115,22,.6)}"
     },
     {
       "name": "Text Input",
@@ -389,6 +404,11 @@
         "section": "colors"
       },
       {
+        "name": "The Ink on Light Rule",
+        "body": "Orange text on a light surface is always `--text-accent` (Tactical Orange Ink). #f97316 on white is 2.8:1 and never carries words there; dark containers (`.hero`, `.mission-card`, `.project-card-media`, `.gcs-hero`, `.ai-hero`…) remap `--text-accent` to #f97316. A new dark container must add itself to that list.",
+        "section": "colors"
+      },
+      {
         "name": "The Legacy Alias Rule",
         "body": "`src/style.css` keeps backward-compatible aliases whose names lie: `--accent-cyan` is Tactical Orange, `--surface-dark` is Field Gray, `--text-white` is Ink, `--accent-danger` is Tactical Orange Deep. New code uses the real names (`--color-orange`, `--bg-secondary`, `--text-primary`); never read an alias name as its literal color.",
         "section": "colors"
@@ -416,6 +436,7 @@
     ],
     "dos": [
       "**Do** keep every accent in Tactical Orange (#f97316) and its alpha tints. Use Tactical Orange Deep (#b94700) for risk.",
+      "**Do** color orange text with `var(--text-accent)`, never with `--accent-cyan` or #f97316 directly.",
       "**Do** use 0px corners on every frame, and add 16px orange corner brackets when a panel needs emphasis.",
       "**Do** introduce sections with the monospace Eyebrow Tag (0.72rem, 0.28em, uppercase, orange dot).",
       "**Do** set names, code names, and section titles in uppercase Orbitron, and set all reading text in sentence case Inter.",
@@ -428,6 +449,7 @@
       "**Don't** drift into the dark \"gamer\" military look: all-black pages, neon green, camouflage textures, or game-UI chrome.",
       "**Don't** add border-radius, pill buttons, or rounded cards.",
       "**Don't** use dark drop shadows for elevation; use the orange glow or a border change.",
+      "**Don't** set text in #f97316 on a light surface; it fails WCAG AA (2.5–2.8:1).",
       "**Don't** introduce a second accent hue, red error colors, or use Status Green beyond tiny live indicators.",
       "**Don't** create filled orange buttons; CTAs are outline or text.",
       "**Don't** set body sentences or the value statement in uppercase or in Orbitron.",

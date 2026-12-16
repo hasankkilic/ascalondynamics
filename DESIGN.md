@@ -5,6 +5,7 @@ colors:
   tactical-orange: "#f97316"
   tactical-orange-bright: "#ff8a1f"
   tactical-orange-deep: "#b94700"
+  tactical-orange-ink: "#c24400"
   field-white: "#ffffff"
   field-gray: "#f4f4f5"
   footer-gray: "#f1f2f3"
@@ -70,14 +71,14 @@ spacing:
 components:
   button-outline:
     backgroundColor: "transparent"
-    textColor: "{colors.tactical-orange}"
+    textColor: "{colors.tactical-orange-ink}"
     typography: "{typography.nav}"
     rounded: "{rounded.none}"
     padding: "14px 32px"
   button-outline-hover:
     backgroundColor: "rgba(249, 115, 22, 0.12)"
   link-cta:
-    textColor: "{colors.tactical-orange}"
+    textColor: "{colors.tactical-orange-ink}"
     typography: "{typography.nav}"
   input:
     backgroundColor: "rgba(255, 255, 255, 0.82)"
@@ -85,7 +86,7 @@ components:
     rounded: "{rounded.none}"
     padding: "12px 14px"
   feature-tag:
-    textColor: "{colors.tactical-orange}"
+    textColor: "{colors.tactical-orange-ink}"
     typography: "{typography.label}"
     rounded: "{rounded.none}"
     padding: "6px 12px"
@@ -130,7 +131,8 @@ The system explicitly rejects the dark "gamer" military look: all-black backgrou
 One warm signal on a cool, neutral field; every orange pixel should mean something.
 
 ### Primary
-- **Tactical Orange** (#f97316): The only accent. Used for eyebrow labels, CTA borders and text, feature tags, code names (ATMACA, ARGUS…), HUD corner brackets, active states, and the accent phrase in the value statement. Tints from 0.04 to 0.58 alpha (`rgba(249, 115, 22, α)`) form the borders (0.22 to 0.3 resting, 0.55 to 0.6 hover), focus fills (0.04), hover fills (0.12), and glows.
+- **Tactical Orange** (#f97316): The only accent hue. On light surfaces it is used only for non-text marks: CTA and tag borders, HUD corner brackets, dots, active states. On dark media it also colors text (6–7:1). Tints from 0.04 to 0.58 alpha (`rgba(249, 115, 22, α)`) form the borders (0.22 to 0.3 resting, 0.55 to 0.6 hover), focus fills (0.04), hover fills (0.12), and glows.
+- **Tactical Orange Ink** (#c24400): The same hue, darkened for text on light surfaces: eyebrow labels, CTA text, feature tags, code names, the accent phrase in the value statement. It passes AA on every light surface (white 5.1:1, Field Gray 4.6:1, Footer Gray 4.55:1). Exposed as `--color-orange-ink` and through the semantic `--text-accent`, which dark media containers remap to #f97316.
 - **Tactical Orange Bright** (#ff8a1f): Highlight variant for luminous details on dark media.
 - **Tactical Orange Deep** (#b94700): The "danger / risk" variant. It marks the Problem card's brackets and risk states, so risk reads as a darker orange rather than a new red.
 
@@ -152,6 +154,8 @@ One warm signal on a cool, neutral field; every orange pixel should mean somethi
 **The One Signal Rule.** Tactical Orange is the only accent hue. Risk uses the deep orange, not red, and green is reserved for tiny status dots.
 
 **The Light Interface, Dark Evidence Rule.** Interface surfaces stay light. Dark surfaces exist only behind real footage or imagery, and On-Media text appears only there.
+
+**The Ink on Light Rule.** Orange text on a light surface is always `--text-accent` (Tactical Orange Ink). #f97316 on white is 2.8:1 and never carries words there; dark containers (`.hero`, `.mission-card`, `.project-card-media`, `.gcs-hero`, `.ai-hero`…) remap `--text-accent` to #f97316. A new dark container must add itself to that list.
 
 **The Legacy Alias Rule.** `src/style.css` keeps backward-compatible aliases whose names lie: `--accent-cyan` is Tactical Orange, `--surface-dark` is Field Gray, `--text-white` is Ink, `--accent-danger` is Tactical Orange Deep. New code uses the real names (`--color-orange`, `--bg-secondary`, `--text-primary`); never read an alias name as its literal color.
 
@@ -216,12 +220,12 @@ HUD cards also tilt toward the pointer (perspective 1000px, up to ±4°). The ti
 
 ### Buttons
 Outlined, square, and quiet until touched.
-- **Outline button** (`final-cta-button`, `contact-submit`): Transparent background, 1px Tactical Orange border and text, Inter 600 uppercase (0.85–0.9rem, 0.06–0.08em), padding 14px 32px (12px 28px in forms), 0px radius. On hover, the fill becomes `rgba(249,115,22,0.12)` (0.25s ease). A trailing `→` arrow is aria-hidden.
-- **Text CTA** (`evidence-cta`, `mission-card-cta`): Orange uppercase Inter 600 with an arrow and no border, used inside cards and sections.
+- **Outline button** (`final-cta-button`, `contact-submit`): Transparent background, 1px Tactical Orange border with Tactical Orange Ink text, Inter 600 uppercase (0.85–0.9rem, 0.06–0.08em), padding 14px 32px (12px 28px in forms), 0px radius. On hover, the fill becomes `rgba(249,115,22,0.12)` (0.25s ease). A trailing `→` arrow is aria-hidden.
+- **Text CTA** (`evidence-cta`, `mission-card-cta`): `--text-accent` uppercase Inter 600 with an arrow and no border, used inside cards and sections.
 - There is no filled primary button. Orange is always outline or text.
 
 ### Eyebrow Tag
-The HUD label that introduces every section: a Consolas 0.72rem uppercase line with 0.28em tracking in Tactical Orange with a soft glow, led by a static 6px orange dot. The dot is a marker, not a liveness signal, so it never blinks.
+The HUD label that introduces every section: a Consolas 0.72rem uppercase line with 0.28em tracking in Tactical Orange Ink with a soft glow, led by a static 6px orange dot. The dot is a marker, not a liveness signal, so it never blinks.
 
 ### HUD Card
 The signature component (Problem / Solution panel). It has a translucent white body (`rgba(255,255,255,0.82)`) with a faint orange top wash, a 1px hairline, and orange corner brackets (deep orange on the Problem variant). Inside: a monospace header row holding a status with a dot and an index tag (`01 / PROBLEM`), an Orbitron title, body text, and a footer stat row (mono label left, bold orange value right). It tilts with the pointer and glows on hover.
@@ -230,7 +234,7 @@ The signature component (Problem / Solution panel). It has a translucent white b
 A dark media window on a light page. The full-bleed image (graded `grayscale(.15) brightness(.6) sepia(.12)`) sits under a warm gradient overlay fading to near-black. It has a 1px orange border at 0.22 alpha and min-height 420px; the content is bottom-aligned (mono head row, orange kicker, Orbitron title, On-Media body, orange text CTA). On hover it lifts 4px, the border goes to 0.6, the orange glow appears, and the image zooms to 1.06 and brightens. Focus shows a 2px orange outline with 4px offset. A `--wide` variant spans the full row.
 
 ### Feature Tag
-A square chip with a 1px orange border at 0.3 alpha, orange Consolas 0.72rem uppercase text, and 6px 12px padding, wrapped with 8px gaps. Used for vehicle highlights.
+A square chip with a 1px orange border at 0.3 alpha, Tactical Orange Ink Consolas 0.72rem uppercase text, and 6px 12px padding, wrapped with 8px gaps. Used for vehicle highlights.
 
 ### Spec List
 A two-column `dl` grid. Each spec is a muted Inter 0.78rem label above an Ink Inter 600 0.95rem value, separated by a dashed hairline. Vehicle code names above it use Orbitron 800 1.3rem in orange with a glow.
@@ -248,6 +252,7 @@ A full-viewport video that behaves as a fixed background with a dark cinematic o
 
 ### Do:
 - **Do** keep every accent in Tactical Orange (#f97316) and its alpha tints. Use Tactical Orange Deep (#b94700) for risk.
+- **Do** color orange text with `var(--text-accent)`, never with `--accent-cyan` or #f97316 directly.
 - **Do** use 0px corners on every frame, and add 16px orange corner brackets when a panel needs emphasis.
 - **Do** introduce sections with the monospace Eyebrow Tag (0.72rem, 0.28em, uppercase, orange dot).
 - **Do** set names, code names, and section titles in uppercase Orbitron, and set all reading text in sentence case Inter.
@@ -260,6 +265,7 @@ A full-viewport video that behaves as a fixed background with a dark cinematic o
 - **Don't** drift into the dark "gamer" military look: all-black pages, neon green, camouflage textures, or game-UI chrome.
 - **Don't** add border-radius, pill buttons, or rounded cards.
 - **Don't** use dark drop shadows for elevation; use the orange glow or a border change.
+- **Don't** set text in #f97316 on a light surface; it fails WCAG AA (2.5–2.8:1).
 - **Don't** introduce a second accent hue, red error colors, or use Status Green beyond tiny live indicators.
 - **Don't** create filled orange buttons; CTAs are outline or text.
 - **Don't** set body sentences or the value statement in uppercase or in Orbitron.
