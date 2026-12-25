@@ -1,96 +1,95 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="tr">
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ascalon Dynamics — UMAY</title>
-<meta name="description" content="Ascalon Dynamics; UMAY, İHA, GCS, yapay zekâ ve sensör füzyonu katmanlarıyla saha için modüler otonom teknolojiler geliştirir." />
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ascalon Dynamics | Sahadaki Yeni Göz</title>
+    <meta name="description" content="Ascalon Dynamics; UMAY, İHA, GCS, yapay zekâ ve sensör füzyonu katmanlarıyla saha için modüler otonom teknolojiler geliştirir." />
     <link rel="canonical" href="https://ascalondynamics.com/" />
     <link rel="icon" href="/images/brand/logo.png" type="image/png" />
-    <meta name="theme-color" content="#0b0b0b" />
+    <meta name="theme-color" content="#FFFFFF" />
 
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Ascalon Dynamics" />
     <meta property="og:locale" content="tr_TR" />
-    <meta property="og:title" content="Ascalon Dynamics — UMAY" />
+    <meta property="og:title" content="Ascalon Dynamics | Sahadaki Yeni Göz" />
     <meta property="og:description" content="Ascalon Dynamics; UMAY, İHA, GCS, yapay zekâ ve sensör füzyonu katmanlarıyla saha için modüler otonom teknolojiler geliştirir." />
     <meta property="og:url" content="https://ascalondynamics.com/" />
-    <meta property="og:image" content="https://ascalondynamics.com/medya/giris.png" />
+    <meta property="og:image" content="https://ascalondynamics.com/images/umay/umay-scenario-urban.jpg" />
     <meta name="twitter:card" content="summary_large_image" />
-<style>
-*{box-sizing:border-box}
-:root{color-scheme:dark;--accent:#ff8058;--line:#393939;--muted:#c0c0bf;--edge:4.25%}
-body{margin:auto;background:#0b0b0b;color:#fafaf9;font:clamp(16px,1.42vw,25px)/1.44 Arial,sans-serif;max-width:1800px;letter-spacing:-.02em}
-a{color:inherit;text-decoration:none}a:hover{color:var(--accent)}a:focus-visible,video:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
-h1,h2,h3,p,figure,ol{margin:0}img,video{display:block;width:100%}
-header{position:relative;overflow:hidden;aspect-ratio:724/474}
-header a{position:absolute;top:0;height:11%;border-bottom:2px solid transparent}header a:hover{border-color:var(--accent)}
-header a:nth-of-type(1){left:56%;width:8%}header a:nth-of-type(2){left:65%;width:12%}header a:nth-of-type(3){left:77%;width:10%}header a:nth-of-type(4){left:87%;width:11%}header a:last-child{left:4%;top:76%;width:21%;height:13%}
-section,footer{padding:clamp(52px,6.1vw,110px) var(--edge);border-bottom:1px solid var(--line)}
-section:nth-child(even){background:#101010}
-small,figcaption,.key{font-size:clamp(12px,1.1vw,19px);font-weight:bold;text-transform:uppercase;letter-spacing:.105em;color:var(--accent)}
-small{display:block;margin-bottom:1.55vw}
-h2{font-size:clamp(36px,5.25vw,95px);line-height:1;letter-spacing:-.062em;text-wrap:balance}
-h3{font-size:clamp(23px,2.38vw,45px);letter-spacing:-.045em;line-height:1.1}
-p{color:var(--muted);max-width:56ch;margin-top:1em;text-wrap:pretty}
-#umay{display:grid;grid-template-columns:1.4fr 1fr;align-items:center;gap:5%}
-#umay h2{font-size:clamp(34px,4.7vw,85px)}
-figcaption{display:flex;justify-content:space-between;margin-top:12px;color:#b1b1b1;font-size:clamp(10px,.87vw,16px)}
-figcaption span{color:var(--accent)}
-ol{padding:0;list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:4.5%;margin-top:4.4vw}
-li{border-top:1px solid #6d6d6c;padding-top:1.25em;position:relative}
-li:not(:last-child):after{content:"→";color:var(--accent);position:absolute;top:-.61em;right:-.99em;font:normal clamp(22px,2.5vw,45px)/1 Arial}
-li h3{margin-top:.75em}
-li p,article p{font-size:clamp(15px,1.25vw,23px)}
-.grid{display:grid;gap:1.6vw;margin-top:3.6vw;grid-template-columns:repeat(2,1fr)}
-video{background:#000;aspect-ratio:16/9;object-fit:contain}
-.grid h3{margin-top:.74em}
-.grid article{min-width:0}
-#platformlar .grid{grid-template-columns:repeat(4,1fr)}
-#platformlar img{aspect-ratio:1.52;object-fit:cover}
-#projeler .grid{grid-template-columns:repeat(3,1fr)}
-#projeler h3{font-size:clamp(26px,3vw,54px)}
-footer{display:flex;align-items:center;justify-content:space-between;gap:2em;padding-block:4vw;flex-wrap:wrap}
-footer a:first-child{display:flex;gap:.55em;align-items:center;font-weight:bold}
-footer img{width:2em}
-footer a:last-child{border-bottom:1px solid var(--accent);padding-bottom:5px}
-@media(max-width:900px){#umay{grid-template-columns:1fr;gap:32px}#umay figure{order:2}#umay h2{font-size:6vw}#platformlar .grid,ol{grid-template-columns:repeat(2,1fr);gap:32px 5%}li:nth-child(2):after{content:"↓"}#projeler .grid{grid-template-columns:1fr;gap:40px}.grid{gap:20px;margin-top:32px}footer{padding-block:36px}}
-@media(min-width:651px) and (max-width:900px){ol{grid-template-columns:1fr;gap:28px}li:not(:last-child):after{content:"↓";right:0;top:auto;bottom:-1.25em;background:#101010;z-index:1;padding-inline:8px}}@media(max-width:650px){small{margin-bottom:16px}#umay h2{font-size:37px}.grid,ol{grid-template-columns:1fr;gap:32px}ol{margin-top:32px;gap:0}li{padding-block:25px}li:not(:last-child):after{content:"↓";right:4px;top:auto;bottom:-.5em;background:#101010;padding-inline:8px;z-index:1}li h3{margin-top:.35em}li p,article p{margin-top:.6em}#platformlar .grid{gap:26px 4%}#platformlar h3{font-size:20px}footer{gap:22px}header a{height:18%}}
-@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
-</style>
-<header id="giris">
-<img src="medya/giris.png" alt="Ascalon Dynamics. UMAY, saha bilgisini tek ekranda toplar.">
-<a href="#umay" aria-label="UMAY"></a><a href="#platformlar" aria-label="Platformlar"></a><a href="#projeler" aria-label="Projeler"></a><a href="#iletisim" aria-label="İletişim"></a><a href="#umay" aria-label="UMAY’ı keşfet"></a>
-</header>
-<main>
-<section id="umay">
-<figure><img src="medya/umay-23.png" alt="Gece kaydında ana görüş alanının yanında iki farklı kamera görüntüsü"><figcaption>UMAY · Saha kaydı 01 <span>00:23 / 00:42</span></figcaption></figure>
-<div><small>01 / UMAY</small><h2>Bilgi, görüş alanında.</h2><p>Araçlardaki yapay zekâ görüntüleri işliyor. Asker ise farklı ekranlardan gelen bilgileri kendisi birleştiriyor.</p><p>UMAY, kamera görüntülerini tek bir vizörde toplayarak askerin gözünü sahadan ayırmadan bilgiye ulaşmasını hedefliyor.</p></div>
-</section>
-<section id="islevler"><small>02 / İşlevler</small><h2>UMAY nasıl çalışır?</h2>
-<ol aria-label="Planlanan kullanım akışı">
-<li><div class="key">01 / Komut</div><h3>Sesle kontrol</h3><p>Asker, “İHA kamerasını göster” diyerek bağlı aracın görüntüsünü ister.</p></li>
-<li><div class="key">02 / Kaynak</div><h3>Bilgi arşivi</h3><p>UMAY, güncel görüntüyle birlikte aynı alana ait önceki kaydı getirir.</p></li>
-<li><div class="key">03 / Analiz</div><h3>Karar desteği</h3><p>Sistem, iki kayıt arasındaki değişiklikleri öne çıkarır.</p></li>
-<li><div class="key">04 / Vizör</div><h3>Tek ekranda takip</h3><p>Asker görüntüleri ve notları bir arada görür, durumu kendisi değerlendirir.</p></li>
-</ol></section>
-<section id="prototip"><small>03 / Geliştirme durumu</small><h2>Prototip hazır.</h2><p>Seri üretime geçmeyi bekliyoruz.</p>
-<div class="grid">
-<article><video controls playsinline preload="none" aria-label="UMAY saha kaydı 1" poster="medya/umay-live-1-web.jpg" src="medya/umay-live-1-web.mp4"></video><h3>Saha kaydı 01</h3></article>
-<article><video controls playsinline preload="none" aria-label="UMAY saha kaydı 2" poster="medya/umay-live-2-web.jpg" src="medya/umay-live-2-web.mp4"></video><h3>Saha kaydı 02</h3></article>
-</div></section>
-<section id="platformlar"><small>04 / Platformlar</small><h2>Çevre birimleri</h2><p>UMAY ile planlanan kullanım senaryoları</p>
-<div class="grid">
-<article><img src="medya/atmaca-card.jpg" alt="Atmaca VTOL"><h3>VTOL</h3><p>Dikey kalkış yapan aracın kamerası, askere bulunduğu alanı yukarıdan gösterir.</p></article>
-<article><img src="medya/interceptor-web.jpg" alt="Interceptor katalog görseli"><h3>Interceptor</h3><p>Asker, hava sahası uyarılarını ve önleyici aracın durumunu vizöründe takip eder.</p></article>
-<article><img src="medya/argus-card.jpg" alt="Çok rotorlu hava platformu"><h3>Silahlı drone</h3><p>Asker, bağlı aracın kamera görüntüsünü ve bağlantı durumunu aynı ekranda görür.</p></article>
-<article><img src="medya/katapult-web.jpg" alt="Sabit kanatlı araç"><h3>Sabit kanat</h3><p>Asker, geniş bir alanı gözlemleyen aracın güncel görüntüsünü önceki kayıtla karşılaştırır.</p></article>
-</div></section>
-<section id="projeler"><small>05 / Projeler</small><h2>Devam eden projeler</h2>
-<div class="grid">
-<article><video controls playsinline preload="none" aria-label="Maris proje animasyonu" src="medya/maris.mp4" poster="medya/maris.jpg"></video><h3>Maris</h3><p>Körfez’deki havalimanlarını izinsiz İHA uçuşlarına karşı korumayı hedefliyoruz.</p></article>
-<article><video controls playsinline preload="none" aria-label="Argus proje animasyonu" src="medya/swarm-protection.mp4" poster="medya/swarm-protection.jpg"></video><h3>Argus</h3><p>Petrol tesisleri ve veri merkezlerinin güvenliği için İHA sürüleri üzerinde çalışıyoruz.</p></article>
-<article><video controls playsinline preload="none" aria-label="Talos proje animasyonu" src="medya/ship-defence-full.mp4" poster="medya/ship-defence-full.jpg"></video><h3>Talos</h3><p>Açık denizdeki petrol sondaj gemilerini İHA sürüleriyle korumayı hedefliyoruz.</p></article>
-</div></section>
-</main>
-<footer id="iletisim"><a href="#giris"><img src="medya/logo.png" alt=""> ASCALON DYNAMICS</a><a href="mailto:applications@ascalondynamics.com">applications@ascalondynamics.com ↗</a></footer>
-<script>document.addEventListener('play',event=>{for(const video of document.querySelectorAll('video'))if(video!==event.target)video.pause()},true)</script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;800;900&family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body class="site-body">
+    <a class="skip-link" href="#main">İçeriğe geç</a>
+    <noscript>
+      <div class="noscript-notice">
+        <p>Bu deneyim JavaScript gerektirir. Temel gezinme için aşağıdaki bağlantıları kullanabilirsiniz.</p>
+        <nav>
+          <a href="/">Ana Sayfa</a>
+          <a href="/insansiz-araclar.html">Çevre Birimleri</a>
+          <a href="/umay.html">UMAY</a>
+          <a href="/gcs.html">GCS</a>
+          <a href="/ar-ge.html">Ar-Ge</a>
+          <a href="/iletisim.html">İletişim</a>
+        </nav>
+      </div>
+    </noscript>
+    <div id="header-root"></div>
+
+    <main id="main" tabindex="-1">
+      <section class="hero hero--home" id="hero">
+        <!-- Bulanık zemin: videonun ikinci bir kopyası yerine posterin CSS
+             blur'u kullanılır (aynı görüntü, tek video indirmesi). -->
+        <div class="hero-backdrop" aria-hidden="true"></div>
+        <!-- Hız (1.5x) dosyaya işlenmiştir; JS ile playbackRate ayarlanmaz.
+             Masaüstü kaynağı önce gelir: <source media> desteklemeyen
+             tarayıcılar ilk kaynağı seçer.
+             preload="none" ve autoplay yok: video src/main.js'te, yalnızca
+             hareket azaltma tercihi yoksa yüklenip başlatılır. Tercih varsa
+             (ya da JS yoksa) yalnızca poster iner. -->
+        <video
+          class="hero-video hero-video--main"
+          aria-hidden="true"
+          muted
+          loop
+          playsinline
+          preload="none"
+          poster="/images/umay/umay-live-1-hero-poster.jpg"
+        >
+          <source src="/images/umay/umay-live-1-hero.mp4" type="video/mp4" media="(min-width: 761px)" />
+          <source src="/images/umay/umay-live-1-hero-mobile.mp4" type="video/mp4" />
+        </video>
+        <button class="hero-video-toggle" type="button" aria-label="Videoyu duraklat" data-hero-toggle hidden>
+          <svg viewBox="0 0 14 14" aria-hidden="true"><rect x="3" y="2" width="3" height="10" rx="1" /><rect x="8" y="2" width="3" height="10" rx="1" /></svg>
+        </button>
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+          <h1 class="hero-title">SAHADAKİ YENİ GÖZ</h1>
+          <p class="hero-statement">Mevcut donanımı, sahada güncellenebilir <span class="hero-statement-accent">yapay zekâ ve yazılım katmanlarıyla</span> yeni kabiliyetlere dönüştürüyoruz.</p>
+          <a class="hero-cta" href="/iletisim.html">Görüşme Talep Et <span aria-hidden="true">→</span></a>
+        </div>
+      </section>
+
+    <div id="intro-root"></div>
+
+    <div id="solutions-root"></div>
+
+    <div id="uav-lineup-root"></div>
+
+    <div id="featured-umay-root"></div>
+
+    <div id="final-cta-root"></div>
+    </main>
+
+    <div id="footer-root"></div>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
 </html>
