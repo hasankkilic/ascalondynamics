@@ -1667,6 +1667,19 @@ ul {
   margin: 0 auto;
 }
 
+.home-swarm .uav-lineup-title {
+  margin-bottom: clamp(20px, 3vw, 36px);
+  text-wrap: balance;
+}
+
+.home-swarm video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  background: #070b14;
+}
+
 .swarm-title {
   margin: 0 0 16px;
   color: var(--text-white);

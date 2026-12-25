@@ -103,6 +103,7 @@ export function englishHtml(html, fileName) {
     .replace(/<link rel="canonical" href="[^"]*" \/>/, `<link rel="canonical" href="${routeUrl(fileName, true)}" />`);
 
   output = output
+    .replace('Sürü Drone Projelerimiz', 'Our Drone Swarm Projects')
     .replaceAll('Bu deneyim JavaScript gerektirir. Temel gezinme için aşağıdaki bağlantıları kullanabilirsiniz.', 'This experience requires JavaScript. Use the links below for basic navigation.')
     .replaceAll('Bu sayfadaki içerik ve site gezinmesi JavaScript gerektirir. Aşağıdaki taktik simülatör de JavaScript olmadan çalışmaz.', 'The content, navigation, and tactical simulator on this page require JavaScript.')
     .replaceAll('href="/"', 'href="/en/"')
