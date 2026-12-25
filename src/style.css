@@ -651,26 +651,16 @@ ul {
   min-height: calc(100svh - var(--header-h));
 }
 
-/* Hero içeriği: slogan, değer önermesi ve birincil CTA tek blokta. */
+/* Başlık video üzerinde, üst menünün altında kalır. */
 .hero-content {
-  position: relative;
-  flex: 1;
+  position: absolute;
+  inset: 0 0 auto;
   z-index: 3;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: clamp(16px, 2.2vw, 28px);
-  padding: clamp(32px, 6vh, 72px) clamp(20px, 5vw, 56px);
+  padding: clamp(32px, 12svh, 146px) 4vw 0;
   text-align: center;
-  /* metnin arkasında hafif bir koyulaştırma; video kenarlarda görünür kalır */
-  background: radial-gradient(ellipse 60% 48% at 50% 46%, rgba(8, 6, 4, 0.5), rgba(8, 6, 4, 0) 70%);
 }
 
-/* Telefon ve dikey ekran: 16:9 video dikey alanda ya küçük bir şerit
-   (contain) ya da radar ve kamera kutularını kesen bir kırpma (cover) olur.
-   Bunun yerine video üstte tam genişlikte, kendi oranında ve kırpılmadan
-   durur; slogan, önerme ve CTA altında koyu zeminde yer alır. */
+/* Dikey ekranlarda kaydın tamamını koru. */
 @media (max-width: 760px), (orientation: portrait) {
   .hero--home {
     flex-direction: column;
@@ -689,7 +679,7 @@ ul {
   }
 
   .hero--home .hero-overlay {
-    display: none;
+    background: linear-gradient(180deg, #000b, transparent 47%);
   }
 
   /* Video üstte tam genişlikte (16:9): düğme videonun sağ alt köşesinde. */
@@ -700,22 +690,12 @@ ul {
   }
 
   .hero--home .hero-content {
-    flex: none;
-    gap: 18px;
-    padding: 32px clamp(20px, 5vw, 56px) 40px;
-    background: linear-gradient(180deg, rgba(8, 6, 4, 0.78), rgba(8, 6, 4, 0.9));
+    padding-top: 5.5vw;
   }
 
   .hero--home .hero-title {
-    font-size: clamp(1.7rem, 8vw, 3.2rem);
-    letter-spacing: 0.08em;
-  }
-
-  .hero--home .hero-cta {
-    width: 100%;
-    max-width: 360px;
-    justify-content: center;
-    min-height: 48px;
+    font-size: clamp(1rem, 6vw, 3.2rem);
+    letter-spacing: 0.06em;
   }
 }
 
@@ -742,69 +722,12 @@ ul {
 /* Ana sayfada başlık, içerik bloğunun akışında durur (diğer sayfalarda
    tek başına mutlak konumlu kalır). */
 .hero-content .hero-title {
+  max-width: none;
+  font-size: min(4.9vw, 4.5rem);
+  letter-spacing: 0.1em;
   position: static;
   transform: none;
   width: auto;
-}
-
-.hero-statement {
-  margin: 0;
-  max-width: 760px;
-  color: var(--text-on-media);
-  font-family: 'Space Grotesk', var(--font-body), sans-serif;
-  font-weight: 600;
-  font-size: clamp(1.1rem, 2vw, 1.6rem);
-  line-height: 1.3;
-  letter-spacing: -0.01em;
-  text-wrap: balance;
-  text-shadow: 0 2px 18px rgba(0, 0, 0, 0.7);
-}
-
-.hero-statement-accent {
-  color: var(--text-accent);
-}
-
-.hero-cta {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  margin-top: 4px;
-  padding: 15px 34px;
-  border: 1px solid var(--color-orange);
-  background: rgba(8, 6, 4, 0.45);
-  color: var(--text-on-media);
-  font-family: var(--font-body);
-  font-weight: 600;
-  font-size: 0.92rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  text-decoration: none;
-  transition: background 0.25s ease, border-color 0.25s ease;
-}
-
-.hero-cta span {
-  color: var(--text-accent);
-  transition: transform 0.25s ease;
-}
-
-.hero-cta:hover {
-  background: rgba(36, 86, 214, 0.22);
-  border-color: var(--color-orange-bright);
-}
-
-.hero-cta:hover span {
-  transform: translateX(3px);
-}
-
-.hero-cta:focus-visible {
-  outline: 2px solid var(--focus-ring);
-  outline-offset: 4px;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .hero-cta span {
-    transition: none;
-  }
 }
 
 /* video, kutulanmış bir "hero" bloğu değil, sabit (fixed) bir arka plan
