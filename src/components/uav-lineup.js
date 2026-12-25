@@ -27,25 +27,10 @@ function specRows(vehicle) {
     .join('');
 }
 
-// Kart görsellerinin gerçek boyutları (yer ayırma, CLS). Alt metin boş:
-// kod adı ve model kartın kendi metninde okunuyor, tekrar edilmiyor.
-const THUMB_SIZES = {
-  '/images/uav/atmaca-card.jpg': [720, 566],
-  '/images/uav/argus-card.jpg': [720, 569],
-  '/images/uav/sahin-card.jpg': [536, 360],
-  '/images/uav/interceptor-card.jpg': [720, 480],
-  '/images/uav/katapult-card.jpg': [720, 405],
-};
-
-function sizeAttrs(src) {
-  const size = THUMB_SIZES[src];
-  return size ? ` width="${size[0]}" height="${size[1]}"` : '';
-}
-
 function lineupCard(vehicle) {
   const src = vehicle.thumb || vehicle.image;
   const media = src
-    ? `<img class="uav-lineup-img" src="${src}"${sizeAttrs(src)} alt="" loading="lazy" decoding="async" />`
+    ? `<img class="uav-lineup-img" src="${src}" width="480" height="360" alt="" loading="lazy" decoding="async" />`
     : `<div class="uav-lineup-img uav-lineup-img--empty" aria-hidden="true"></div>`;
 
   return `
@@ -55,8 +40,7 @@ function lineupCard(vehicle) {
               <div class="uav-lineup-body">
                 <span class="uav-lineup-code">${vehicle.codeName}</span>
                 <span class="uav-lineup-model">${vehicle.model}</span>
-                <dl class="uav-lineup-specs">${specRows(vehicle)}
-                </dl>
+                ${vehicle.specs ? `<dl class="uav-lineup-specs">${specRows(vehicle)}</dl>` : '<span class="swarm-watch">Videoyu izle</span>'}
               </div>
             </a>
           </li>`;

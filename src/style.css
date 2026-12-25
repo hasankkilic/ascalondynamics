@@ -1,3 +1,43 @@
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url(/images/vendor/inter-latin-ext-wght-normal.woff2) format('woff2-variations');
+  unicode-range: U+0, U+20, U+A0, U+100-130, U+132-148, U+14A-151, U+154-1C3, U+1C5-254, U+256-27B, U+27E-284, U+286-290, U+292-2A4, U+2A6-2BA, U+2BC-2C5, U+2C7-2CC, U+2CE-2D7, U+2DD-301, U+303-304, U+308-309, U+323, U+1D00, U+1D0D, U+1D1B, U+1D43, U+1D47-1D49, U+1D4D, U+1D4F-1D50, U+1D52, U+1D56-1D58, U+1D5B, U+1D62-1D65, U+1D9C, U+1DA0, U+1DBB, U+1DBF, U+1E00-1E9B, U+1E9D-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20AF, U+20B1-20B5, U+20B8-20BA, U+20BC-20BF, U+2113, U+2C7C, U+2C7F, U+A7FF;
+}
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url(/images/vendor/inter-latin-wght-normal.woff2) format('woff2-variations');
+  unicode-range: U+0, U+20-7E, U+A0-AC, U+AE-FF, U+131, U+152-153, U+2BB-2BC, U+2C6, U+2DA, U+2DC, U+300-301, U+303-304, U+308-309, U+323, U+2002, U+2009, U+200B, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2032-2033, U+2039-203A, U+2044, U+20AC, U+2122, U+2191, U+2193, U+2212, U+FEFF;
+}
+@font-face {
+  font-family: 'Orbitron';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400 900;
+  src: url(/images/vendor/orbitron-latin-wght-normal.woff2) format('woff2-variations');
+  unicode-range: U+20-5D, U+5F-7E, U+A0-A3, U+A8, U+AF-B0, U+B4, U+B6, U+B8, U+BF-CF, U+D1-D7, U+D9-DD, U+DF-EF, U+F1-F7, U+F9-FD, U+FF, U+131, U+152-153, U+2C6, U+2DA, U+2DC, U+300-301, U+303, U+308, U+2013-2014, U+2018-2019, U+201C-201D, U+2022, U+2026, U+20AC, U+2212;
+}
+@font-face {
+  font-family: 'Space Grotesk';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 300 700;
+  src: url(/images/vendor/space-grotesk-latin-ext-wght-normal.woff2) format('woff2-variations');
+  unicode-range: U+D, U+20, U+A0, U+100-130, U+132-151, U+154-180, U+18F, U+192, U+1A0-1A1, U+1AF-1B0, U+1C4-1DC, U+1E6-1E7, U+1EA-1EB, U+1FA-21B, U+22A-22D, U+230-233, U+237, U+243, U+251, U+259, U+2B9-2BA, U+2BC, U+2BE-2BF, U+2C7-2CC, U+2DD, U+300-301, U+303-304, U+308-309, U+323, U+1E08-1E09, U+1E0C-1E0F, U+1E14-1E17, U+1E1C-1E1D, U+1E20-1E21, U+1E24-1E25, U+1E2A-1E2B, U+1E2E-1E2F, U+1E36-1E3B, U+1E42-1E49, U+1E4C-1E53, U+1E5A-1E69, U+1E6C-1E6F, U+1E78-1E7B, U+1E80-1E85, U+1E8E-1E8F, U+1E92-1E93, U+1E97, U+1E9E, U+1EF2-1EF9, U+2020, U+20A1, U+20A3-20A4, U+20A6-20A7, U+20A9, U+20AB, U+20AD, U+20B1-20B2, U+20B5, U+20B9-20BA, U+20BC-20BD, U+20BF, U+2113;
+}
+@font-face {
+  font-family: 'Space Grotesk';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 300 700;
+  src: url(/images/vendor/space-grotesk-latin-wght-normal.woff2) format('woff2-variations');
+  unicode-range: U+D, U+20-7E, U+A0-FF, U+131, U+152-153, U+2BB-2BC, U+2C6, U+2DA, U+2DC, U+300-301, U+303-304, U+308-309, U+323, U+2009, U+200B, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2032-2033, U+2039-203A, U+2044, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215;
+}
 /* ==========================================================================
    Ascalon Dynamics — Ana Sayfa
    ========================================================================== */
@@ -185,8 +225,7 @@ ul {
   align-items: center;
   justify-content: flex-start;
   height: var(--header-h);
-  /* İçerik konteyneriyle aynı sol ve sağ çizgi (1100px ortada, dar ekranda gutter). */
-  padding: 0 var(--container-pad);
+  padding: 0 clamp(16px, 2.45vw, 52px);
   background: var(--header-bg);
   font-family: var(--font-body);
   color: var(--text-white);
@@ -214,9 +253,9 @@ ul {
   white-space: nowrap;
 }
 
-/* Menü logonun hemen sağında, sola hizalı; sağ grup (EN + buton) en sağa itilir. */
+/* Menü, marka ve sağdaki dil/iletişim grubu arasında ortalanır. */
 .nav-desktop {
-  margin: 0 auto 0 clamp(24px, 3vw, 48px);
+  margin: 0 auto;
   padding: 0;
   align-self: stretch;
 }
@@ -224,7 +263,7 @@ ul {
 .nav-desktop > ul {
   display: flex;
   align-items: stretch;
-  gap: clamp(8px, 1.4vw, 24px);
+  gap: clamp(26px, 4vw, 86px);
   height: 100%;
   list-style: none;
 }
@@ -925,16 +964,16 @@ ul {
 @media (min-width: 761px) and (max-width: 1023px) {
   .header-cta {
     display: inline-flex;
-    order: 1;
-    margin-left: auto;
+    order: 2;
+    margin-left: 4px;
     height: 40px;
     padding: 0 14px;
     font-size: 0.82rem;
   }
 
   .language-switch {
-    order: 2;
-    margin-left: 16px;
+    order: 1;
+    margin-left: auto;
   }
 }
 
@@ -4480,4 +4519,63 @@ select.contact-input option {
   .ai-field-visual img {
     transition: none;
   }
+}
+
+/* Product photography and native media players */
+.mission-card:first-child { background:#151413; }
+.mission-card:first-child .mission-card-media {
+  inset:0 0 auto auto;
+  width:auto;
+  max-width:100%;
+  height:100%;
+  object-fit:contain;
+  object-position:right top;
+  mask-image:linear-gradient(90deg, transparent, black 19%);
+  filter:none;
+}
+.mission-card:first-child .mission-card-overlay {
+  background:linear-gradient(90deg,#151413aa,transparent 58%),linear-gradient(0deg,#070709f5,transparent 73%);
+}
+.hero--bg .contact-cover {height:100%;object-position: center 32%}
+.contact-cover ~ .hero-title {text-align:left;top:48%;max-width:1100px}
+.uav-entry .uav-visual {min-height:0;align-self:center;aspect-ratio:4/3;width:100%}
+.uav-entry .uav-visual-img {padding:0;object-fit:cover}
+.uav-entry:has(video) .uav-visual {aspect-ratio:16/9}
+.uav-visual video.uav-visual-img {object-fit:contain;background:#080b10}
+.uav-visual:has(video) .uav-visual-sweep {display:none}
+.swarm-watch {color:var(--text-accent);margin-top:auto;font-size:.88rem}
+.gcs-expand {display:block;border:0;padding:0;width:100%;background:#05080c;cursor:zoom-in}
+.gcs-expand img {aspect-ratio:16/9;object-fit:contain}
+.gcs-capability-detail:hover .gcs-expand img {transform:none}
+.gcs-viewer {width:min(96vw,1600px);max-width:96vw;max-height:96dvh;margin:auto;padding:0;border:1px solid #47515e;color:white;background:#0d1219}
+.gcs-viewer::backdrop {background:#080b10e8}
+.gcs-viewer>div {display:flex;align-items:center;justify-content:space-between;padding:6px 12px 6px 22px}
+.gcs-viewer button {border:0;font:28px Arial;color:white;background:transparent;width:44px;height:44px;cursor:pointer}
+.gcs-viewer img {width:100%;height:auto;max-height:calc(95dvh - 60px);object-fit:contain;display:block}
+body:has(.gcs-viewer[open]) {overflow:hidden}
+.voice-flow {padding:clamp(54px,7vw,100px) clamp(20px,5vw,56px);background:var(--bg-secondary);color:var(--text-primary);font-family:var(--font-body)}
+.voice-inner {max-width:1100px;margin:auto}
+.voice-path {margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:56px;list-style:none}
+.voice-path li {position:relative;padding:26px 0;border-top:2px solid var(--color-orange)}
+.voice-path li:not(:last-child)::after {content:'→';position:absolute;right:-43px;top:37%;font:28px Arial;color:var(--text-accent)}
+.voice-path span {font:600 .83rem var(--font-body);color:var(--text-accent);letter-spacing:.07em;text-transform:uppercase}
+.voice-path strong {display:block;font:650 clamp(18px,1.55vw,24px) var(--font-body);margin:18px 0 12px}
+.voice-path p,.voice-return p,.research-project p {font:400 1rem/1.65 var(--font-body);color:var(--text-secondary);margin:0}
+.voice-return {display:flex;align-items:center;gap:18px;border-block:1px solid var(--border-default);padding:16px 0}
+.voice-return span {color:var(--text-accent);font:32px Arial}
+.research-project {display:grid;align-items:center;grid-template-columns:1fr 1.65fr;gap:6%;padding:clamp(32px,4vw,60px) 0;border-top:1px solid var(--border-default)}
+.research-project:first-of-type {margin-top:42px}
+.research-project h3 {font:700 clamp(28px,3vw,48px) var(--font-display);margin:0 0 16px;color:var(--text-primary)}
+.research-project video {width:100%;height:auto;aspect-ratio:16/9;background:#080b10;display:block}
+@media(max-width:760px){
+  .uav-entry .uav-visual {flex:none}
+  .voice-path,.research-project {grid-template-columns:1fr;gap:24px}
+  .voice-path li:not(:last-child)::after {content:'↓';right:0;top:auto;bottom:-12px}
+  .contact-cover ~ .hero-title {top:77%;text-align:center}
+  .hero--bg .contact-cover {object-position:75% center}
+}
+
+.mission-card .mission-card-kicker,.mission-card .mission-card-cta,.mission-card .hud-status{color:#d3dfff;opacity:1;text-shadow:0 1px 5px #000}
+@media (max-width:760px) {
+  .mission-card:first-child .mission-card-media {mask-image:linear-gradient(90deg,transparent,black 14%)}
 }

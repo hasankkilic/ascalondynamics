@@ -14,11 +14,8 @@
 <meta property="og:title" content="UMAY | Ascalon Dynamics" />
 <meta property="og:description" content="UMAY; kask üstü artırılmış gerçeklik, termal/optik veri, İHA beslemesi ve sensör füzyonu ile operatör kararını hızlandırmayı hedefleyen konsept sistem." />
 <meta property="og:url" content="https://ascalondynamics.com/umay.html" />
-<meta property="og:image" content="https://ascalondynamics.com/images/umay/umay-scenario-urban.jpg" />
+<meta property="og:image" content="https://ascalondynamics.com/images/umay/umay-live-1-hero-poster.jpg" />
 <meta name="twitter:card" content="summary_large_image" />
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;800;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="/src/style.css" />
 <style>
   html,body{margin:0;padding:0;background:#080a0d;
@@ -385,12 +382,12 @@
           <video
             class="umay-live-video"
             data-live-video
-            src="/images/umay/umay-live-1-web.mp4"
-            autoplay
+            src="/images/umay/record-1.mp4"
+            poster="/images/umay/record-1.jpg"
             muted
             loop
             playsinline
-            preload="metadata"
+            preload="none"
           ></video>
           <div class="umay-live-scan" aria-hidden="true"></div>
           <button class="umay-live-expand" type="button" data-live-expand aria-label="Kaydı tam ekran aç">
@@ -414,12 +411,12 @@
           <video
             class="umay-live-video"
             data-live-video
-            src="/images/umay/umay-live-2-web.mp4"
-            autoplay
+            src="/images/umay/record-2.mp4"
+            poster="/images/umay/record-2.jpg"
             muted
             loop
             playsinline
-            preload="metadata"
+            preload="none"
           ></video>
           <div class="umay-live-scan" aria-hidden="true"></div>
           <button class="umay-live-expand" type="button" data-live-expand aria-label="Kaydı tam ekran aç">
@@ -449,49 +446,19 @@
   </div>
 </section>
 
-<section class="umay-story reveal" aria-labelledby="umay-story-1-title">
-  <video
-    class="umay-story-video umay-story-video--crop-bottom"
-    src="/images/umay/umay-hero-bg-fast.mp4"
-    autoplay
-    muted
-    loop
-    playsinline
-    preload="metadata"
-  ></video>
-  <div class="umay-story-overlay" aria-hidden="true"></div>
-  <div class="umay-story-content">
-    <div class="eyebrow-tag">
-      <span class="eyebrow-tag-dot" aria-hidden="true"></span>
-      VİZYON
-    </div>
-    <h2 class="umay-story-title" id="umay-story-1-title">TEK GÖRÜŞ ALANI</h2>
-    <p class="umay-story-text">UMAY; termal, optik ve İHA beslemelerini kask üstü AR görünümünde birleştirerek operatörün sahayı daha hızlı anlamasına yardımcı olur. Amaç, kritik karar anlarında dağınık veriyi tek ve okunabilir harekât resmine indirmektir.</p>
+<section class="voice-flow" id="umay-sistem" aria-labelledby="voice-title">
+  <div class="voice-inner">
+    <div class="eyebrow-tag"><span class="eyebrow-tag-dot" aria-hidden="true"></span>UMAY</div>
+    <h2 class="swarm-title" id="voice-title">Sesle kontrol ve yapay zekâ</h2>
+    <p class="swarm-lead">UMAY ile operatörün yapay zekâyla konuşabilmesini ve sisteme bağlı tüm insansız araçları sesle yönetebilmesini hedefliyoruz.</p>
+    <ol class="voice-path">
+      <li><span>01 / Girdi</span><strong>Kamera ve ses</strong><p>Kameralardan görüntü, mikrofondan operatörün sorusu veya komutu gelir.</p></li>
+      <li><span>02 / UMAY</span><strong>Yapay zekâyla diyalog</strong><p>Operatör soru sorar, yanıtı dinler ve sesli komut verir.</p></li>
+      <li><span>03 / Bağlı sistemler</span><strong>Sesle kontrol</strong><p>UMAY, komutu seçilen insansız sisteme iletir.</p></li>
+    </ol>
+    <div class="voice-return"><span aria-hidden="true">↩</span><p>Araçtan gelen durum bilgisi operatöre sesli yanıt ve vizör görüntüsü olarak döner.</p></div>
   </div>
 </section>
-
-<section class="umay-story umay-story--reverse reveal" aria-labelledby="umay-story-2-title">
-  <video
-    class="umay-story-video"
-    src="/images/umay/umay-control-fast.mp4"
-    autoplay
-    muted
-    loop
-    playsinline
-    preload="metadata"
-  ></video>
-  <div class="umay-story-overlay" aria-hidden="true"></div>
-  <div class="umay-story-content">
-    <div class="eyebrow-tag">
-      <span class="eyebrow-tag-dot" aria-hidden="true"></span>
-      KUMANDA KATMANI
-    </div>
-    <h2 class="umay-story-title" id="umay-story-2-title">OPERATÖR VE UAV, TEK SİSTEM</h2>
-    <p class="umay-story-text">UMAY, devriye gezen İHA ile kasktaki operatörü aynı veri akışında buluşturur. İHA beslemesi, operatörün önceliklendirebileceği uyarı ve işaretlemelere dönüşür.</p>
-  </div>
-</section>
-
-<div id="umay-specs-root"></div>
 
 <div class="umay-stage" id="umayStage">
 <canvas id="gl"></canvas>
@@ -653,9 +620,25 @@
 <div id="footer-root"></div>
 
 <script type="module" src="/src/pages/umay.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
-(function(){
+function startPreview() {
+  const library = document.createElement('script');
+  library.src = '/images/vendor/three-r128.min.js';
+  library.onload = initPreview;
+  document.head.appendChild(library);
+}
+const previewStage = document.getElementById('umayStage');
+if ('IntersectionObserver' in window) {
+  const observer = new IntersectionObserver(entries => {
+    if (!entries.some(entry => entry.isIntersecting)) return;
+    observer.disconnect();
+    startPreview();
+  }, {rootMargin:'500px 0px'});
+  observer.observe(previewStage);
+} else {
+  startPreview();
+}
+function initPreview(){
 'use strict';
 const T = THREE;
 
@@ -1820,7 +1803,7 @@ camera.position.set(player.pos.x,1.7,player.pos.z);
 camera.rotation.set(0,0,0);
 drawCompass(); drawMini();
 loop();
-})();
+}
 </script>
 </body>
 </html>

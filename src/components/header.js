@@ -9,9 +9,9 @@ const PRODUCT_LINKS = [
     href: '/insansiz-araclar.html',
     label: 'Çevre Birimleri',
     line: 'İHA · DİKEY KALKIŞ · KÜÇÜK İHA',
-    image: '/images/uav/atmaca-card.jpg',
-    width: 720,
-    height: 566,
+    image: '/images/uav/atmaca-thumb.webp',
+    width: 480,
+    height: 360,
   },
   {
     href: '/umay.html',
@@ -58,7 +58,7 @@ function productCard(item, here) {
   return `
               <li>
                 <a class="nav-panel-card" href="${item.href}"${current}>
-                  <span class="nav-panel-media"><img src="${item.image}" width="${item.width}" height="${item.height}" alt="" loading="lazy" decoding="async" /></span>
+                  <span class="nav-panel-media"><img src="${item.image}" width="${item.width}" height="${item.height}" alt="" loading="lazy" decoding="async" fetchpriority="low" /></span>
                   <span class="nav-panel-title">${item.label}</span>
                   <span class="nav-panel-line">${item.line}</span>
                 </a>

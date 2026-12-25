@@ -10,7 +10,7 @@
 const cards = [
   {
     href: '/umay.html',
-    media: { video: '/images/umay/umay-cinematic.mp4', poster: '/images/umay/umay-scenario-urban-web.jpg', width: 1600, height: 894 },
+    media: { image: '/images/umay/portrait.webp', width: 416, height: 450 },
     status: 'GİYİLEBİLİR SİSTEM',
     kicker: 'AR-HUD · SENSÖR FÜZYONU',
     title: 'UMAY',
@@ -38,10 +38,10 @@ const cards = [
   {
     href: '/ar-ge.html',
     media: { video: '/images/swarm/swarm-protection.mp4', poster: '/images/swarm/swarm-protection-poster.jpg', width: 848, height: 478 },
-    status: 'AR-GE',
-    kicker: 'SÜRÜ İHA · AĞLA YAKALAMA · KRİTİK ALTYAPI',
+    status: null,
+    kicker: 'MARIS · ARGUS · TALOS',
     title: 'KORUMA PROJELERİ',
-    text: "Enerji tesisleri, gemiler ve havalimanları için çoklu İHA ile koruma ve izinsiz İHA'lara karşı yakalama projeleri.",
+    text: "Havalimanları, petrol sahaları, veri merkezleri ve sondaj gemileri için geliştirdiğimiz projeler.",
     cta: 'Projeleri İncele',
   },
 ];
@@ -49,7 +49,7 @@ const cards = [
 function mediaHtml(media) {
   if (media.video) {
     // Dekoratif: kartın anlamı başlık ve metinde; ekran okuyucu videoyu atlar.
-    return `<video class="mission-card-media" src="${media.video}" poster="${media.poster}" width="${media.width}" height="${media.height}" aria-hidden="true" muted loop playsinline preload="metadata"></video>`;
+    return `<video class="mission-card-media" src="${media.video}" poster="${media.poster}" width="${media.width}" height="${media.height}" aria-hidden="true" muted loop playsinline preload="none"></video>`;
   }
   return `<img class="mission-card-media" src="${media.image}" width="${media.width}" height="${media.height}" alt="" loading="lazy" decoding="async" />`;
 }
@@ -65,7 +65,7 @@ function missionCard(card) {
             <span class="hud-corner hud-corner--br" aria-hidden="true"></span>
             <div class="mission-card-body">
               <div class="mission-card-head">
-                <span class="hud-status"><span class="hud-status-dot" aria-hidden="true"></span>${card.status}</span>
+                ${card.status ? `<span class="hud-status"><span class="hud-status-dot" aria-hidden="true"></span>${card.status}</span>` : ''}
               </div>
               <span class="mission-card-kicker">${card.kicker}</span>
               <h3 class="mission-card-title">${card.title}</h3>
@@ -123,7 +123,7 @@ function initMissionCards(container) {
         }
       });
     },
-    { threshold: 0.2 }
+    { rootMargin: '220px 0px' }
   );
 
   videos.forEach((video) => observer.observe(video));

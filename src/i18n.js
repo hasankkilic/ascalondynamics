@@ -1,4 +1,29 @@
 const english = {
+  'Havalimanları, petrol sahaları, veri merkezleri ve sondaj gemileri için geliştirdiğimiz projeler.': 'Our projects for airports, oil fields, data centers and offshore drilling vessels.',
+  "SÜRÜ DRONE": "DRONE SWARM",
+  "Çoklu İHA sistemi": "Multi-UAV system",
+  "Birden fazla insansız hava aracının birlikte hareket etmesi ve geniş alanların ortak bir görünüm üzerinden izlenmesi.": "Multiple UAVs move together and provide a shared view of a wide area.",
+  "Ortak görünüm": "Shared view",
+  "Çoklu araç koordinasyonu": "Multi-vehicle coordination",
+  "Videoyu izle": "Watch video",
+  "Ekranı aç": "Open screen",
+  "Ekranı büyüt": "Enlarge screen",
+  "Kapat": "Close",
+  "Sesle kontrol ve yapay zekâ": "Voice control and AI",
+  "UMAY ile operatörün yapay zekâyla konuşabilmesini ve sisteme bağlı tüm insansız araçları sesle yönetebilmesini hedefliyoruz.": "UMAY is designed to let operators talk to AI and control all connected unmanned vehicles by voice.",
+  "01 / Girdi": "01 / Input",
+  "Kamera ve ses": "Camera and audio",
+  "Kameralardan görüntü, mikrofondan operatörün sorusu veya komutu gelir.": "Cameras provide video while the microphone captures a question or command.",
+  "Yapay zekâyla diyalog": "Conversation with AI",
+  "Operatör soru sorar, yanıtı dinler ve sesli komut verir.": "The operator asks a question, listens to the answer and gives a voice command.",
+  "03 / Bağlı sistemler": "03 / Connected systems",
+  "Sesle kontrol": "Voice control",
+  "UMAY, komutu seçilen insansız sisteme iletir.": "UMAY relays the command to the selected unmanned system.",
+  "Araçtan gelen durum bilgisi operatöre sesli yanıt ve vizör görüntüsü olarak döner.": "The operator receives vehicle status by voice and on the visor.",
+  "ÇALIŞTIĞIMIZ PROJELER": "OUR CURRENT PROJECTS",
+  "Körfez’deki havalimanlarına yönelik İHA saldırılarını önlemeye yardımcı olmak için Maris’i geliştiriyoruz.": "We are developing Maris to help prevent drone attacks on airports in the Gulf.",
+  "Petrol sahalarını ve veri merkezlerini korumak için birden fazla İHA’nın birlikte çalışmasını sağlayan sürü algoritmaları geliştiriyoruz.": "We develop swarm algorithms that coordinate multiple UAVs to protect oil fields and data centers.",
+  "Açık denizdeki petrol sondaj gemilerini korumak için gemi çevresini birlikte izleyen İHA sürüleri üzerinde çalışıyoruz.": "We are working on UAV swarms that monitor the waters around offshore drilling vessels to protect them.",
   'İçeriğe geç': 'Skip to content',
   'Videoyu duraklat': 'Pause video',
   'Ana Sayfa': 'Home',
@@ -628,6 +653,8 @@ export function translate(value) {
 }
 
 function translateDynamic(value) {
+  const vehicleCode = value.match(/^(\d+) \/ Kod Adı$/);
+  if (vehicleCode) return vehicleCode[1] + ' / Code name';
   let match = value.match(/^Tüm (\d+) tehdit etkisiz hale getirildi\. UMAY bağlantısı güvenli şekilde sonlandırılıyor\.$/);
   if (match) return `All ${match[1]} threats have been neutralized. The UMAY link is shutting down securely.`;
 
@@ -701,7 +728,7 @@ export function initI18n() {
     switcher.href = languagePath();
     switcher.textContent = isEnglish() ? 'TR' : 'EN';
     switcher.setAttribute('aria-label', isEnglish() ? 'Türkçe sürüme geç' : 'Switch to English');
-    header.insertBefore(switcher, header.querySelector('.hamburger'));
+    header.insertBefore(switcher, header.querySelector('.header-cta'));
   }
 
   const mobileList = document.querySelector('.mobile-menu ul');

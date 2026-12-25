@@ -48,7 +48,7 @@ export const englishMeta = {
   'ar-ge.html': {
     title: 'R&D Projects | Ascalon Dynamics',
     description:
-      'Ascalon Dynamics R&D projects: swarm UAV, autonomous guidance, and net-capture work to protect critical assets such as energy facilities, ships, and airports against unauthorized drones.',
+      'Maris, Argus and Talos research projects for airports, oil fields, data centers and offshore drilling vessels.',
   },
   'gcs.html': {
     title: 'GCS | Ascalon Dynamics',

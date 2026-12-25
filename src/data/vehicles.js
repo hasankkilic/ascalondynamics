@@ -7,7 +7,7 @@
 // `status: null` iken arayüzde herhangi bir etiket gösterilmez.
 export const vehicles = [
   // Teknik özellikler ürün föylerinden alınmıştır (Kasım 2026):
-  // ATMACA ← 05B VTOL 3800, ARGUS ← 05F, ŞAHİN ← 05I Elden Atmalı Sabit Kanat.
+  // ATMACA ← 05B VTOL 3800, ARGUS ← 05F.
   // Fiyatlar bilinçli olarak sitede yok.
   {
     id: 'atmaca',
@@ -26,8 +26,8 @@ export const vehicles = [
       { label: 'İtki', value: 'Elektrikli, 4 rotor + itici pervane' },
       { label: 'Otopilot', value: 'Otonom görev, otomatik kalkış/iniş, RTL' },
     ],
-    image: '/images/uav/atmaca.png',
-    thumb: '/images/uav/atmaca-card.jpg',
+    image: '/images/uav/atmaca-field.webp',
+    thumb: '/images/uav/atmaca-thumb.webp',
     status: null,
   },
   {
@@ -45,33 +45,10 @@ export const vehicles = [
       { label: 'Kalkış', value: 'Dikey, pist gerektirmez' },
       { label: 'Yer Kontrol', value: 'Ascalon GCS' },
     ],
-    image: '/images/uav/argus.png',
-    thumb: '/images/uav/argus-card.jpg',
+    image: '/images/uav/argus-field.webp',
+    thumb: '/images/uav/argus-thumb.webp',
     status: null,
   },
-  {
-    id: 'sahin',
-    codeName: 'ŞAHİN',
-    model: 'Elden Atmalı Sabit Kanat',
-    mission:
-      'Tek operatörün elle fırlatarak dakikalar içinde göreve başlatabildiği hafif, taşınabilir sabit kanat İHA. Yakın bölgenin havadan izlenmesi ve canlı görüntü aktarımı için.',
-    features: ['Elden Atma', 'Hızlı Konuşlanma', 'Değiştirilebilir Görev Yükü'],
-    specs: [
-      { label: 'Azami Kalkış Ağırlığı', value: '5 kg' },
-      { label: 'Faydalı Yük', value: '2 kg' },
-      { label: 'Kanat Açıklığı', value: '1,8 m' },
-      { label: 'Havada Kalış', value: '40 dk' },
-      { label: 'Seyir Hızı', value: '58 km/sa' },
-      { label: 'Azami Hız', value: '108 km/sa' },
-    ],
-    image: '/images/uav/şahin.png',
-    thumb: '/images/uav/sahin-card.jpg',
-    status: null,
-  },
-  // Aşağıdaki iki ürünün kod adları henüz belirlenmedi; geçici olarak ürün
-  // tipiyle anılıyor. Fiyatlar bilinçli olarak sitede yok.
-  // `image: null` olursa arayüz "Görsel hazırlanıyor" alanı gösterir.
-  // `thumb`: ana sayfadaki İHA şeridi için hafif (≤720px) kart görseli.
   {
     id: 'interceptor',
     codeName: 'INTERCEPTOR',
@@ -86,8 +63,8 @@ export const vehicles = [
       { label: 'Hedef Takip', value: 'Pilot kontrollü' },
       { label: 'Yer Kontrol', value: 'Ascalon GCS' },
     ],
-    image: '/images/uav/interceptor-web.jpg',
-    thumb: '/images/uav/interceptor-card.jpg',
+    image: '/images/uav/interceptor-field.webp',
+    thumb: '/images/uav/interceptor-thumb.webp',
     status: null,
   },
   {
@@ -104,8 +81,17 @@ export const vehicles = [
       { label: 'Seyir Hızı', value: '160 km/sa' },
       { label: 'Menzil', value: '100 km' },
     ],
-    image: '/images/uav/katapult-web.jpg',
-    thumb: '/images/uav/katapult-card.jpg',
+    image: '/images/uav/katapult-field.webp',
+    thumb: '/images/uav/katapult-thumb.webp',
     status: null,
+  },
+  {
+    id: 'suru-drone',
+    codeName: 'SÜRÜ DRONE',
+    model: 'Çoklu İHA sistemi',
+    mission: 'Birden fazla insansız hava aracının birlikte hareket etmesi ve geniş alanların ortak bir görünüm üzerinden izlenmesi.',
+    features: ['Ortak görünüm', 'Çoklu araç koordinasyonu'],
+    video: '/images/swarm/contact-swarm.mp4',
+    thumb: '/images/swarm/contact-swarm-poster.jpg',
   },
 ];

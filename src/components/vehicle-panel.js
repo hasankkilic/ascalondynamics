@@ -28,9 +28,9 @@ export function renderVehiclePanel(container) {
                 <span class="hud-corner hud-corner--bl" aria-hidden="true"></span>
                 <span class="hud-corner hud-corner--br" aria-hidden="true"></span>
                 ${
-                  v.image
-                    ? `<img class="uav-visual-img" src="${v.image}" alt="${v.codeName} (${v.model})" loading="lazy" />`
-                    : `<div class="uav-visual-placeholder"><span>${v.codeName}</span>Görsel hazırlanıyor</div>`
+                  v.video
+                    ? `<video controls playsinline preload="metadata" class="uav-visual-img" src="${v.video}" poster="${v.thumb}" aria-label="${v.codeName}"></video>`
+                    : `<img class="uav-visual-img" src="${v.image}" alt="${v.codeName} (${v.model})" width="1120" height="840" loading="${i ? 'lazy' : 'eager'}" decoding="async" />`
                 }
                 <span class="uav-visual-sweep" data-uav-sweep aria-hidden="true"></span>
               </div>
@@ -112,6 +112,7 @@ function initVehiclePanel(container) {
 
   // her görsel için imleç eğimi
   container.querySelectorAll('[data-uav-visual]').forEach((visual) => {
+    if (visual.querySelector('video')) return;
     visual.addEventListener('pointermove', (event) => {
       if (event.pointerType === 'touch') return;
       const rect = visual.getBoundingClientRect();

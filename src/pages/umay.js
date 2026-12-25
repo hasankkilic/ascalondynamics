@@ -1,12 +1,10 @@
 import { renderHeader } from '../components/header.js';
 import { renderFooter } from '../components/footer.js';
-import { renderUmaySpecs } from '../components/umay-specs.js';
 import { initScrollReveal } from '../utils/reveal.js';
 import { initI18n } from '../i18n.js';
 
 renderHeader(document.getElementById('header-root'));
 renderFooter(document.getElementById('footer-root'));
-renderUmaySpecs(document.getElementById('umay-specs-root'));
 initI18n();
 initScrollReveal(document);
 
@@ -23,6 +21,7 @@ liveCards.forEach((card) => {
   const expandBtn = card.querySelector('[data-live-expand]');
   if (!frame || !video) return;
 
+  video.controls = reduceMotion;
   if (!reduceMotion) {
     frame.addEventListener('pointermove', (event) => {
       if (event.pointerType === 'touch') return;
@@ -42,7 +41,7 @@ liveCards.forEach((card) => {
   function syncFullscreenState() {
     const isFullscreen = document.fullscreenElement === card || document.webkitFullscreenElement === card;
     video.muted = !isFullscreen;
-    video.controls = isFullscreen;
+    video.controls = isFullscreen || reduceMotion;
   }
 
   function toggleFullscreen() {
@@ -59,7 +58,7 @@ liveCards.forEach((card) => {
     event.stopPropagation();
     toggleFullscreen();
   });
-  frame.addEventListener('click', toggleFullscreen);
+  frame.addEventListener('click', (event) => { if (!video.controls || event.target !== video) toggleFullscreen(); });
 
   document.addEventListener('fullscreenchange', syncFullscreenState);
   document.addEventListener('webkitfullscreenchange', syncFullscreenState);
@@ -77,7 +76,7 @@ if (!reduceMotion && 'IntersectionObserver' in window) {
         }
       });
     },
-    { threshold: 0.2 }
+    { rootMargin: '160px 0px' }
   );
   liveCards.forEach((card) => {
     const video = card.querySelector('[data-live-video]');

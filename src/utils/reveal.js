@@ -23,7 +23,7 @@ export function initScrollReveal(root = document) {
         }
       });
     },
-    { threshold: 0.15, rootMargin: '0px 0px -40px 0px' }
+    { threshold: 0, rootMargin: '160px 0px' }
   );
 
   targets.forEach((el) => observer.observe(el));
