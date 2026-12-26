@@ -1,7 +1,7 @@
 import { vehicles } from '../data/vehicles.js';
 
 /**
- * Ana sayfa İHA şeridi — filonun tamamı, her araç için iki föy değeriyle.
+ * Ana sayfa İHA şeridi — seçili platformlar, her araç için iki föy değeriyle.
  * Değerler src/data/vehicles.js'ten okunur; burada hiçbir sayı elle
  * yazılmaz. Föy güncellenince şerit de güncellenir.
  *
@@ -49,6 +49,7 @@ function lineupCard(vehicle) {
 export function renderUavLineup(container) {
   if (!container) return;
 
+  const lineup = vehicles.filter(vehicle => vehicle.id !== 'suru-drone');
   container.innerHTML = `
     <section class="uav-lineup reveal" id="uav-lineup" aria-labelledby="uav-lineup-title">
       <div class="uav-lineup-inner">
@@ -59,9 +60,9 @@ export function renderUavLineup(container) {
         <h2 class="uav-lineup-title" id="uav-lineup-title">İNSANSIZ HAVA SİSTEMLERİ</h2>
         <p class="uav-lineup-lead">Keşif, gözetleme ve saha desteği için modüler platformlar. Her yapılandırma, görev tipine ve mevcut komuta kontrol ekosistemine uyum odağıyla ele alınır.</p>
 
-        <ul class="uav-lineup-list">${vehicles.map(lineupCard).join('')}
+        <ul class="uav-lineup-list">${lineup.map(lineupCard).join('')}
         </ul>
-        <p class="uav-lineup-count" aria-hidden="true"><span data-uav-count>1</span> / ${vehicles.length}</p>
+        <p class="uav-lineup-count" aria-hidden="true"><span data-uav-count>1</span> / ${lineup.length}</p>
       </div>
     </section>
   `;
