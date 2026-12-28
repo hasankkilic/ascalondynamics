@@ -4516,19 +4516,6 @@ body:has(.gcs-viewer[open]) {overflow:hidden}
   .mission-card:first-child .mission-card-media {mask-image:linear-gradient(90deg,transparent,black 14%)}
 }
 
-.founder-links {
-  display: grid;
-  justify-items: start;
-  gap: 0.65rem;
-}
-
-.contact-book {
-  display: inline-block;
-  margin-top: 1.5rem;
-  text-align: center;
-  text-decoration: none;
-}
-
 .team {
   width: min(1100px, 90%);
   margin: auto;

@@ -8,8 +8,6 @@ const english = {
   'Elektrik ve Elektronik Mühendisi': 'Electrical & Electronics Engineer',
   'Yapay Zekâ Mühendisi': 'AI Engineer',
   'Sosyal Medya Yöneticisi ve Tasarımcı': 'Social Media Manager & Designer',
-  'Kurucular · LinkedIn': 'Founders · LinkedIn',
-  'İzzet Ahmet ile görüşme planla': 'Book a meeting with İzzet Ahmet',
   'Havalimanları, petrol sahaları, veri merkezleri ve sondaj gemileri için geliştirdiğimiz projeler.': 'Our projects for airports, oil fields, data centers and offshore drilling vessels.',
   "SÜRÜ DRONE": "DRONE SWARM",
   "Çoklu İHA sistemi": "Multi-UAV system",
