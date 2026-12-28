@@ -4515,3 +4515,58 @@ body:has(.gcs-viewer[open]) {overflow:hidden}
 @media (max-width:760px) {
   .mission-card:first-child .mission-card-media {mask-image:linear-gradient(90deg,transparent,black 14%)}
 }
+
+.founder-links {
+  display: grid;
+  justify-items: start;
+  gap: 0.65rem;
+}
+
+.contact-book {
+  display: inline-block;
+  margin-top: 1.5rem;
+  text-align: center;
+  text-decoration: none;
+}
+
+.team {
+  width: min(1100px, 90%);
+  margin: auto;
+  padding-block: clamp(48px, 7vw, 104px);
+  scroll-margin-top: 76px;
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 4vw;
+}
+
+.team .uav-lineup-title { text-align: left; }
+.team-book {
+  display: inline-flex;
+  gap: 20px;
+  padding: 14px 20px;
+  background: var(--color-orange);
+  color: white;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.team-book:hover { background: var(--color-orange-dark); }
+.team-list { list-style: none; padding: 0; margin: 0; }
+.team-list li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+  padding: 19px 0;
+  border-top: 1px solid var(--border-default);
+}
+
+.team-list li:last-child { border-bottom: 1px solid var(--border-default); }
+.team-list h3 { font-size: clamp(18px, 1.6vw, 23px); font-weight: 600; margin: 0; }
+.team-list p { margin: 5px 0 0; color: var(--text-secondary); line-height: 1.45; }
+.team-list a { color: var(--text-accent); white-space: nowrap; padding-block: 12px; font-size: 14px; text-underline-offset: 4px; }
+
+@media (max-width: 760px) {
+  .team { grid-template-columns: 1fr; gap: 28px; }
+  .team-list p { font-size: 14px; }
+}

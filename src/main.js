@@ -1,3 +1,4 @@
+import { renderTeam } from './components/team.js';
 import { renderHeader } from './components/header.js';
 import { renderFooter } from './components/footer.js';
 import { renderIntro } from './components/intro.js';
@@ -12,6 +13,7 @@ renderFooter(document.getElementById('footer-root'));
 renderIntro(document.getElementById('intro-root'));
 renderSolutions(document.getElementById('solutions-root'));
 renderUavLineup(document.getElementById('uav-lineup-root'));
+renderTeam(document.getElementById('team'));
 renderFinalCta(document.getElementById('final-cta-root'));
 
 initI18n();

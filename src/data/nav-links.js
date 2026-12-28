@@ -7,5 +7,6 @@ export const navLinks = [
   { label: 'UMAY', href: '/umay.html' },
   { label: 'Kontrol Arayüzü', href: '/gcs.html' },
   { label: 'Ar-Ge', href: '/ar-ge.html' },
+  { label: 'Ekibimiz', href: '/#team' },
   { label: 'İletişim', href: '/iletisim.html' },
 ];

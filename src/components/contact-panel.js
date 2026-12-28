@@ -1,3 +1,4 @@
+import { team, bookingUrl } from '../data/team.js';
 import { CONTACT_EMAIL, CONTACT_ADDRESS_LINES } from '../data/contact.js';
 
 /**
@@ -28,6 +29,15 @@ export function renderContactPanel(container) {
               <a class="contact-link" href="mailto:${CONTACT_EMAIL}">${CONTACT_EMAIL}</a>
             </span>
           </div>
+          <div class="uav-detail-row">
+            <span class="uav-detail-label">Kurucular · LinkedIn</span>
+            <div class="uav-detail-value founder-links">
+              ${team.filter(person => person.linkedin).map(({ name, linkedin }) =>
+                `<a class="contact-link" href="${linkedin}" target="_blank" rel="noopener noreferrer">${name}</a>`
+              ).join('')}
+            </div>
+          </div>
+          <a class="contact-submit contact-book" href="${bookingUrl}" target="_blank" rel="noopener noreferrer">İzzet Ahmet ile görüşme planla</a>
         </div>
 
         <form class="contact-form" id="contact-form" novalidate>
