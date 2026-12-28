@@ -32,7 +32,7 @@ export function renderContactPanel(container) {
           <div class="uav-detail-row">
             <span class="uav-detail-label">Kurucular · LinkedIn</span>
             <div class="uav-detail-value founder-links">
-              ${team.filter(person => person.linkedin).map(({ name, linkedin }) =>
+              ${team.filter(person => person.founder && person.linkedin).map(({ name, linkedin }) =>
                 `<a class="contact-link" href="${linkedin}" target="_blank" rel="noopener noreferrer">${name}</a>`
               ).join('')}
             </div>
