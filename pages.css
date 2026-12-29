@@ -64,9 +64,9 @@ body.still .signal path{animation:none}
 @supports (width:1cqh){.camera-frame{width:max(100cqw,177.77778cqh);height:auto}}
 .camera-frame img{display:block;width:100%;height:100%}
 /* Registered to the same 16:9 still. Only the thermal demo has illustrative silhouettes. */
-.heat-person{position:absolute;display:block;aspect-ratio:3/4;background:url('/uhd/thermal-overlay.webp') no-repeat 0 50%/200% 100%;transform:translateX(-50%);pointer-events:none}
-.heat-left{left:43.55%;top:23.9%;height:16.4%}
-.heat-right{left:58.55%;top:27.9%;height:14.1%;background-position:100% 50%}
+.heat-person{position:absolute;display:block;aspect-ratio:3/4;background:url('/uhd/thermal-overlay.webp') no-repeat 0 50%/200% 100%;transform:translateX(-50%);filter:blur(clamp(0.9px,0.38cqh,2px));opacity:.93;mask-image:linear-gradient(to bottom,#000 45%,#000a 66%,#0005 90%,transparent);pointer-events:none}
+.heat-left{left:43.55%;top:23.9%;height:16.4%;transform:translateX(-50%) scaleX(-1)}
+.heat-right{left:58.55%;top:26.6%;height:15.4%}
 .compare figure:nth-child(2) img{filter:grayscale(1) brightness(1.65) sepia(1) hue-rotate(60deg) saturate(4)}
 .compare figure:nth-child(3) img{filter:url(#heat-map)}
 .compare figcaption{position:absolute;inset:auto 0 0;padding:42px 3px 13px;background:linear-gradient(transparent,#000d);text-align:center;font-size:clamp(11px,1vw,15px);font-weight:600}
