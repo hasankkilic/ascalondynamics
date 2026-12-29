@@ -83,8 +83,15 @@ function featurePanel(idx){
  return '<small>'+pick('Design goals','Tasarım hedefleri','أهداف التصميم')+'</small><ul>'+ids.map(i=>'<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+icons[i]+'"/></svg>'+objectives[i]+'</li>').join('')+'</ul>'+schematic(idx===4)
 }
 function cameraPanel(){
- const labels=[pick('Original','Orijinal','الأصل'),pick('Night filter','Gece filtresi','مرشح ليلي'),pick('Thermal filter','Termal filtre','مرشح حراري')]
- return `<svg aria-hidden="true" class="color-map" width="0" height="0"><defs><filter id="heat-map" color-interpolation-filters="sRGB"><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncR type="table" tableValues="0 .08 .23 .56 .94 1 1 1 1"/><feFuncG type="table" tableValues="0 .02 .04 .05 .18 .42 .74 .98 1"/><feFuncB type="table" tableValues=".05 .24 .49 .52 .27 .06 .1 .56 1"/></feComponentTransfer></filter></defs></svg><div class="compare">`+labels.map((s,i)=>'<figure><img alt="" src="/uhd/field-26.webp"><figcaption>'+s+'</figcaption></figure>').join('')+'</div><small>'+pick('UMAY 02 · 00:26 · Filters illustrate the effect, not sensor data','UMAY 02 · 00:26 · Filtreler temsilidir, sensör verisi değildir','UMAY 02 · 00:26 · المرشحات توضيحية وليست بيانات مستشعرات')+'</small>'
+ const labels=[pick('Original','Orijinal','الأصل'),pick('Night filter','Gece filtresi','مرشح ليلي'),pick('Thermal demo','Termal örnek','محاكاة حرارية')]
+ return `<svg aria-hidden="true" class="color-map" width="0" height="0"><defs><filter id="heat-map" color-interpolation-filters="sRGB"><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncR type="table" tableValues="0 .08 .23 .56 .94 1 1 1 1"/><feFuncG type="table" tableValues="0 .02 .04 .05 .18 .42 .74 .98 1"/><feFuncB type="table" tableValues=".05 .24 .49 .52 .27 .06 .1 .56 1"/></feComponentTransfer></filter></defs></svg><div class="compare">`+labels.map((label,i)=>`
+   <figure>
+    <div class="camera-frame">
+     <img alt="" src="/uhd/field-26.webp">
+     ${i===2?'<span class="heat-person heat-left" aria-hidden="true"></span><span class="heat-person heat-right" aria-hidden="true"></span>':''}
+    </div>
+    <figcaption>${label}</figcaption>
+   </figure>`).join('')+'</div><small>'+pick('UMAY 02 · 00:26 · Simulated filters and human silhouettes. No live detection.','UMAY 02 · 00:26 · Filtreler ve insan silüetleri temsilidir. Gerçek tespit değildir.','UMAY 02 · 00:26 · المرشحات والأشخاص للمحاكاة فقط، وليست نتائج رصد حقيقية.')+'</small>'
 }
 let lastPart=-1
 function displayPart(idx){
