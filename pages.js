@@ -28,6 +28,7 @@ if(enquiry){
      if(!response.ok)throw new Error()
      const data=await response.json()
      if(data.ok===true){
+       window.ascalonMetric?.('generate_lead')
        enquiry.reset()
        receipt.textContent='Thank you. Your enquiry has been sent to the Ascalon Dynamics team.'
      }else if(data.error==='invalid'){
