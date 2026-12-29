@@ -149,10 +149,10 @@ body.still .reveal-item { opacity:1 !important; transform:none !important; clip-
 }
 .helmet-rig > div {
   position:absolute;
-  background-image:url('/uhd/parts.webp');
+  background-image:url('/previews/parts-1536.webp');
   background-repeat:no-repeat;
   transition:left .62s cubic-bezier(.22,1,.36,1), top .62s cubic-bezier(.22,1,.36,1), width .62s cubic-bezier(.22,1,.36,1), filter .35s, transform .35s;
-  will-change:left, top, width, transform;
+  will-change:transform;
 }
 body.arch-A01 .helmet-rig > div {
   transition:filter .28s;
@@ -590,9 +590,9 @@ body.still .a01-stage{height:auto;display:block}body.still .a01-opening,body.sti
 
 
 .rabia svg{width:100%;display:block;filter:url(#clarity)}
-.hero-img,.uav-media img,.film img,.hud,.gcs-screen.active{filter:url(#clarity)}
+.uav-media img,.film img,.hud,.gcs-screen.active{filter:url(#clarity)}
 .pic img{filter:url(#black) url(#clarity)}
-.helmet-rig{filter:url(#clarity) drop-shadow(0 24px 48px rgba(0,0,0,.45))}
+.helmet-rig{filter:none}
 @keyframes breathe{from{transform:scale(1)}to{transform:scale(1.015)}}
 dialog#video-modal{width:min(95vw,1440px,145svh)}
 dialog#video-modal video{height:auto;object-fit:contain}

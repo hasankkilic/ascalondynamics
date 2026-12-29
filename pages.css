@@ -74,7 +74,7 @@ body.still .signal path{animation:none}
 .modules{display:grid;grid-template-columns:1fr 1fr;gap:6px;height:100%}
 .modules button{color:white;display:flex;align-items:center;justify-content:center;gap:8px;border:1px solid #ffffff15;border-radius:9px;background:radial-gradient(ellipse at 24% 60%,#ffffff0c,transparent),#ffffff04;cursor:pointer}
 .modules button:hover{border-color:var(--accent)}
-.modules i{display:block;width:44%;background:url('/uhd/parts.webp') no-repeat}
+.modules i{display:block;width:44%;background:url('/previews/parts-1536.webp') no-repeat}
 .modules button:nth-child(1) i{aspect-ratio:550/245;background-size:279.27% 417.96%;background-position:94.52% 22.08%}
 .modules button:nth-child(2) i{aspect-ratio:571/310;background-size:269% 330.32%;background-position:2.59% 82.49%}
 .modules button:nth-child(3) i{aspect-ratio:530/418;background-size:289.81% 244.98%;background-position:59.94% 93.4%}

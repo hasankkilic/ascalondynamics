@@ -87,7 +87,7 @@ function cameraPanel(){
  return `<svg aria-hidden="true" class="color-map" width="0" height="0"><defs><filter id="heat-map" color-interpolation-filters="sRGB"><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncR type="table" tableValues="0 .08 .23 .56 .94 1 1 1 1"/><feFuncG type="table" tableValues="0 .02 .04 .05 .18 .42 .74 .98 1"/><feFuncB type="table" tableValues=".05 .24 .49 .52 .27 .06 .1 .56 1"/></feComponentTransfer></filter></defs></svg><div class="compare">`+labels.map((label,i)=>`
    <figure>
     <div class="camera-frame">
-     <img alt="" src="/uhd/field-26.webp">
+     <img alt="" src="/previews/field-26-1024.webp">
      ${i===2?'<span class="heat-person heat-left" aria-hidden="true"></span><span class="heat-person heat-right" aria-hidden="true"></span>':''}
     </div>
     <figcaption>${label}</figcaption>
@@ -100,7 +100,7 @@ function displayPart(idx){
  copy.dataset.view=idx
  copy.querySelector('#p-code').textContent='0'+idx+' / '+parts[1][idx]
  copy.querySelector('#p-title').textContent=parts[0][idx]
- copy.querySelector('.instrument').innerHTML=idx===0?'<div class="modules">'+parts[0].slice(1).map((t,i)=>'<button data-index="'+(i+1)+'"><i></i>'+t+'</button>').join('')+'</div>':idx===1?cameraPanel():idx===2?'<img class="large-hud" src="/uhd/umay-v2-hud.webp" alt="'+pick('UMAY operator view','UMAY operatör görüntüsü','منظور مشغّل الخوذة')+'">':featurePanel(idx)
+ copy.querySelector('.instrument').innerHTML=idx===0?'<div class="modules">'+parts[0].slice(1).map((t,i)=>'<button data-index="'+(i+1)+'"><i></i>'+t+'</button>').join('')+'</div>':idx===1?cameraPanel():idx===2?'<img class="large-hud" src="/previews/umay-v2-hud-1280.webp" alt="'+pick('UMAY operator view','UMAY operatör görüntüsü','منظور مشغّل الخوذة')+'">':featurePanel(idx)
 }
 if(copy){
  copy.addEventListener('click',e=>{const b=e.target.closest('[data-index]');if(b)copy.querySelector('[data-part-step="'+b.dataset.index+'"]').click()})
@@ -122,8 +122,8 @@ for(const video of document.querySelectorAll('video')){
  video.loop=true
  video.addEventListener('error',()=>{
   const src=video.getAttribute('src')||''
-  if(!src.startsWith('/uhd/'))return
-  video.src=src.replace('/uhd/','/hd/')
+  if(!src.startsWith('/uhd/')&&!src.startsWith('/previews/'))return
+  video.src=src.replace(/^\/(uhd|previews)\//,'/hd/')
   if(dialog?.open&&dialog.contains(video))video.play().catch(()=>{})
   else syncPreviews()
  })
@@ -131,16 +131,23 @@ for(const video of document.querySelectorAll('video')){
 for(const v of previews){
  v.muted=true
  v.playsInline=true
- if(!v.hasAttribute('src')&&v.dataset.src)v.src=v.dataset.src
+ const full=v.dataset.src||v.getAttribute('src')
+ if(full?.startsWith('/uhd/'))v.src=full.replace('/uhd/','/previews/')
+ function fullQuality(){
+  if(!v.getAttribute('src')?.startsWith('/previews/'))return
+  v.src=full
+  v.play().catch(()=>{})
+ }
  v.addEventListener('pause',()=>{
   if(v.paused&&!document.hidden&&!dialog?.open&&!document.body.classList.contains('still'))manual.add(v)
  })
  v.addEventListener('play',()=>manual.delete(v))
- v.addEventListener('volumechange',()=>{if(!v.muted)for(const w of previews)if(w!==v)w.muted=true})
+ v.addEventListener('volumechange',()=>{if(!v.muted){fullQuality();for(const w of previews)if(w!==v)w.muted=true}})
  // Native controls retain their own play, pause and seek actions.
  if(v.controls)v.addEventListener('click',e=>{
   if(e.clientY>=v.getBoundingClientRect().bottom-48)return
   e.preventDefault()
+  fullQuality()
   v.currentTime=0
   v.play().catch(()=>{})
  })
@@ -149,3 +156,11 @@ document.addEventListener('visibilitychange',syncPreviews)
 if(dialog)new MutationObserver(syncPreviews).observe(dialog,{attributes:true,attributeFilter:['open']})
 new MutationObserver(syncPreviews).observe(document.body,{attributes:true,attributeFilter:['class']})
 syncPreviews()
+if(copy){
+ for(const src of ['/previews/field-26-1024.webp','/previews/umay-v2-hud-1280.webp','/uhd/thermal-overlay.webp']){
+  const image=new Image()
+  image.fetchPriority='low'
+  image.src=src
+  image.decode().catch(()=>{})
+ }
+}

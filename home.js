@@ -35,6 +35,7 @@
         ? ease(progress)
         : (activeStep === 0 ? 0 : (p[10] <= activeStep ? 1 : 0.35));
       const el = rigNodes[i];
+      el.style.transform = '';
       el.style.left = ((p[4] + (p[7] - p[4]) * k) / 10) + '%';
       el.style.top = ((p[5] + (p[8] - p[5]) * k) / 10) + '%';
       el.style.width = ((p[6] + (p[9] - p[6]) * k) / 10) + '%';
@@ -100,6 +101,8 @@
     const destination = () => Math.min(end, Math.max(0, (scrollY - origin) * end / distance));
     let position = destination();
     rig.style.transition = 'none';
+    const steps=document.querySelectorAll('[data-part-step]');
+    let lastActive=-1;
     function paint(t) {
       const fade = ease((t - 0.02) / 0.79);
       const active = Math.max(0, Math.min(4, Math.floor(t - 0.45)));
@@ -114,13 +117,20 @@
         const k = ease((t - p[10] - 0.08) / 0.86);
         const el = rigNodes[i];
         if (!el) return;
-        el.style.left = ((p[4] + (p[7] - p[4]) * k) / 10) + '%';
-        el.style.top = ((p[5] + (p[8] - p[5]) * k) / 10) + '%';
-        el.style.width = ((p[6] + (p[9] - p[6]) * k) / 10) + '%';
-        el.style.filter = (active === 0 || (p[10] === active && i !== 0)) ? 'none' : 'brightness(0.5)';
+        if(lastActive<0){
+          el.style.left=p[4]/10+'%';
+          el.style.top=p[5]/10+'%';
+          el.style.width=p[6]/10+'%';
+          el.style.transformOrigin='0 0';
+        }
+        const x=(p[7]-p[4])*100*k/p[6], y=(p[8]-p[5])*100*k*p[2]/(p[6]*p[3]);
+        el.style.transform='translate3d('+x+'%,'+y+'%,0) scale('+(1+(p[9]/p[6]-1)*k)+')';
+        if(lastActive!==active)el.style.filter = (active === 0 || (p[10] === active && i !== 0)) ? 'none' : 'brightness(0.5)';
       });
+      if(lastActive===active)return;
+      lastActive=active;
       displayPart(active);
-      document.querySelectorAll('[data-part-step]').forEach(b => b.classList.toggle('active', Number(b.dataset.partStep) === active));
+      steps.forEach(b => b.classList.toggle('active', Number(b.dataset.partStep) === active));
     }
     function queue() {
       if (!frame && !document.body.classList.contains('still')) frame = requestAnimationFrame(advance);
@@ -234,9 +244,11 @@ document.querySelectorAll('.jump,[data-jump]').forEach(b=>b.onclick=e=>{e.preven
       vx: (Math.random() - 0.5) * 0.35, vy: -(Math.random() * 0.45 + 0.15),
       a: Math.random() * 0.6 + 0.2
     }));
+    let lastTick=0;
     function tick(now) {
       requestAnimationFrame(tick);
-      if (document.body.classList.contains('still')) return;
+      if (document.body.classList.contains('still') || now-lastTick<32 || modal.open) return;
+      const dt=Math.min(3,(now-lastTick)/16.67);lastTick=now;
       ctx.clearRect(0, 0, W, H);
       if (FX === 'radar_sweep' || FX === 'nvg_scan') {
         const cx = W * 0.72, cy = H * 0.45, rad = Math.min(W, H) * 0.42;
@@ -267,7 +279,7 @@ document.querySelectorAll('.jump,[data-jump]').forEach(b=>b.onclick=e=>{e.preven
       // Subtle floating particles/sparks
       ctx.fillStyle = ACCENT2;
       pts.forEach(p => {
-        p.x += p.vx; p.y += p.vy;
+        p.x += p.vx*dt; p.y += p.vy*dt;
         if (p.y < -10) { p.y = H + 10; p.x = Math.random() * W; }
         if (p.x < -10) p.x = W + 10; if (p.x > W + 10) p.x = -10;
         ctx.globalAlpha = p.a * (IS_LIGHT ? 0.25 : 0.45);
