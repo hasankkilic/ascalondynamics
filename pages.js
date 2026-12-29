@@ -84,7 +84,7 @@ function featurePanel(idx){
 }
 function cameraPanel(){
  const labels=[pick('Original','Orijinal','الأصل'),pick('Night filter','Gece filtresi','مرشح ليلي'),pick('Thermal filter','Termal filtre','مرشح حراري')]
- return `<svg aria-hidden="true" class="color-map" width="0" height="0"><defs><filter id="heat-map" color-interpolation-filters="sRGB"><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncR type="table" tableValues="0 .08 .23 .56 .94 1 1 1 1"/><feFuncG type="table" tableValues="0 .02 .04 .05 .18 .42 .74 .98 1"/><feFuncB type="table" tableValues=".05 .24 .49 .52 .27 .06 .1 .56 1"/></feComponentTransfer></filter></defs></svg><div class="compare">`+labels.map((s,i)=>'<figure><img alt="" src="/assets/umay/field-26.png"><figcaption>'+s+'</figcaption></figure>').join('')+'</div><small>'+pick('UMAY 02 · 00:26 · Filters illustrate the effect, not sensor data','UMAY 02 · 00:26 · Filtreler temsilidir, sensör verisi değildir','UMAY 02 · 00:26 · المرشحات توضيحية وليست بيانات مستشعرات')+'</small>'
+ return `<svg aria-hidden="true" class="color-map" width="0" height="0"><defs><filter id="heat-map" color-interpolation-filters="sRGB"><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncR type="table" tableValues="0 .08 .23 .56 .94 1 1 1 1"/><feFuncG type="table" tableValues="0 .02 .04 .05 .18 .42 .74 .98 1"/><feFuncB type="table" tableValues=".05 .24 .49 .52 .27 .06 .1 .56 1"/></feComponentTransfer></filter></defs></svg><div class="compare">`+labels.map((s,i)=>'<figure><img alt="" src="/uhd/field-26.webp"><figcaption>'+s+'</figcaption></figure>').join('')+'</div><small>'+pick('UMAY 02 · 00:26 · Filters illustrate the effect, not sensor data','UMAY 02 · 00:26 · Filtreler temsilidir, sensör verisi değildir','UMAY 02 · 00:26 · المرشحات توضيحية وليست بيانات مستشعرات')+'</small>'
 }
 let lastPart=-1
 function displayPart(idx){
@@ -93,7 +93,7 @@ function displayPart(idx){
  copy.dataset.view=idx
  copy.querySelector('#p-code').textContent='0'+idx+' / '+parts[1][idx]
  copy.querySelector('#p-title').textContent=parts[0][idx]
- copy.querySelector('.instrument').innerHTML=idx===0?'<div class="modules">'+parts[0].slice(1).map((t,i)=>'<button data-index="'+(i+1)+'"><i></i>'+t+'</button>').join('')+'</div>':idx===1?cameraPanel():idx===2?'<img class="large-hud" src="/assets/umay/umay-v2-hud.png" alt="'+pick('UMAY operator view','UMAY operatör görüntüsü','منظور مشغّل الخوذة')+'">':featurePanel(idx)
+ copy.querySelector('.instrument').innerHTML=idx===0?'<div class="modules">'+parts[0].slice(1).map((t,i)=>'<button data-index="'+(i+1)+'"><i></i>'+t+'</button>').join('')+'</div>':idx===1?cameraPanel():idx===2?'<img class="large-hud" src="/uhd/umay-v2-hud.webp" alt="'+pick('UMAY operator view','UMAY operatör görüntüsü','منظور مشغّل الخوذة')+'">':featurePanel(idx)
 }
 if(copy){
  copy.addEventListener('click',e=>{const b=e.target.closest('[data-index]');if(b)copy.querySelector('[data-part-step="'+b.dataset.index+'"]').click()})
@@ -101,9 +101,10 @@ if(copy){
 }
 const previews=[...document.querySelectorAll('.film video,.records video')]
 const onscreen=new Set(),manual=new Set(),dialog=document.querySelector('#video-modal')
+const storyStage=document.querySelector('.a01-stage')
 function playVisible(){
  for(const v of previews){
-  const visible=onscreen.has(v)&&!document.hidden&&!dialog?.open&&!document.body.classList.contains('still')
+  const visible=onscreen.has(v)&&!storyStage?.hasAttribute("data-holding")&&!document.hidden&&!dialog?.open&&!document.body.classList.contains('still')
   if(!visible){v.pause();continue}
   if(manual.has(v))continue
   if(!v.hasAttribute('src'))v.src=v.dataset.src
@@ -130,3 +131,15 @@ if(dialog){
  new MutationObserver(playVisible).observe(dialog,{attributes:true,attributeFilter:['open']})
 }
 new MutationObserver(playVisible).observe(document.body,{attributes:true,attributeFilter:['class']})
+
+if(storyStage)new MutationObserver(playVisible).observe(storyStage,{attributes:true,attributeFilter:['data-holding']})
+// Older devices may reject UHD H.264. Retry the same recording in HD once.
+for(const video of document.querySelectorAll('video')){
+ video.addEventListener('error',()=>{
+  const src=video.getAttribute('src')||''
+  if(!src.startsWith('/uhd/'))return
+  video.src=src.replace('/uhd/','/hd/')
+  if(dialog?.open&&dialog.contains(video))video.play().catch(()=>{})
+  else playVisible()
+ })
+}

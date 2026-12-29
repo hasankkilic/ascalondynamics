@@ -149,7 +149,7 @@ body.still .reveal-item { opacity:1 !important; transform:none !important; clip-
 }
 .helmet-rig > div {
   position:absolute;
-  background-image:url('/assets/umay/parts.png');
+  background-image:url('/uhd/parts.webp');
   background-repeat:no-repeat;
   transition:left .62s cubic-bezier(.22,1,.36,1), top .62s cubic-bezier(.22,1,.36,1), width .62s cubic-bezier(.22,1,.36,1), filter .35s, transform .35s;
   will-change:left, top, width, transform;

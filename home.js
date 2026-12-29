@@ -87,18 +87,28 @@
     const opening = document.querySelector('.a01-opening');
     const partsSec = document.querySelector('.a01-parts');
     const bar = document.getElementById('p-bar');
-    function drawA01() {
-      if (!story || !stage || document.body.classList.contains('still')) return;
-      const maxScroll = Math.max(1, story.offsetHeight - stage.offsetHeight);
-      const t = Math.max(0, Math.min(5.15, (window.scrollY - story.offsetTop) * 5.15 / maxScroll));
-      const fade = ease((t - 0.04) / 0.69);
+    // Scroll defines the destination. Elapsed time limits the motion, even on a fling.
+    const end = 5.15, descentRate = .82, separationRate = 1.32;
+    let frame = 0, previous = 0, release = 0;
+    let distance, origin, height;
+    function measure() {
+      height = stage.offsetHeight;
+      origin = story.offsetTop;
+      distance = Math.max(1, story.offsetHeight - height);
+    }
+    measure();
+    const destination = () => Math.min(end, Math.max(0, (scrollY - origin) * end / distance));
+    let position = destination();
+    rig.style.transition = 'none';
+    function paint(t) {
+      const fade = ease((t - 0.02) / 0.79);
       const active = Math.max(0, Math.min(4, Math.floor(t - 0.45)));
       opening.style.opacity = String(1 - fade);
       opening.style.pointerEvents = fade > 0.55 ? 'none' : 'auto';
       partsSec.style.opacity = String(fade);
       partsSec.style.pointerEvents = fade > 0.55 ? 'auto' : 'none';
       const drop = 1 - ease(t);
-      if (rig) rig.style.transform = `translate(${drop*3}%,${-drop*12}%) scale(${1 + drop*0.16}) rotate(${drop*12}deg)`;
+      if (rig) rig.style.transform = `translate(${drop*3}%,${-drop*23}%) scale(${1 + drop*0.16}) rotate(${drop*12}deg)`;
       if (bar) bar.style.width = Math.min(100, (t / 5.15) * 100) + '%';
       PIECES.forEach((p, i) => {
         const k = ease((t - p[10] - 0.08) / 0.86);
@@ -112,8 +122,62 @@
       displayPart(active);
       document.querySelectorAll('[data-part-step]').forEach(b => b.classList.toggle('active', Number(b.dataset.partStep) === active));
     }
-    window.addEventListener('scroll', () => requestAnimationFrame(drawA01), { passive: true });
-    window.addEventListener("resize",drawA01); drawA01();
+    function queue() {
+      if (!frame && !document.body.classList.contains('still')) frame = requestAnimationFrame(advance);
+    }
+    function pin() {
+      if (stage.hasAttribute('data-holding')) return;
+      stage.setAttribute('data-holding','');
+      Object.assign(stage.style,{position:'fixed', inset:'0 0 auto', zIndex:'3'});
+    }
+    function unpin() {
+      if (!stage.hasAttribute('data-holding')) return;
+      stage.removeAttribute('data-holding');
+      for (const key of ['position','inset','z-index','transform']) stage.style.removeProperty(key);
+      release = 0;
+    }
+    function advance(now) {
+      frame = 0;
+      if (document.body.classList.contains('still')) { unpin(); previous = 0; return; }
+      const dt = previous ? Math.min(.04, (now - previous) / 1000) : 1 / 60;
+      previous = now;
+      const target = destination();
+      const gap = target - position;
+      const rate = gap < 0 ? 2.35 : position < 1 ? descentRate : separationRate;
+      const step = Math.min(rate * dt, Math.abs(gap) * (1 - Math.exp(-12 * dt)));
+      position = Math.abs(gap) < .001 ? target : position + Math.sign(gap) * step;
+      paint(position);
+
+      // Keep the story visible if a scroll gesture crosses the entire sticky region.
+      // The document remains natively scrollable. Never change the user's scroll position.
+      const over = Math.min(height, scrollY - origin - distance);
+      if (over > 0 && (position < end || stage.hasAttribute('data-holding'))) {
+        if (position === end) release = Math.min(over, release + height * dt * 2.6);
+        if (release < over) {
+          pin();
+          stage.style.transform = 'translateY(' + (-release) + 'px)';
+        } else unpin();
+      } else unpin();
+      if (position !== target || stage.hasAttribute('data-holding')) queue();
+      else previous = 0;
+    }
+    function reset() {
+      unpin();
+      previous = 0;
+      measure();
+      position = destination();
+      if (!document.body.classList.contains('still')) paint(position);
+    }
+    window.addEventListener('scroll',()=>{
+      if (document.body.classList.contains('still')) return;
+      if (scrollY > origin + distance && position < end) pin();
+      if (destination() !== position || stage.hasAttribute('data-holding')) queue();
+    },{passive:true});
+    window.addEventListener('resize',()=>{measure();queue()});
+    window.addEventListener('pageshow',event=>{if(event.persisted)reset()});
+    window.addEventListener('hashchange',reset);
+    document.getElementById('motion-toggle').addEventListener('click',()=>queueMicrotask(reset));
+    reset();
   }
   document.querySelectorAll('[data-gcs-idx]').forEach(btn => {
     btn.addEventListener('click', () => {
