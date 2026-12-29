@@ -2,8 +2,8 @@
 (function(){
   const ARCH = "A01";
   const FX = "embers";
-  const ACCENT = "#FF7048";
-  const ACCENT2 = "#FFB26D";
+  const ACCENT = "#52ACFF";
+  const ACCENT2 = "#94D5FF";
   const IS_LIGHT = false;
   const PIECES = [
     [115,18,792,500, 147,110,698, 394,33,557, 1],

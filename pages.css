@@ -18,9 +18,9 @@
 #receipt{border-left:2px solid var(--accent);padding-left:16px}
 @media(max-width:640px){.enquiry{grid-template-columns:minmax(0,1fr);gap:18px}}
 .metrics-choice{position:fixed;bottom:16px;inset-inline-end:16px;z-index:9998;width:min(390px,calc(100vw - 32px));padding:18px;background:#151516;color:#fff;border:1px solid #555;box-shadow:0 5px 30px #0007;font:15px/1.45 Arial,sans-serif;max-height:85svh;overflow:auto}
-.metrics-choice p{margin:0 0 14px}.metrics-choice a{text-decoration:underline;color:#ff966e}
+.metrics-choice p{margin:0 0 14px}.metrics-choice a{text-decoration:underline;color:var(--accent2)}
 .metrics-choice button,.metrics-link{cursor:pointer;background:none;border:1px solid #777;color:white;padding:10px 16px;margin-inline-end:10px;font:inherit}
-.metrics-choice button:hover,.metrics-choice button:focus-visible{border-color:#ff875f}
+.metrics-choice button:hover,.metrics-choice button:focus-visible{border-color:var(--accent)}
 .metrics-link{padding:0;border:none;font-size:14px;text-decoration:underline}
 .inner .evidence{border-collapse:collapse;width:min(100%,900px);table-layout:fixed;text-align:left;margin:42px 0;font-size:clamp(14px,1.2vw,18px);line-height:1.45}
 .evidence caption{text-align:left;color:var(--accent);margin-bottom:12px;font-weight:600}
