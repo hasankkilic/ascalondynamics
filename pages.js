@@ -106,47 +106,46 @@ if(copy){
  copy.addEventListener('click',e=>{const b=e.target.closest('[data-index]');if(b)copy.querySelector('[data-part-step="'+b.dataset.index+'"]').click()})
  displayPart(0)
 }
-const previews=[...document.querySelectorAll('.film video,.records video')]
-const onscreen=new Set(),manual=new Set(),dialog=document.querySelector('#video-modal')
-const storyStage=document.querySelector('.a01-stage')
-function playVisible(){
+const dialog=document.querySelector('#video-modal')
+const previews=[...document.querySelectorAll('video')].filter(v=>!dialog?.contains(v))
+const manual=new Set()
+function syncPreviews(){
  for(const v of previews){
-  const visible=onscreen.has(v)&&!storyStage?.hasAttribute("data-holding")&&!document.hidden&&!dialog?.open&&!document.body.classList.contains('still')
-  if(!visible){v.pause();continue}
-  if(manual.has(v))continue
-  if(!v.hasAttribute('src'))v.src=v.dataset.src
-  if(v.paused){v.muted=true;v.play().catch(()=>{})}
+  if(document.hidden||dialog?.open||document.body.classList.contains('still')){
+   v.pause()
+  }else if(v.paused&&!manual.has(v)){
+   v.play().catch(()=>{})
+  }
  }
 }
-const inView=new IntersectionObserver(rows=>{
- for(const row of rows){
-  if(row.isIntersecting&&row.intersectionRatio>=.22)onscreen.add(row.target)
-  else onscreen.delete(row.target)
- }
- playVisible()
-},{threshold:[0,.22]})
-for(const v of previews){
- v.loop=true;v.muted=true;v.playsInline=true
- v.addEventListener('pause',()=>{if(onscreen.has(v)&&!document.hidden&&!dialog?.open&&!document.body.classList.contains('still'))manual.add(v)})
- v.addEventListener('play',()=>manual.delete(v))
- v.addEventListener('volumechange',()=>{if(!v.muted)for(const w of previews)if(w!==v)w.muted=true})
- inView.observe(v)
-}
-document.addEventListener('visibilitychange',playVisible)
-if(dialog){
- dialog.querySelector('video').loop=true
- new MutationObserver(playVisible).observe(dialog,{attributes:true,attributeFilter:['open']})
-}
-new MutationObserver(playVisible).observe(document.body,{attributes:true,attributeFilter:['class']})
-
-if(storyStage)new MutationObserver(playVisible).observe(storyStage,{attributes:true,attributeFilter:['data-holding']})
-// Older devices may reject UHD H.264. Retry the same recording in HD once.
 for(const video of document.querySelectorAll('video')){
+ video.loop=true
  video.addEventListener('error',()=>{
   const src=video.getAttribute('src')||''
   if(!src.startsWith('/uhd/'))return
   video.src=src.replace('/uhd/','/hd/')
   if(dialog?.open&&dialog.contains(video))video.play().catch(()=>{})
-  else playVisible()
+  else syncPreviews()
  })
 }
+for(const v of previews){
+ v.muted=true
+ v.playsInline=true
+ if(!v.hasAttribute('src')&&v.dataset.src)v.src=v.dataset.src
+ v.addEventListener('pause',()=>{
+  if(v.paused&&!document.hidden&&!dialog?.open&&!document.body.classList.contains('still'))manual.add(v)
+ })
+ v.addEventListener('play',()=>manual.delete(v))
+ v.addEventListener('volumechange',()=>{if(!v.muted)for(const w of previews)if(w!==v)w.muted=true})
+ // Native controls retain their own play, pause and seek actions.
+ if(v.controls)v.addEventListener('click',e=>{
+  if(e.clientY>=v.getBoundingClientRect().bottom-48)return
+  e.preventDefault()
+  v.currentTime=0
+  v.play().catch(()=>{})
+ })
+}
+document.addEventListener('visibilitychange',syncPreviews)
+if(dialog)new MutationObserver(syncPreviews).observe(dialog,{attributes:true,attributeFilter:['open']})
+new MutationObserver(syncPreviews).observe(document.body,{attributes:true,attributeFilter:['class']})
+syncPreviews()
