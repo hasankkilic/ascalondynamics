@@ -22,3 +22,9 @@
 .metrics-choice button,.metrics-link{cursor:pointer;background:none;border:1px solid #777;color:white;padding:10px 16px;margin-inline-end:10px;font:inherit}
 .metrics-choice button:hover,.metrics-choice button:focus-visible{border-color:#ff875f}
 .metrics-link{padding:0;border:none;font-size:14px;text-decoration:underline}
+.inner .evidence{border-collapse:collapse;width:min(100%,900px);table-layout:fixed;text-align:left;margin:42px 0;font-size:clamp(14px,1.2vw,18px);line-height:1.45}
+.evidence caption{text-align:left;color:var(--accent);margin-bottom:12px;font-weight:600}
+.evidence th,.evidence td{padding:14px 12px 14px 0;vertical-align:top;border-bottom:1px solid #454545}
+.evidence thead{color:#999}.evidence td{color:#d1d1d1}.evidence th:first-child{width:25%}
+.inner .evidence~p{margin-block:1.15em}.inner .evidence~h2{max-width:28ch;font-size:clamp(24px,2.7vw,40px);line-height:1.14}
+@media(max-width:480px){.evidence th,.evidence td{padding:10px 5px 10px 0;hyphens:auto}.inner .evidence{font-size:13px}}
