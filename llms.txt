@@ -1,6 +1,6 @@
 # Ascalon Dynamics
 
-> Ascalon Dynamics builds helmet-mounted AR, modular UAVs, swarm software and ground control software for defence and critical-infrastructure protection. Based in Ankara, Türkiye.
+> Ascalon Dynamics builds helmet-mounted AR, modular UAVs, swarm software and ground control software for defence and critical-infrastructure protection. Based in Ankara and Istanbul, Türkiye.
 
 ## Systems
 - [UMAY](https://ascalondynamics.com/en/umay.html) — Working helmet prototype. Field-tested software. The interactive demo is simulated.

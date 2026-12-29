@@ -5,7 +5,6 @@ document.querySelectorAll('.inner [data-gcs-idx]').forEach(btn=>btn.onclick=()=>
   document.querySelectorAll('[data-gcs-idx]').forEach(b=>b.classList.toggle('active',b===btn))
   document.querySelectorAll('[data-gcs-panel]').forEach(p=>p.classList.toggle('active',p.dataset.gcsPanel===btn.dataset.gcsIdx))
 })
-document.querySelectorAll('.records video').forEach(v=>v.onplay=()=>document.querySelectorAll('video').forEach(w=>{if(w!==v)w.pause()}))
 
 const enquiry=document.querySelector('.enquiry')
 if(enquiry){
@@ -44,3 +43,90 @@ if(enquiry){
    }
  })
 }
+const locale=document.querySelector('.locale')
+document.addEventListener('click',e=>{if(locale&&!locale.contains(e.target))locale.open=false})
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&locale?.open){locale.open=false;locale.querySelector('summary').focus()}})
+locale?.addEventListener('focusout',e=>{if(e.relatedTarget&&!locale.contains(e.relatedTarget))locale.open=false})
+
+const language=document.documentElement.lang
+const pick=(en,tr,ar)=>({en,tr,ar})[language]
+const copy=document.querySelector('.parts-copy')
+const parts=[
+ ['UMAY',pick('Camera','Kamera','الكاميرا'),pick('Visor','Vizör','شاشة العرض'),pick('Mask','Maske','القناع'),pick('Headset','Kulaklık','السماعة')],
+ ['UMAY','OPTICS','HUD','VOICE','AUDIO']
+]
+const icons=[
+ 'M2 9h4l5-4v14l-5-4H2z M16 9l6 6m0-6l-6 6',
+ 'M4 10h16v11H4z M7 10V7a5 5 0 0 1 10 0v3 M12 14v3',
+ 'M9 5a3 3 0 0 1 6 0v7a3 3 0 0 1-6 0z M5 11a7 7 0 0 0 14 0M12 18v4',
+ 'M12 2a10 10 0 1 0 .01 0 M8 16l3-6 6-3-3 6z',
+ 'M2 11v2m4-6v10m4-15v20m4-16v12m4-9v6m4-4v2',
+ 'M3 4h18v16H3z M7 4v6h10V4 M8 20v-6h8v6'
+]
+const objectives=[
+ pick('Limit sound leakage during team conversations','Ekip içi konuşmalarda sesin dışarı yayılmasını azaltma','الحد من تسرّب الصوت أثناء التواصل الداخلي'),
+ pick('Keep team communications private with encryption','Şifreli ve gizli ekip iletişimi','اتصال خاص ومشفّر بين أعضاء الفريق'),
+ pick('Control unmanned vehicles by voice','İnsansız araçları sesle kontrol','التحكم الصوتي بالمركبات غير المأهولة'),
+ pick('Locate the direction of a sound','Sesin geldiği yönü algılama','تحديد اتجاه مصدر الصوت'),
+ pick('Separate voices from background sounds','Konuşmaları ortam seslerinden ayırma','تمييز الكلام عن الأصوات المحيطة'),
+ pick('Record audio for playback','Sesleri kaydetme ve yeniden dinleme','تسجيل الأصوات وإعادة تشغيلها')
+]
+function schematic(headset){
+ const wave=Array.from({length:55},(_,i)=>{
+   const h=3+Math.abs(34*Math.sin(i*.25)*Math.cos(i*.59)*Math.sin(i*.088))
+   return '<path style="--d:-'+i*73+'ms" d="M'+(6+i*6)+' '+(40-h)+'v'+2*h+'"/>'
+ }).join('')
+ return '<svg class="signal" aria-hidden="true" viewBox="0 0 420 80" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><g>'+wave+'</g><g transform="translate(345 3)" stroke-width="1"><circle cx="37" cy="37" r="35"/><circle opacity=".4" cx="37" cy="37" r="24"/><path d="M0 37h74M37 0v74" opacity=".4"/><g transform="translate(22 22) scale(1.25)" stroke-width="2"><path d="'+icons[headset?3:1]+'"/></g></g></svg>'
+}
+function featurePanel(idx){
+ const ids=idx===3?[0,1,2]:[3,4,5,1]
+ return '<small>'+pick('Design goals','Tasarım hedefleri','أهداف التصميم')+'</small><ul>'+ids.map(i=>'<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+icons[i]+'"/></svg>'+objectives[i]+'</li>').join('')+'</ul>'+schematic(idx===4)
+}
+function cameraPanel(){
+ const labels=[pick('Original','Orijinal','الأصل'),pick('Night filter','Gece filtresi','مرشح ليلي'),pick('Thermal filter','Termal filtre','مرشح حراري')]
+ return `<svg aria-hidden="true" class="color-map" width="0" height="0"><defs><filter id="heat-map" color-interpolation-filters="sRGB"><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncR type="table" tableValues="0 .08 .23 .56 .94 1 1 1 1"/><feFuncG type="table" tableValues="0 .02 .04 .05 .18 .42 .74 .98 1"/><feFuncB type="table" tableValues=".05 .24 .49 .52 .27 .06 .1 .56 1"/></feComponentTransfer></filter></defs></svg><div class="compare">`+labels.map((s,i)=>'<figure><img alt="" src="/assets/umay/field-26.png"><figcaption>'+s+'</figcaption></figure>').join('')+'</div><small>'+pick('UMAY 02 · 00:26 · Filters illustrate the effect, not sensor data','UMAY 02 · 00:26 · Filtreler temsilidir, sensör verisi değildir','UMAY 02 · 00:26 · المرشحات توضيحية وليست بيانات مستشعرات')+'</small>'
+}
+let lastPart=-1
+function displayPart(idx){
+ if(!copy||lastPart===idx)return
+ lastPart=idx
+ copy.dataset.view=idx
+ copy.querySelector('#p-code').textContent='0'+idx+' / '+parts[1][idx]
+ copy.querySelector('#p-title').textContent=parts[0][idx]
+ copy.querySelector('.instrument').innerHTML=idx===0?'<div class="modules">'+parts[0].slice(1).map((t,i)=>'<button data-index="'+(i+1)+'"><i></i>'+t+'</button>').join('')+'</div>':idx===1?cameraPanel():idx===2?'<img class="large-hud" src="/assets/umay/umay-v2-hud.png" alt="'+pick('UMAY operator view','UMAY operatör görüntüsü','منظور مشغّل الخوذة')+'">':featurePanel(idx)
+}
+if(copy){
+ copy.addEventListener('click',e=>{const b=e.target.closest('[data-index]');if(b)copy.querySelector('[data-part-step="'+b.dataset.index+'"]').click()})
+ displayPart(0)
+}
+const previews=[...document.querySelectorAll('.film video,.records video')]
+const onscreen=new Set(),manual=new Set(),dialog=document.querySelector('#video-modal')
+function playVisible(){
+ for(const v of previews){
+  const visible=onscreen.has(v)&&!document.hidden&&!dialog?.open&&!document.body.classList.contains('still')
+  if(!visible){v.pause();continue}
+  if(manual.has(v))continue
+  if(!v.hasAttribute('src'))v.src=v.dataset.src
+  if(v.paused){v.muted=true;v.play().catch(()=>{})}
+ }
+}
+const inView=new IntersectionObserver(rows=>{
+ for(const row of rows){
+  if(row.isIntersecting&&row.intersectionRatio>=.22)onscreen.add(row.target)
+  else onscreen.delete(row.target)
+ }
+ playVisible()
+},{threshold:[0,.22]})
+for(const v of previews){
+ v.loop=true;v.muted=true;v.playsInline=true
+ v.addEventListener('pause',()=>{if(onscreen.has(v)&&!document.hidden&&!dialog?.open&&!document.body.classList.contains('still'))manual.add(v)})
+ v.addEventListener('play',()=>manual.delete(v))
+ v.addEventListener('volumechange',()=>{if(!v.muted)for(const w of previews)if(w!==v)w.muted=true})
+ inView.observe(v)
+}
+document.addEventListener('visibilitychange',playVisible)
+if(dialog){
+ dialog.querySelector('video').loop=true
+ new MutationObserver(playVisible).observe(dialog,{attributes:true,attributeFilter:['open']})
+}
+new MutationObserver(playVisible).observe(document.body,{attributes:true,attributeFilter:['class']})

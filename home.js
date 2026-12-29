@@ -5,7 +5,6 @@
   const ACCENT = "#FF7048";
   const ACCENT2 = "#FFB26D";
   const IS_LIGHT = false;
-const STEPS=[{"code": "00 / UMAY", "name": "UMAY", "desc": "Kamera, gözlük, maske ve kulaklığı tek kaskta bir araya getiriyoruz"}, {"code": "01 / OPTİK", "name": "Kamera", "desc": "Gündüz kamerası · Gece kamerası · Termal kamera"}, {"code": "02 / HUD", "name": "Gözlük", "desc": "Kamera görüntülerini ve görev bilgilerini operatörün görüş alanına taşımayı hedefliyoruz"}, {"code": "03 / SES", "name": "Maske", "desc": "Sesin dışarı yayılmasını azaltarak gizli ekip iletişimini ve sesli koordinasyonu desteklemeyi amaçlıyoruz"}, {"code": "04 / İLETİŞİM", "name": "Kulaklık", "desc": "Ses ayrımı ve yön algılama, ekip iletişimi, yapay zekâyla konuşma ve ses kaydı üzerinde çalışıyoruz"}];
   const PIECES = [
     [115,18,792,500, 147,110,698, 394,33,557, 1],
     [603,566,530,418, 219,553,417, 312,659,401, 3],
@@ -42,13 +41,7 @@ const STEPS=[{"code": "00 / UMAY", "name": "UMAY", "desc": "Kamera, gözlük, ma
       const focused = activeStep === 0 || (p[10] === activeStep && i !== 0);
       el.style.filter = focused ? 'none' : 'brightness(0.52) saturate(0.75)';
     });
-    const tEl = document.getElementById('p-title');
-    const dEl = document.getElementById('p-desc');
-    const cEl = document.getElementById('p-code');
-    document.querySelector(".hud").hidden=activeStep!==2;const s = STEPS[activeStep] || STEPS[0];
-    if (tEl) tEl.textContent = s.name;
-    if (dEl) dEl.textContent = s.desc;
-    if (cEl) cEl.textContent = s.code;
+    displayPart(activeStep);
     document.querySelectorAll('[data-part-step]').forEach(b => {
       b.classList.toggle('active', Number(b.dataset.partStep) === activeStep);
     });
@@ -116,11 +109,7 @@ const STEPS=[{"code": "00 / UMAY", "name": "UMAY", "desc": "Kamera, gözlük, ma
         el.style.width = ((p[6] + (p[9] - p[6]) * k) / 10) + '%';
         el.style.filter = (active === 0 || (p[10] === active && i !== 0)) ? 'none' : 'brightness(0.5)';
       });
-      document.querySelector(".hud").hidden=active!==2;const s = STEPS[active];
-      const tEl = document.getElementById('p-title'), dEl = document.getElementById('p-desc'), cEl = document.getElementById('p-code');
-      if (tEl) tEl.textContent = s.name;
-      if (dEl) dEl.textContent = s.desc;
-      if (cEl) cEl.textContent = s.code;
+      displayPart(active);
       document.querySelectorAll('[data-part-step]').forEach(b => b.classList.toggle('active', Number(b.dataset.partStep) === active));
     }
     window.addEventListener('scroll', () => requestAnimationFrame(drawA01), { passive: true });
