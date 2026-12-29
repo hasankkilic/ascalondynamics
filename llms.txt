@@ -9,6 +9,8 @@
 - [Research](https://ascalondynamics.com/en/research/) — Three physical aircraft flown together, 60 in simulation. Facility scenarios are simulated. Airport net capture is a concept.
 
 ## Company
+- [Official channel](https://www.youtube.com/channel/UC27fZYZdEfqyvTpoi0gJA4g)
+- [Project articles](https://ascalondynamics.com/en/insights/)
 - [Team](https://ascalondynamics.com/en/team/)
 - [Investors and partners](https://ascalondynamics.com/en/investors/)
 - [Frequently asked questions](https://ascalondynamics.com/en/insights/faq/)

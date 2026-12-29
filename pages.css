@@ -28,3 +28,4 @@
 .evidence thead{color:#999}.evidence td{color:#d1d1d1}.evidence th:first-child{width:25%}
 .inner .evidence~p{margin-block:1.15em}.inner .evidence~h2{max-width:28ch;font-size:clamp(24px,2.7vw,40px);line-height:1.14}
 @media(max-width:480px){.evidence th,.evidence td{padding:10px 5px 10px 0;hyphens:auto}.inner .evidence{font-size:13px}}
+.inner p.status-line{border-inline-start:2px solid var(--accent);padding-inline-start:14px;color:#fafafa;font-size:16px;line-height:1.5;margin:0 0 32px}
