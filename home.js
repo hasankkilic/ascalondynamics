@@ -135,6 +135,85 @@
     function queue() {
       if (!frame && !document.body.classList.contains('still')) frame = requestAnimationFrame(advance);
     }
+    // Limit one fling to one chapter. Do not intercept links, keyboard navigation
+    // or the scrollbar. Re-measure on each new gesture (captions can expand).
+    if (opening && document.getElementById('saha')) {
+      const nav = document.querySelector('.site-nav');
+      const sections = document.querySelectorAll('#saha,#filo,#gcs,#suru,#suru .three,#iletisim');
+      let bounds, lastWheel = -Infinity, direction = 0, touching = false, touchTimer;
+      function clearGesture() {
+        clearTimeout(touchTimer);
+        touchTimer = null;
+        bounds = null;
+        lastWheel = -Infinity;
+        touching = false;
+      }
+      function limits() {
+        const y = scrollY;
+        const top = nav.getBoundingClientRect().bottom + 12;
+        const stops = [0];
+        if (!document.body.classList.contains('still')) {
+          for (let i=1; i<=5; i++) stops.push(origin + distance * i / end);
+        }
+        for (const section of sections) {
+          const padding = parseFloat(getComputedStyle(section).paddingTop);
+          stops.push(y + section.getBoundingClientRect().top - Math.max(0, top - padding));
+        }
+        return {
+          recordings: stops[stops.length - sections.length],
+          min: stops.filter(s => s < y - 8).at(-1) ?? 0,
+          max: stops.find(s => s > y + 8) ?? Infinity
+        };
+      }
+      function clampScroll(y) {
+        // While the helmet is finishing, never scroll the underlying page past
+        // the first recording. A fresh gesture can continue after it releases.
+        const max = stage.hasAttribute('data-holding')
+          ? Math.min(bounds.max, bounds.recordings) : bounds.max;
+        return Math.round(Math.max(bounds.min, Math.min(y, max)));
+      }
+      function expireTouch() {
+        clearTimeout(touchTimer);
+        touchTimer = setTimeout(clearGesture, 800);
+      }
+      function nested(e) {
+        return e.target.closest('dialog, .menu[open], .locale[open], textarea, select, [contenteditable]');
+      }
+      window.addEventListener('wheel', e => {
+        if (e.ctrlKey || e.defaultPrevented || Math.abs(e.deltaY) <= Math.abs(e.deltaX) || nested(e)) {
+          clearGesture();
+          return;
+        }
+        const now = performance.now();
+        const sign = Math.sign(e.deltaY);
+        if (!bounds || now - lastWheel > 350 || direction !== sign) bounds = limits();
+        lastWheel = now;
+        direction = sign;
+        const next = scrollY + e.deltaY * (e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? innerHeight : 1);
+        if (e.cancelable && (next > bounds.max || next < bounds.min || stage.hasAttribute('data-holding'))) {
+          e.preventDefault();
+          window.scrollTo({top:clampScroll(next),behavior:'instant'});
+        }
+      },{passive:false});
+      window.addEventListener('touchstart', e => {
+        clearGesture();
+        if (e.touches.length !== 1 || nested(e)) return;
+        touching = true;
+        bounds = limits();
+      },{passive:true});
+      // Momentum can continue after touchend, including non-cancelable wheel events.
+      window.addEventListener('scroll', () => {
+        if (!bounds || (!touching && performance.now() - lastWheel > 450)) return;
+        if (touching && touchTimer) expireTouch();
+        const y = clampScroll(scrollY);
+        if (Math.abs(y - scrollY) > 1) window.scrollTo({top:y,behavior:'instant'});
+      },{passive:true});
+      window.addEventListener('touchend', () => { if (touching) expireTouch(); }, {passive:true});
+      window.addEventListener('touchcancel', clearGesture, {passive:true});
+      for (const type of ['click','keydown','pointerdown','hashchange','pageshow']) {
+        window.addEventListener(type, clearGesture, true);
+      }
+    }
     function pin() {
       if (stage.hasAttribute('data-holding')) return;
       stage.setAttribute('data-holding','');
