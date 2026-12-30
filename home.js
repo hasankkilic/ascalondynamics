@@ -141,6 +141,7 @@
       const nav = document.querySelector('.site-nav');
       const sections = document.querySelectorAll('#saha,#filo,#gcs,#suru,#suru .three,#iletisim');
       let bounds, lastWheel = -Infinity, direction = 0, touching = false, touchTimer;
+      let reachedAt = null, lastMagnitude = 0;
       function clearGesture() {
         clearTimeout(touchTimer);
         touchTimer = null;
@@ -186,10 +187,28 @@
         }
         const now = performance.now();
         const sign = Math.sign(e.deltaY);
-        if (!bounds || now - lastWheel > 350 || direction !== sign) bounds = limits();
+        const delta = e.deltaY * (e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? innerHeight : 1);
+        const magnitude = Math.abs(delta);
+        const next = scrollY + delta;
+        // Hold a boundary briefly, never extend the hold on every wheel event.
+        // A sustained wheel or a new push must advance without a forced pause.
+        const fresh = !bounds || now - lastWheel > 150 || direction !== sign;
+        if (fresh) {
+          bounds = limits();
+          reachedAt = null;
+        }
+        const edge = sign > 0 ? bounds.max : bounds.min;
+        if (sign * (next - edge) >= 0) {
+          if (reachedAt === null) reachedAt = now;
+          const continuing = magnitude >= lastMagnitude;
+          if (now - reachedAt >= 320 && continuing && Math.abs(scrollY - edge) <= 8) {
+            bounds = limits();
+            reachedAt = null;
+          }
+        }
+        lastMagnitude = magnitude;
         lastWheel = now;
         direction = sign;
-        const next = scrollY + e.deltaY * (e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? innerHeight : 1);
         if (e.cancelable && (next > bounds.max || next < bounds.min || stage.hasAttribute('data-holding'))) {
           e.preventDefault();
           window.scrollTo({top:clampScroll(next),behavior:'instant'});
