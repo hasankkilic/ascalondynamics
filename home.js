@@ -1,6 +1,7 @@
 
 (function(){
   const ARCH = "A01";
+  const coarsePointer = matchMedia('(pointer: coarse)').matches;
   const FX = "embers";
   const ACCENT = "#FF7048";
   const ACCENT2 = "#FFB26D";
@@ -92,12 +93,29 @@
     const end = 5.15, descentRate = .82, separationRate = 1.32;
     let frame = 0, previous = 0, release = 0;
     let distance, origin, height;
+    const nativeTouch = coarsePointer && !!opening && !!document.getElementById('saha');
+    // Native snap stops limit momentum without writing to the scroll position.
+    const markers = [];
+    if (nativeTouch) {
+      for (let i = 0; i <= 5; i++) {
+        const marker = document.createElement('span');
+        marker.className = 'part-stop';
+        marker.setAttribute('aria-hidden', 'true');
+        story.appendChild(marker);
+        markers.push(marker);
+      }
+    }
     function measure() {
       height = stage.offsetHeight;
       origin = story.offsetTop;
       distance = Math.max(1, story.offsetHeight - height);
+      markers.forEach((marker, i) => {
+        const top = i * distance / end + 'px';
+        if (marker.style.top !== top) marker.style.top = top;
+      });
     }
     measure();
+    if (nativeTouch) document.documentElement.classList.add("touch-story");
     const destination = () => Math.min(end, Math.max(0, (scrollY - origin) * end / distance));
     let position = destination();
     rig.style.transition = 'none';
@@ -137,17 +155,14 @@
     }
     // Limit one fling to one chapter. Do not intercept links, keyboard navigation
     // or the scrollbar. Re-measure on each new gesture (captions can expand).
-    if (opening && document.getElementById('saha')) {
+    if (!nativeTouch && opening && document.getElementById('saha')) {
       const nav = document.querySelector('.site-nav');
       const sections = document.querySelectorAll('#saha,#filo,#gcs,#suru,#suru .three,#iletisim');
-      let bounds, lastWheel = -Infinity, direction = 0, touching = false, touchTimer;
+      let bounds, lastWheel = -Infinity, direction = 0;
       let reachedAt = null, lastMagnitude = 0;
       function clearGesture() {
-        clearTimeout(touchTimer);
-        touchTimer = null;
         bounds = null;
         lastWheel = -Infinity;
-        touching = false;
       }
       function limits() {
         const y = scrollY;
@@ -172,10 +187,6 @@
         const max = stage.hasAttribute('data-holding')
           ? Math.min(bounds.max, bounds.recordings) : bounds.max;
         return Math.round(Math.max(bounds.min, Math.min(y, max)));
-      }
-      function expireTouch() {
-        clearTimeout(touchTimer);
-        touchTimer = setTimeout(clearGesture, 800);
       }
       function nested(e) {
         return e.target.closest('dialog, .menu[open], .locale[open], textarea, select, [contenteditable]');
@@ -214,21 +225,13 @@
           window.scrollTo({top:clampScroll(next),behavior:'instant'});
         }
       },{passive:false});
-      window.addEventListener('touchstart', e => {
-        clearGesture();
-        if (e.touches.length !== 1 || nested(e)) return;
-        touching = true;
-        bounds = limits();
-      },{passive:true});
-      // Momentum can continue after touchend, including non-cancelable wheel events.
+      // Hybrid devices can switch from a mouse to touch at any time.
+      window.addEventListener('touchstart', clearGesture, {passive:true});
       window.addEventListener('scroll', () => {
-        if (!bounds || (!touching && performance.now() - lastWheel > 450)) return;
-        if (touching && touchTimer) expireTouch();
+        if (!bounds || performance.now() - lastWheel > 450) return;
         const y = clampScroll(scrollY);
         if (Math.abs(y - scrollY) > 1) window.scrollTo({top:y,behavior:'instant'});
       },{passive:true});
-      window.addEventListener('touchend', () => { if (touching) expireTouch(); }, {passive:true});
-      window.addEventListener('touchcancel', clearGesture, {passive:true});
       for (const type of ['click','keydown','pointerdown','hashchange','pageshow']) {
         window.addEventListener(type, clearGesture, true);
       }
@@ -252,14 +255,16 @@
       const target = destination();
       const gap = target - position;
       const rate = gap < 0 ? 2.35 : position < 1 ? descentRate : separationRate;
-      const step = Math.min(rate * dt, Math.abs(gap) * (1 - Math.exp(-12 * dt)));
+      // Keep up with repeated swipes before the sticky region leaves the screen.
+      const speed = nativeTouch ? Math.max(rate, Math.min(3.5, Math.abs(gap) * 2)) : rate;
+      const step = Math.min(speed * dt, Math.abs(gap) * (1 - Math.exp(-12 * dt)));
       position = Math.abs(gap) < .001 ? target : position + Math.sign(gap) * step;
       paint(position);
 
       // Keep the story visible if a scroll gesture crosses the entire sticky region.
       // The document remains natively scrollable. Never change the user's scroll position.
       const over = Math.min(height, scrollY - origin - distance);
-      if (over > 0 && (position < end || stage.hasAttribute('data-holding'))) {
+      if (!nativeTouch && over > 0 && (position < end || stage.hasAttribute('data-holding'))) {
         if (position === end) release = Math.min(over, release + height * dt * 2.6);
         if (release < over) {
           pin();
@@ -278,7 +283,7 @@
     }
     window.addEventListener('scroll',()=>{
       if (document.body.classList.contains('still')) return;
-      if (scrollY > origin + distance && position < end) pin();
+      if (!nativeTouch && scrollY > origin + distance && position < end) pin();
       if (destination() !== position || stage.hasAttribute('data-holding')) queue();
     },{passive:true});
     window.addEventListener('resize',()=>{measure();queue()});
@@ -340,7 +345,7 @@ document.querySelectorAll('.jump,[data-jump]').forEach(b=>b.onclick=e=>{e.preven
     const resize = () => { W = acv.width = innerWidth; H = acv.height = innerHeight; };
     resize();
     window.addEventListener('resize', resize);
-    const pts = Array.from({ length: 42 }, () => ({
+    const pts = Array.from({ length: coarsePointer ? 16 : 42 }, () => ({
       x: Math.random() * W, y: Math.random() * H,
       r: Math.random() * 2.2 + 0.8,
       vx: (Math.random() - 0.5) * 0.35, vy: -(Math.random() * 0.45 + 0.15),
@@ -349,7 +354,7 @@ document.querySelectorAll('.jump,[data-jump]').forEach(b=>b.onclick=e=>{e.preven
     let lastTick=0;
     function tick(now) {
       requestAnimationFrame(tick);
-      if (document.body.classList.contains('still') || now-lastTick<32 || modal.open) return;
+      if (document.body.classList.contains('still') || now-lastTick<(coarsePointer ? 50 : 32) || modal.open) return;
       const dt=Math.min(3,(now-lastTick)/16.67);lastTick=now;
       ctx.clearRect(0, 0, W, H);
       if (FX === 'radar_sweep' || FX === 'nvg_scan') {
