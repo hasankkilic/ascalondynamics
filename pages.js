@@ -109,7 +109,10 @@ if(copy){
 const dialog=document.querySelector('#video-modal')
 const previews=[...document.querySelectorAll('video')].filter(v=>!dialog?.contains(v))
 const manual=new Set()
+const cover=document.querySelector('.hero-img')
+let previewReady=!cover
 function syncPreviews(){
+ if(!previewReady)return
  for(const v of previews){
   if(document.hidden||dialog?.open||document.body.classList.contains('still')){
    v.pause()
@@ -155,7 +158,12 @@ for(const v of previews){
 document.addEventListener('visibilitychange',syncPreviews)
 if(dialog)new MutationObserver(syncPreviews).observe(dialog,{attributes:true,attributeFilter:['open']})
 new MutationObserver(syncPreviews).observe(document.body,{attributes:true,attributeFilter:['class']})
-syncPreviews()
+// Prioritise the first paint and stills over the six looping streams.
+if(cover){
+ const ready=[...document.images].map(img=>img.decode().catch(()=>{}))
+ Promise.race([Promise.all(ready),new Promise(resolve=>setTimeout(resolve,1800))])
+  .then(()=>{previewReady=true;syncPreviews()})
+}else syncPreviews()
 if(copy){
  for(const src of ['/previews/field-26-1024.webp','/previews/umay-v2-hud-1280.webp','/uhd/thermal-overlay.webp']){
   const image=new Image()
