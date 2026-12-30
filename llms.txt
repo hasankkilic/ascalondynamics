@@ -6,7 +6,6 @@
 - [UMAY](https://ascalondynamics.com/en/umay.html) — Working helmet prototype. Field-tested software. The interactive demo is simulated.
 - [Unmanned systems](https://ascalondynamics.com/en/unmanned-systems/) — Flying multirotor and fixed-wing prototypes.
 - [Ground station](https://ascalondynamics.com/en/gcs.html) — Operational planning, flight monitoring and post-flight review software.
-- [Research](https://ascalondynamics.com/en/research/) — Three physical aircraft flown together, 60 in simulation. Facility scenarios are simulated. Airport net capture is a concept.
 
 ## Company
 - [Official channel](https://www.youtube.com/channel/UC27fZYZdEfqyvTpoi0gJA4g)

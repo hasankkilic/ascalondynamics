@@ -35,15 +35,6 @@ const cards = [
     text: 'Tüm platformların tek arayüzden komuta kontrolü için canlı telemetri, görev planlama ve çok platformlu koordinasyon katmanı.',
     cta: 'İncele',
   },
-  {
-    href: '/ar-ge.html',
-    media: { video: '/images/swarm/swarm-protection.mp4', poster: '/images/swarm/swarm-protection-poster.jpg', width: 848, height: 478 },
-    status: null,
-    kicker: 'MARIS · ARGUS · TALOS',
-    title: 'KORUMA PROJELERİ',
-    text: "Havalimanları, petrol sahaları, veri merkezleri ve sondaj gemileri için geliştirdiğimiz projeler.",
-    cta: 'Projeleri İncele',
-  },
 ];
 
 function mediaHtml(media) {

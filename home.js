@@ -104,13 +104,13 @@
     const steps=document.querySelectorAll('[data-part-step]');
     let lastActive=-1;
     function paint(t) {
-      const fade = ease((t - 0.02) / 0.79);
+      const fade = !opening ? 1 : ease((t - 0.02) / 0.79);
       const active = Math.max(0, Math.min(4, Math.floor(t - 0.45)));
-      opening.style.opacity = String(1 - fade);
-      opening.style.pointerEvents = fade > 0.55 ? 'none' : 'auto';
+      if(opening)opening.style.opacity = String(1 - fade);
+      if(opening)opening.style.pointerEvents = fade > 0.55 ? 'none' : 'auto';
       partsSec.style.opacity = String(fade);
       partsSec.style.pointerEvents = fade > 0.55 ? 'auto' : 'none';
-      const drop = 1 - ease(t);
+      const drop = opening ? 1 - ease(t) : 0;
       if (rig) rig.style.transform = `translate(${drop*3}%,${-drop*23}%) scale(${1 + drop*0.16}) rotate(${drop*12}deg)`;
       if (bar) bar.style.width = Math.min(100, (t / 5.15) * 100) + '%';
       PIECES.forEach((p, i) => {
@@ -186,10 +186,14 @@
     window.addEventListener('resize',()=>{measure();queue()});
     window.addEventListener('pageshow',event=>{if(event.persisted)reset()});
     window.addEventListener('hashchange',reset);
-    document.getElementById('motion-toggle').addEventListener('click',()=>queueMicrotask(reset));
+    document.getElementById("motion-toggle")?.addEventListener('click',()=>queueMicrotask(reset));
     reset();
   }
-  document.querySelectorAll('[data-gcs-idx]').forEach(btn => {
+  if(document.querySelector(".standalone")){
+    if(matchMedia("(prefers-reduced-motion:reduce)").matches){document.body.classList.add("still");setRigState(0,0)}
+    return;
+  }
+  document.querySelectorAll("[data-gcs-idx]").forEach(btn => {
     btn.addEventListener('click', () => {
       const idx = btn.dataset.gcsIdx;
       document.querySelectorAll('[data-gcs-idx]').forEach(b => b.classList.toggle('active', b === btn));

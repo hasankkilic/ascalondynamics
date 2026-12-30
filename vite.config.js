@@ -45,11 +45,6 @@ export const englishMeta = {
     description:
       'Ascalon Dynamics develops modular, mission-configurable UAV platforms for reconnaissance, surveillance, and field support.',
   },
-  'ar-ge.html': {
-    title: 'R&D Projects | Ascalon Dynamics',
-    description:
-      'Maris, Argus and Talos research projects for airports, oil fields, data centers and offshore drilling vessels.',
-  },
   'gcs.html': {
     title: 'GCS | Ascalon Dynamics',
     description:
@@ -110,7 +105,6 @@ export function englishHtml(html, fileName) {
     .replaceAll('href="/insansiz-araclar.html"', 'href="/en/insansiz-araclar.html"')
     .replaceAll('href="/umay.html"', 'href="/en/umay.html"')
     .replaceAll('href="/gcs.html"', 'href="/en/gcs.html"')
-    .replaceAll('href="/ar-ge.html"', 'href="/en/ar-ge.html"')
     .replaceAll('href="/kariyer.html"', 'href="/en/kariyer.html"')
     .replaceAll('href="/iletisim.html"', 'href="/en/iletisim.html"');
 
@@ -164,7 +158,6 @@ export default defineConfig(() => {
           umay: r('./umay.html'),
           insansizAraclar: r('./insansiz-araclar.html'),
           gcs: r('./gcs.html'),
-          arGe: r('./ar-ge.html'),
           iletisim: r('./iletisim.html'),
           kariyer: r('./kariyer.html'),
         },

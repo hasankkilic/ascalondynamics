@@ -1,0 +1,16 @@
+.pitch{min-height:90svh;display:grid;grid-template-columns: .82fr 1.18fr;align-items:center;gap:4vw;padding-block:145px 85px}
+.pitch h1{font-size:clamp(38px,3.6vw,64px);letter-spacing:-.055em;line-height:1.12;margin:0 0 36px;text-wrap:balance}
+.pitch h1 span{display:block;color:var(--accent);margin-top:16px}
+.showcase{min-width:0}
+.slides{background:#0e1014;border:1px solid #ffffff26;border-radius:10px;overflow:hidden}
+.slides img{width:100%;aspect-ratio:16/9;touch-action:pan-y}
+.deck-nav{padding:10px;display:flex;align-items:center;gap:7px;border-top:1px solid #ffffff1f}
+.deck-nav button{color:white;font:21px Arial;width:42px;height:42px;background:#ffffff0a;border-radius:6px;border:1px solid #ffffff26;cursor:pointer}
+.deck-nav button:hover,.deck-nav a:hover{color:var(--accent)}
+.deck-nav output{font:13px monospace;white-space:nowrap;padding:0 5px}
+.deck-nav a{margin-left:auto;font-size:14px;padding:8px;font-weight:600}
+.showcase dialog{padding:0;max-height:100svh;border:none;background:none;width:min(96vw,150svh);margin:auto;max-width:none;color:white}
+.showcase dialog::backdrop{background:#000e}
+dialog[open] [data-expand]{font-size:0}
+dialog[open] [data-expand]::after{content:'×';font-size:22px}
+@media(max-width:960px){.pitch{grid-template-columns:1fr;gap:40px;padding-block:130px 65px}.pitch h1{max-width:19ch;margin-bottom:22px}.deck-nav{gap:4px;padding:6px}.deck-nav a{font-size:13px;padding:4px}.deck-nav button{width:35px;height:38px}.deck-nav output{font-size:12px;padding:0 2px}}
