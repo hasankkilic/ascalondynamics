@@ -38,8 +38,7 @@ function addMap(video) {
  video.after(panel)
  const modal=video.closest('dialog')
  let callback, lastTime=-1
- function draw(){
-  const t=Math.min(66,video.currentTime)
+ function draw(t){
   const i=Math.min(formation.length-2,Math.floor(t/2))
   const xy=formation[i].map((n,k)=>n+(formation[i+1][k]-n)*(t/2-i))
   ctx.clearRect(0,0,300,153)
@@ -68,10 +67,12 @@ function addMap(video) {
   clearTimeout(callback)
   panel.hidden=!!modal && (!modal.open || !video.src.includes('/Swarm-v1.mp4'))
   if(panel.hidden)return
-  if(video.currentTime!==lastTime)draw()
+  // The poster is the frame at 00:04. Keep the markers aligned before playback.
+  const time=video.poster && video.readyState<2 ? 4 : Math.min(66,video.currentTime)
+  if(time!==lastTime)draw(time)
   if(!video.paused && document.visibilityState==='visible')callback=setTimeout(update,80)
  }
- for(const event of ['play','pause','seeked','loadedmetadata','emptied'])video.addEventListener(event,update)
+ for(const event of ['play','pause','seeked','loadeddata','emptied'])video.addEventListener(event,update)
  document.addEventListener('visibilitychange',update)
  if(modal)new MutationObserver(update).observe(modal,{attributes:true,attributeFilter:['open']})
  update()
