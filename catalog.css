@@ -39,6 +39,7 @@
  background:radial-gradient(ellipse at bottom,#393b42,#1c1d21);border:1px solid #ffffff24;margin-inline:auto
 }
 .people .pic img,.founders .pic img,.people .pic svg{transform:scale(.94);transform-origin:center bottom}
+.pic img[src$="/team-1-512.webp"]{translate:6% 0}
 .people[class] article b{font-size:clamp(17px,1.52vw,22px);line-height:1.2;margin:18px 0 7px;text-wrap:balance}
 .people article a{margin:auto 0 0;padding-top:13px}
 .people article p{text-align:start}
