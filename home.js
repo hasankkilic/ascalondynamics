@@ -90,7 +90,7 @@
     const partsSec = document.querySelector('.a01-parts');
     const bar = document.getElementById('p-bar');
     // Scroll defines the destination. Elapsed time limits the motion, even on a fling.
-    const end = 5.15, descentRate = .82, separationRate = 1.32;
+    const end = 5.15, descentRate = 2.4, separationRate = 1.32;
     let frame = 0, previous = 0, release = 0;
     let distance, origin, height;
     const nativeTouch = coarsePointer && !!opening && !!document.getElementById('saha');
@@ -334,9 +334,19 @@ document.querySelectorAll('.jump,[data-jump]').forEach(b=>b.onclick=e=>{e.preven
     mBtn.setAttribute('aria-pressed', String(still));
   });
 
-  if(matchMedia('(prefers-reduced-motion:reduce)').matches)mBtn.click();
+  if (document.body.classList.contains('still')) {
+    // The startup timeout already switched to the static layout.
+    mBtn.textContent = '▶';
+    mBtn.setAttribute('aria-pressed', 'true');
+  } else if (matchMedia('(prefers-reduced-motion:reduce)').matches) mBtn.click();
   mBtn.addEventListener('click',()=>{if(document.body.classList.contains('still'))setRigState(1,0);else window.dispatchEvent(new Event('scroll'))});
   if(document.body.classList.contains('still'))setRigState(1,0);
+  if (window.releaseIntro) {
+    const helmet = new Image();
+    helmet.src = '/previews/parts-1536.webp';
+    const ready = () => window.releaseIntro?.(true);
+    helmet.decode().then(ready, ready);
+  }
   // Theme-Specific Ambient 2D Canvas Engine (Skipped on A08 which uses Three.js)
   const acv = document.getElementById('ambient-canvas');
   if (acv && ARCH !== 'A08' && !matchMedia('(prefers-reduced-motion:reduce)').matches) {
