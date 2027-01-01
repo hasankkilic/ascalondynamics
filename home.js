@@ -312,8 +312,8 @@ document.querySelectorAll('.jump,[data-jump]').forEach(b=>b.onclick=e=>{e.preven
   document.querySelectorAll('[data-video]').forEach(btn => {
     btn.addEventListener('click', () => {
       if (!modal || !mVid) return;
-      mVid.src = btn.dataset.video;
-      mVid.defaultPlaybackRate=mVid.playbackRate=btn.dataset.video.includes("Umay-v")?1.5:1;modal.showModal();
+      mVid.src = btn.dataset.video.replace('/uhd/', '/hd/');
+      modal.showModal();
       mVid.play().catch(() => {});
     });
   });

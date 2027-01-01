@@ -108,25 +108,34 @@ if(copy){
 }
 const dialog=document.querySelector('#video-modal')
 const previews=[...document.querySelectorAll('video')].filter(v=>!dialog?.contains(v))
+const visibleVideos=new Set()
 const manual=new Set()
-const cover=document.querySelector('.hero-img')
-let previewReady=!cover
+const autoPaused=new WeakSet()
 function syncPreviews(){
- if(!previewReady)return
  for(const v of previews){
-  if(document.hidden||dialog?.open||document.body.classList.contains('still')){
-   v.pause()
+  if(document.hidden||dialog?.open||!visibleVideos.has(v)||document.body.classList.contains('still')){
+   if(!v.paused){
+    autoPaused.add(v)
+    v.pause()
+   }
   }else if(v.paused&&!manual.has(v)){
    v.play().catch(()=>{})
   }
  }
 }
+const visibility=new IntersectionObserver(entries=>{
+ for(const entry of entries){
+  if(entry.intersectionRatio>=0.05)visibleVideos.add(entry.target)
+  else visibleVideos.delete(entry.target)
+ }
+ syncPreviews()
+},{threshold:0.05})
 for(const video of document.querySelectorAll('video')){
  video.loop=true
  video.addEventListener('error',()=>{
   const src=video.getAttribute('src')||''
-  if(!src.startsWith('/uhd/')&&!src.startsWith('/previews/'))return
-  video.src=src.replace(/^\/(uhd|previews)\//,'/hd/')
+  if(!/^\/(hd|previews)\//.test(src))return
+  video.src=src.startsWith('/hd/')?src.replace('/hd/','/uhd/'):src.replace('/previews/','/hd/')
   if(dialog?.open&&dialog.contains(video))video.play().catch(()=>{})
   else syncPreviews()
  })
@@ -134,19 +143,21 @@ for(const video of document.querySelectorAll('video')){
 for(const v of previews){
  v.muted=true
  v.playsInline=true
- const full=v.dataset.src||v.getAttribute('src')
- if(full?.startsWith('/uhd/'))v.src=full.replace('/uhd/','/previews/')
+ const full=(v.dataset.src||v.getAttribute('src'))?.replace('/uhd/','/hd/')
+ if(full?.startsWith('/hd/'))v.src=full.replace('/hd/','/previews/')
  function fullQuality(){
   if(!v.getAttribute('src')?.startsWith('/previews/'))return
+  const time=v.currentTime
   v.src=full
+  v.currentTime=time
   v.play().catch(()=>{})
  }
  v.addEventListener('pause',()=>{
-  if(v.paused&&!document.hidden&&!dialog?.open&&!document.body.classList.contains('still'))manual.add(v)
+  if(autoPaused.delete(v))return
+  if(v.paused)manual.add(v)
  })
  v.addEventListener('play',()=>manual.delete(v))
  v.addEventListener('volumechange',()=>{if(!v.muted){fullQuality();for(const w of previews)if(w!==v)w.muted=true}})
- // Native controls retain their own play, pause and seek actions.
  if(v.controls)v.addEventListener('click',e=>{
   if(e.clientY>=v.getBoundingClientRect().bottom-48)return
   e.preventDefault()
@@ -154,16 +165,11 @@ for(const v of previews){
   v.currentTime=0
   v.play().catch(()=>{})
  })
+ visibility.observe(v)
 }
 document.addEventListener('visibilitychange',syncPreviews)
 if(dialog)new MutationObserver(syncPreviews).observe(dialog,{attributes:true,attributeFilter:['open']})
 new MutationObserver(syncPreviews).observe(document.body,{attributes:true,attributeFilter:['class']})
-// Prioritise the first paint and stills over the six looping streams.
-if(cover){
- const ready=[...document.images].map(img=>img.decode().catch(()=>{}))
- Promise.race([Promise.all(ready),new Promise(resolve=>setTimeout(resolve,1800))])
-  .then(()=>{previewReady=true;syncPreviews()})
-}else syncPreviews()
 if(copy){
  for(const src of ['/previews/field-26-1024.webp','/previews/umay-v2-hud-1280.webp','/uhd/thermal-overlay.webp']){
   const image=new Image()
